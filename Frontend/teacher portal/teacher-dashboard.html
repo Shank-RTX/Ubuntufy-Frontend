@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubuntufy – Teacher Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#022448;--navy-mid:#1e3a5f;--navy-light:#adc8f5;--navy-pale:#e6f1fb;
+  --amber:#fea619;--amber-dark:#854f0b;--amber-pale:#faeeda;--amber-text:#633806;
+  --green:#3b6d11;--green-pale:#eaf3de;--green-dark:#27500a;
+  --red:#a32d2d;--red-pale:#fcebeb;
+  --blue:#185fa5;--blue-pale:#e6f1fb;--blue-dark:#0c447c;
+  --purple:#5b3fa0;--purple-pale:#f0ecfa;
+  --teal:#0f6e56;--teal-pale:#e1f5ee;
+  --surface:#f4f3f7;--white:#fff;
+  --border:rgba(0,0,0,0.09);--border-subtle:rgba(0,0,0,0.05);
+  --text:#1a1c1e;--muted:#43474e;--faint:#74777f;
+  --r:8px;--r-md:12px;--r-lg:16px;--r-full:9999px;
+  --sidebar-w:240px;--sidebar-collapsed:64px;
+  --tr:0.22s cubic-bezier(.4,0,.2,1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:0 4px 14px rgba(0,0,0,0.08);
+  --shadow-lg:0 10px 30px rgba(2,36,72,0.14);
+}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--surface);
+  color:var(--text);
+  display:flex;
+  height:100vh;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;}
+
+/* ══════════════════════════════════════════════════════════
+   CANONICAL UNIFIED SIDEBAR NAVIGATION
+══════════════════════════════════════════════════════════ */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--white);
+  border-right:0.5px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  z-index:50;
+  transition:width var(--tr),transform var(--tr);
+  overflow:hidden;
+}
+.sidebar.collapsed{width:var(--sidebar-collapsed);}
+
+.sidebar-brand{
+  padding:0 16px;
+  border-bottom:0.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+  height:60px;
+}
+.brand-icon{
+  width:34px;
+  height:34px;
+  background:var(--navy);
+  border-radius:var(--r);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 2px 6px rgba(2,36,72,0.25);
+}
+.brand-icon span{font-size:16px;font-weight:700;color:#fff;}
+.brand-text{
+  overflow:hidden;
+  transition:opacity var(--tr),width var(--tr);
+  white-space:nowrap;
+}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none;}
+.brand-name{
+  font-size:19px;
+  font-weight:700;
+  color:var(--navy);
+  letter-spacing:-0.02em;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.brand-name em{color:var(--amber);font-style:normal;}
+.portal-badge{
+  font-size:9px;
+  font-weight:700;
+  padding:2px 6px;
+  background:var(--amber-pale);
+  color:var(--amber-text);
+  border-radius:4px;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+.brand-sub{
+  font-size:11px;
+  color:var(--faint);
+  font-weight:500;
+  margin-top:1px;
+}
+
+.sidebar-nav{
+  flex:1;
+  padding:12px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+.sidebar-nav::-webkit-scrollbar{width:4px;}
+.sidebar-nav::-webkit-scrollbar-thumb{background:#d5d7de;border-radius:10px;}
+
+.nav-section-title{
+  font-size:10px;
+  font-weight:700;
+  color:var(--faint);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  padding:12px 10px 4px;
+  white-space:nowrap;
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-section-title{
+  opacity:0;
+  height:0;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+}
+
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 10px;
+  border-radius:var(--r);
+  font-size:13px;
+  font-weight:500;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all 0.12s;
+  white-space:nowrap;
+  position:relative;
+  border:none;
+  background:transparent;
+  width:100%;
+  text-align:left;
+}
+.nav-link i{
+  font-size:18px;
+  flex-shrink:0;
+  color:var(--faint);
+  transition:color 0.12s;
+}
+.nav-link .nl{
+  flex:1;
+  text-align:left;
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none;}
+.nav-link:hover{background:var(--surface);color:var(--text);}
+.nav-link:hover i{color:var(--navy);}
+.nav-link.active{
+  background:var(--navy-pale);
+  color:var(--navy);
+  font-weight:600;
+}
+.nav-link.active i{color:var(--navy);}
+.nav-link.active::after{
+  content:'';
+  position:absolute;
+  right:0;
+  top:18%;
+  bottom:18%;
+  width:3px;
+  background:var(--navy);
+  border-radius:3px 0 0 3px;
+}
+.nav-pill-badge{
+  font-size:10px;
+  font-weight:700;
+  padding:2px 6px;
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--muted);
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-pill-badge{opacity:0;}
+.nav-pill-badge.alert{background:var(--red-pale);color:var(--red);}
+.nav-pill-badge.amber{background:var(--amber-pale);color:var(--amber-text);}
+
+.sidebar.collapsed .nav-link::before{
+  content:attr(data-label);
+  position:absolute;
+  left:calc(var(--sidebar-collapsed) + 6px);
+  background:var(--navy);
+  color:#fff;
+  padding:6px 12px;
+  border-radius:var(--r);
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.15s;
+  z-index:200;
+  box-shadow:var(--shadow-md);
+}
+.sidebar.collapsed .nav-link:hover::before{opacity:1;}
+
+.sidebar-bottom{
+  padding:12px 10px;
+  border-top:0.5px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex-shrink:0;
+  background:var(--white);
+}
+.start-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 12px;
+  background:var(--navy);
+  color:#fff;
+  border:none;
+  border-radius:var(--r-md);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:hidden;
+  transition:all var(--tr);
+  width:100%;
+  box-shadow:0 2px 6px rgba(2,36,72,0.18);
+}
+.start-btn i{font-size:17px;flex-shrink:0;}
+.start-btn .sb-text{transition:opacity var(--tr);}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden;}
+.start-btn:hover{background:var(--navy-mid);transform:translateY(-1px);}
+
+.school-meta-pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  background:var(--surface);
+  border-radius:var(--r);
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+}
+.school-meta-pill i{font-size:15px;color:var(--navy);flex-shrink:0;}
+.school-meta-text{overflow:hidden;text-overflow:ellipsis;}
+.sidebar.collapsed .school-meta-pill{display:none;}
+
+.sidebar-toggle{
+  position:fixed;
+  top:16px;
+  left:calc(var(--sidebar-w) - 14px);
+  z-index:60;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--white);
+  border:0.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:left var(--tr);
+  color:var(--muted);
+  font-size:16px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.12);
+}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px);}
+.sidebar-toggle:hover{background:var(--surface);color:var(--navy);}
+
+/* ══════════════════════════════════════════════════════════
+   CANONICAL UNIFIED TOP HEADER
+══════════════════════════════════════════════════════════ */
+.main{
+  margin-left:var(--sidebar-w);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  max-height:100vh;
+  overflow:hidden;
+  transition:margin-left var(--tr);
+}
+.main.collapsed{margin-left:var(--sidebar-collapsed);}
+
+.topbar{
+  background:var(--white);
+  border-bottom:0.5px solid var(--border);
+  padding:0 28px;
+  height:60px;
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-shrink:0;
+  z-index:40;
+  position:relative;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.mobile-menu-btn{
+  display:none;
+  width:34px;
+  height:34px;
+  border-radius:var(--r);
+  border:0.5px solid var(--border);
+  background:var(--surface);
+  color:var(--navy);
+  font-size:19px;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+}
+.topbar-title-wrap{display:flex;flex-direction:column;}
+.topbar-title{
+  font-size:16px;
+  font-weight:700;
+  color:var(--navy);
+  letter-spacing:-0.01em;
+}
+.topbar-sub{font-size:11px;color:var(--faint);}
+
+.search-bar{
+  flex:1;
+  max-width:440px;
+  position:relative;
+  margin-left:12px;
+}
+.search-bar i{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--faint);
+  font-size:16px;
+}
+.search-bar input{
+  width:100%;
+  padding:8px 36px 8px 36px;
+  border:0.5px solid var(--border);
+  border-radius:20px;
+  font-size:13px;
+  background:var(--surface);
+  color:var(--text);
+  outline:none;
+  transition:all 0.15s;
+}
+.search-bar input:focus{
+  border-color:var(--navy);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(2,36,72,0.06);
+}
+.search-bar input::placeholder{color:var(--faint);}
+.search-shortcut{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:10px;
+  font-weight:600;
+  color:var(--faint);
+  background:var(--white);
+  border:0.5px solid var(--border);
+  border-radius:4px;
+  padding:1px 5px;
+}
+
+.topbar-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.topbar-chip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:600;
+  background:var(--navy-pale);
+  color:var(--navy);
+}
+.topbar-chip i{font-size:14px;}
+
+.topbar-icon{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:0.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-size:17px;
+  cursor:pointer;
+  background:var(--white);
+  position:relative;
+  transition:all 0.12s;
+}
+.topbar-icon:hover{background:var(--surface);color:var(--navy);}
+.notif-badge-pill{
+  position:absolute;
+  top:-2px;
+  right:-2px;
+  background:var(--red);
+  color:#fff;
+  font-size:9px;
+  font-weight:700;
+  min-width:16px;
+  height:16px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 3px;
+}
+
+.topbar-user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 6px 4px 12px;
+  border:0.5px solid var(--border);
+  border-radius:22px;
+  cursor:pointer;
+  background:var(--white);
+  transition:all 0.12s;
+}
+.topbar-user:hover{background:var(--surface);border-color:rgba(0,0,0,0.18);}
+.user-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.2;}
+.user-role{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.04em;}
+.user-avatar{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+  color:#fff;
+  box-shadow:0 2px 4px rgba(2,36,72,0.2);
+}
+.user-chevron{font-size:14px;color:var(--faint);transition:transform 0.15s;}
+
+/* Dropdowns */
+.notif-dropdown,.profile-dropdown{
+  display:none;
+  position:absolute;
+  top:65px;
+  background:var(--white);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);
+  z-index:90;
+  overflow:hidden;
+}
+.notif-dropdown.open,.profile-dropdown.open{display:block;}
+.notif-dropdown{right:160px;width:360px;}
+.profile-dropdown{right:28px;width:260px;}
+
+.notif-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 16px;
+  border-bottom:0.5px solid var(--border);
+}
+.notif-title{font-size:12px;font-weight:700;color:var(--navy);}
+.notif-mark-read{font-size:11px;color:var(--blue);font-weight:600;cursor:pointer;}
+.notif-list{max-height:320px;overflow-y:auto;}
+.notif-item{display:flex;gap:11px;padding:12px 16px;border-bottom:0.5px solid var(--border-subtle);cursor:pointer;}
+.notif-item:hover{background:var(--surface);}
+.notif-item.unread{background:#fbfcff;}
+.notif-item-icon{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.notif-item-title{font-size:12px;font-weight:600;color:var(--text);line-height:1.4;}
+.notif-item-time{font-size:10.5px;color:var(--faint);margin-top:3px;}
+
+.pdrop-header{padding:16px;border-bottom:0.5px solid var(--border);background:var(--surface);}
+.pdrop-name{font-size:13px;font-weight:700;color:var(--navy);}
+.pdrop-email{font-size:11px;color:var(--faint);margin-top:3px;}
+.pdrop-school{font-size:11px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:5px;}
+.pdrop-menu{padding:6px;}
+.pdrop-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:var(--r);font-size:12px;color:var(--muted);cursor:pointer;text-decoration:none;}
+.pdrop-item:hover{background:var(--surface);color:var(--navy);}
+.pdrop-item.logout:hover{background:var(--red-pale);color:var(--red);}
+.pdrop-divider{height:0.5px;background:var(--border);margin:5px 0;}
+
+/* ══════════════════════════════════════════════════════════
+   CONTENT VIEWS & SHARED STYLES
+══════════════════════════════════════════════════════════ */
+.page-view{display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden;}
+.page-view.active{display:flex;}
+
+.content-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding:26px 28px 40px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  min-height:0;
+}
+.content-scroll::-webkit-scrollbar{width:6px;}
+.content-scroll::-webkit-scrollbar-thumb{background:#c8cad2;border-radius:10px;}
+
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--faint);margin-bottom:8px;}
+.breadcrumb a{color:var(--blue);text-decoration:none;font-weight:600;}
+.breadcrumb i{font-size:13px;}
+.page-title{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-0.02em;}
+.page-subtitle{font-size:13px;color:var(--faint);margin-top:5px;max-width:740px;line-height:1.5;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+
+.date-chip,.count-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 14px;
+  border:0.5px solid var(--border);
+  border-radius:var(--r-md);
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+}
+.date-chip i,.count-chip i{font-size:16px;color:var(--navy);}
+
+.btn-navy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px 16px;
+  background:var(--navy);
+  color:#fff;
+  border:none;
+  border-radius:var(--r-md);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.15s;
+  box-shadow:0 2px 6px rgba(2,36,72,0.18);
+}
+.btn-navy:hover{background:var(--navy-mid);transform:translateY(-1px);}
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px 16px;
+  background:var(--white);
+  color:var(--navy);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-md);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.btn-outline:hover{background:var(--surface);border-color:rgba(0,0,0,0.18);}
+
+/* Operational Status Strip */
+.pulse-bar{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+  border-radius:var(--r-lg);
+  padding:14px 20px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  color:#fff;
+  box-shadow:0 4px 14px rgba(2,36,72,0.15);
+}
+.pulse-item{display:flex;align-items:center;gap:12px;border-right:0.5px solid rgba(255,255,255,0.15);padding-right:12px;}
+.pulse-item:last-child{border-right:none;}
+.pulse-icon{width:36px;height:36px;border-radius:var(--r);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--amber);flex-shrink:0;}
+.pulse-info{display:flex;flex-direction:column;}
+.pulse-label{font-size:11px;color:var(--navy-light);text-transform:uppercase;letter-spacing:0.04em;}
+.pulse-val{font-size:15px;font-weight:700;color:#fff;}
+.pulse-val small{font-size:11px;font-weight:500;opacity:0.8;}
+
+/* Stat Card Grid (6 Cards on Dashboard, 5 on sub-views) */
+.stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;}
+.stat-grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.stat-card{
+  background:var(--white);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:18px 16px;
+  position:relative;
+  transition:all 0.15s;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  cursor:pointer;
+}
+.stat-card:hover{border-color:rgba(0,0,0,0.18);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.stat-card.priority{border:1.5px solid var(--amber);background:#fffdf7;}
+
+.stat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:6px;}
+.stat-icon-wrap{width:42px;height:42px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.stat-icon-wrap.blue{background:var(--blue-pale);color:var(--blue);}
+.stat-icon-wrap.green{background:var(--green-pale);color:var(--green);}
+.stat-icon-wrap.purple{background:var(--purple-pale);color:var(--purple);}
+.stat-icon-wrap.teal{background:var(--teal-pale);color:var(--teal);}
+.stat-icon-wrap.amber{background:var(--amber-pale);color:var(--amber-dark);}
+.stat-icon-wrap.red{background:var(--red-pale);color:var(--red);}
+
+.mini-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--surface);color:var(--muted);white-space:nowrap;}
+.mini-badge.amber{background:var(--amber);color:var(--amber-text);}
+.mini-badge.red{background:var(--red);color:#fff;}
+.stat-lbl{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+.stat-lbl.amber{color:var(--amber-dark);}
+.stat-value{font-size:27px;font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-0.02em;}
+.stat-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+.stat-sub{font-size:11px;margin-top:10px;padding-top:8px;border-top:0.5px solid var(--border-subtle);display:flex;align-items:center;gap:4px;font-weight:500;color:var(--faint);}
+.stat-sub i{font-size:13px;}
+.stat-sub.green{color:var(--green);}
+.stat-sub.amber{color:var(--amber-dark);}
+.stat-sub.red{color:var(--red);}
+.stat-sub.blue{color:var(--blue);}
+
+/* Overview Charts */
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.section-title{font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-0.01em;}
+.section-subtitle{font-size:12px;color:var(--faint);margin-top:2px;}
+.charts-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;}
+.overview-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.card-head-title{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;}
+.card-head-title i{font-size:18px;color:var(--navy-mid);}
+.card-badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--navy-pale);color:var(--navy);}
+
+.gender-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+.donut{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:conic-gradient(#c2185b 0 51%,var(--navy) 51% 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  position:relative;
+}
+.donut::after{content:'';position:absolute;width:104px;height:104px;border-radius:50%;background:var(--white);}
+.donut-inner{position:relative;z-index:1;text-align:center;}
+.donut-inner strong{display:block;font-size:24px;color:var(--navy);line-height:1;}
+.donut-inner span{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.gender-stats{flex:1;display:flex;flex-direction:column;gap:12px;min-width:150px;}
+.gender-box{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r);background:var(--surface);}
+.gender-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.gender-icon.female{background:#fce4ec;color:#c2185b;}
+.gender-icon.male{background:var(--navy-pale);color:var(--navy);}
+.gender-data{display:flex;flex-direction:column;}
+.gender-num{font-size:17px;font-weight:700;color:var(--navy);}
+.gender-lbl{font-size:11px;color:var(--muted);}
+.gender-pct{font-size:10.5px;color:var(--faint);}
+
+.chart-filters{display:flex;gap:6px;flex-wrap:wrap;}
+.chart-filter{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;}
+.chart-filter:hover{border-color:var(--navy);color:var(--navy);}
+.chart-filter.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.grade-bars{display:flex;flex-direction:column;gap:12px;}
+.grade-row{display:grid;grid-template-columns:72px 1fr 62px;align-items:center;gap:10px;}
+.grade-row-label{font-size:11.5px;font-weight:600;color:var(--muted);}
+.grade-track{height:9px;border-radius:6px;background:var(--surface);overflow:hidden;}
+.grade-fill{height:100%;border-radius:6px;background:var(--navy);transition:width 0.3s ease;}
+.grade-fill.alt{background:var(--blue);}
+.grade-value{text-align:right;font-size:11.5px;font-weight:700;color:var(--navy);}
+
+/* Tables & Filter Bars */
+.table-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;}
+.table-filter-bar{padding:15px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.filter-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill{padding:6px 13px;border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--muted);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;}
+.pill:hover{border-color:var(--navy);color:var(--navy);}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.pill .count{font-size:10px;padding:1px 6px;border-radius:10px;background:rgba(0,0,0,0.06);}
+.pill.active .count{background:rgba(255,255,255,0.25);}
+.table-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+.table-search{position:relative;}
+.table-search i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);}
+.table-search input{padding:7px 12px 7px 30px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;outline:none;width:200px;background:var(--white);color:var(--text);}
+.table-search input:focus{border-color:var(--navy);}
+.select-sm{padding:7px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;color:var(--text);background:var(--white);outline:none;cursor:pointer;}
+
+.responsive-table-wrap{overflow-x:auto;width:100%;}
+table{width:100%;border-collapse:collapse;text-align:left;}
+thead tr{background:var(--surface);border-bottom:0.5px solid var(--border);}
+th{padding:11px 18px;font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;}
+tbody tr{border-bottom:0.5px solid var(--border);transition:background 0.12s;cursor:pointer;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#fafafc;}
+td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
+
+.student-cell{display:flex;align-items:center;gap:10px;}
+.stu-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--navy-pale);color:var(--navy);}
+.stu-name{font-size:12.5px;font-weight:600;color:var(--navy);}
+.stu-id{font-size:10.5px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:1px;}
+.id-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);font-weight:600;background:var(--surface);padding:3px 8px;border-radius:var(--r);}
+.grade-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--r);background:var(--navy-pale);color:var(--navy);}
+
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.status-pill.pending{background:var(--amber-pale);color:var(--amber-text);}
+.status-pill.approved,.status-pill.active{background:var(--green-pale);color:var(--green-dark);}
+.status-pill.incomplete,.status-pill.inactive{background:var(--red-pale);color:var(--red);}
+.status-pill i{font-size:13px;}
+
+.act-btn{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.act-btn:hover{background:var(--navy-pale);color:var(--navy);}
+
+.table-footer{padding:11px 18px;border-top:0.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;}
+.page-info{color:var(--faint);}
+.page-btns{display:flex;gap:4px;flex-wrap:wrap;}
+.page-btn{min-width:28px;height:28px;padding:0 7px;border-radius:var(--r);border:0.5px solid var(--border);background:var(--white);font-size:11px;font-weight:600;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;}
+.page-btn:hover:not(:disabled){background:var(--navy-pale);color:var(--navy);border-color:var(--navy);}
+.page-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.page-btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+.bottom-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;}
+.activity-list{display:flex;flex-direction:column;gap:9px;}
+.activity-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);cursor:pointer;transition:all 0.12s;}
+.activity-item:hover{border-color:rgba(0,0,0,0.18);}
+.activity-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.activity-icon.blue{background:var(--navy-pale);color:var(--navy);}
+.activity-icon.green{background:var(--green-pale);color:var(--green-dark);}
+.activity-icon.purple{background:var(--purple-pale);color:var(--purple);}
+.activity-icon.amber{background:var(--amber-pale);color:var(--amber-dark);}
+.activity-icon.red{background:var(--red-pale);color:var(--red);}
+.activity-body{flex:1;min-width:0;}
+.activity-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.activity-title{font-size:12.5px;font-weight:600;color:var(--text);}
+.activity-time{font-size:10.5px;color:var(--faint);white-space:nowrap;}
+.activity-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+
+/* Slide-out Drawer */
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(2,36,72,0.38);z-index:300;justify-content:flex-end;}
+.drawer-overlay.open{display:flex;}
+.drawer{width:480px;max-width:94vw;background:var(--white);height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,0.16);overflow:hidden;transform:translateX(100%);transition:transform 0.26s cubic-bezier(.4,0,.2,1);}
+.drawer-overlay.open .drawer{transform:translateX(0);}
+.drawer-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:24px;color:#fff;position:relative;flex-shrink:0;}
+.drawer-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+.drawer-close:hover{background:rgba(255,255,255,0.3);}
+.drawer-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;border:3px solid rgba(255,255,255,0.35);margin-bottom:12px;}
+.drawer-name{font-size:19px;font-weight:700;}
+.drawer-meta-row{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--navy-light);flex-wrap:wrap;}
+.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:0.5px solid var(--border);background:var(--white);flex-shrink:0;overflow-x:auto;}
+.tab{padding:12px 12px;font-size:12px;font-weight:600;color:var(--muted);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.tab:hover{color:var(--navy);}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy);}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+.tab-panel{display:none;flex-direction:column;gap:18px;}
+.tab-panel.active{display:flex;}
+.drawer-section-title{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.07em;padding-bottom:6px;border-bottom:0.5px solid var(--border);margin-bottom:10px;}
+.drawer-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.info-block{display:flex;flex-direction:column;}
+.info-label{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.info-val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;}
+.drawer-actions{padding:16px 24px;border-top:0.5px solid var(--border);background:var(--white);display:flex;gap:10px;flex-shrink:0;}
+
+/* Modal Overlay */
+.overlay{display:none;position:fixed;inset:0;background:rgba(2,36,72,0.42);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.sheet{background:var(--white);border-radius:var(--r-lg);width:520px;max-width:100%;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg);}
+.sheet.wide{width:760px;}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:0.5px solid var(--border);}
+.sheet-title{font-size:17px;font-weight:700;color:var(--navy);}
+.sheet-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--surface);color:var(--muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.field{margin-bottom:14px;display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+.field select,.field input,.field textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;color:var(--text);background:var(--white);outline:none;}
+.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--navy);}
+.sheet-actions{display:flex;gap:10px;margin-top:20px;padding-top:14px;border-top:0.5px solid var(--border);}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+
+.footer{padding:12px 28px;border-top:0.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap;}
+.footer-left{display:flex;align-items:center;gap:18px;font-size:11px;color:var(--faint);}
+.footer-left span{display:flex;align-items:center;gap:5px;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;}
+.footer-right{font-size:11px;color:var(--faint);}
+
+@media(max-width:1440px){.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.stat-grid-5{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:1100px){.charts-grid,.bottom-grid{grid-template-columns:1fr;}.pulse-bar{grid-template-columns:1fr 1fr;gap:14px;}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:var(--shadow-lg);}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .sidebar-toggle{display:none;}
+  .mobile-menu-btn{display:flex;}
+  .main{margin-left:0;}
+  .topbar{padding:0 14px;gap:10px;}
+  .search-bar{display:none;}
+  .user-name,.user-role,.user-chevron{display:none;}
+}
+</style>
+</head>
+<body>
+
+<style>
+  .perf-excellent{background:var(--green-pale);color:var(--green-dark);}
+  .perf-good{background:var(--blue-pale);color:var(--blue-dark);}
+  .perf-average{background:var(--amber-pale);color:var(--amber-text);}
+  .perf-risk{background:var(--red-pale);color:var(--red);}
+  .perf-text-excellent{color:var(--green-dark);}
+  .perf-text-good{color:var(--blue-dark);}
+  .perf-text-average{color:var(--amber-dark);}
+  .perf-text-risk{color:var(--red);}
+  .mark-chip{font-size:15px;font-weight:700;}
+  .att-toggle{display:inline-flex;gap:3px;padding:3px;background:var(--surface);border-radius:var(--r-full);}
+  .att-toggle button{border:none;background:transparent;color:var(--faint);font-size:11px;font-weight:700;padding:4px 9px;border-radius:var(--r-full);cursor:pointer;white-space:nowrap;}
+  .att-toggle button.present.active{background:var(--green);color:#fff;}
+  .att-toggle button.late.active{background:var(--amber);color:var(--amber-text);}
+  .att-toggle button.absent.active{background:var(--red);color:#fff;}
+  .note-item{padding:13px 15px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);cursor:pointer;transition:all .12s;}
+  .note-item:hover{border-color:rgba(0,0,0,.2);transform:translateY(-1px);}
+  .notice-item{display:flex;gap:12px;padding:14px 16px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);cursor:pointer;}
+  .notice-item.unread{border-left:3px solid var(--amber);background:#fffdf7;}
+  .notice-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--navy-pale);color:var(--navy);}
+  .tch-msg-item{display:grid;grid-template-columns:minmax(190px,0.9fr) minmax(230px,1.5fr) auto;gap:16px;align-items:center;padding:15px 17px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);transition:all .12s;}
+  .tch-msg-item:hover{border-color:rgba(0,0,0,.2);box-shadow:var(--shadow-sm);}
+  .tch-msg-item.unread{border-left:3px solid var(--blue);background:#f8fbff;}
+  .tch-msg-person{display:flex;align-items:center;gap:11px;min-width:0;}
+  .tch-msg-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--navy-pale);color:var(--navy);}
+  .tch-msg-avatar.group{background:var(--amber-pale);color:var(--amber-text);}
+  .tch-msg-who{min-width:0;flex:1;}
+  .tch-msg-who strong{display:block;font-size:12.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tch-msg-who span{display:block;font-size:10.5px;color:var(--faint);margin-top:3px;}
+  .tch-msg-preview{min-width:0;}
+  .tch-msg-preview strong{display:block;font-size:12px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tch-msg-preview p{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .tch-msg-side{display:flex;align-items:center;gap:8px;justify-content:flex-end;}
+  @media(max-width:1000px){.tch-msg-item{grid-template-columns:1fr auto;}.tch-msg-preview{grid-column:1 / -1;grid-row:2;}.tch-msg-side{grid-column:2;grid-row:1;}}
+  @media(max-width:620px){.tch-msg-item{grid-template-columns:1fr;gap:10px;}.tch-msg-side{grid-column:1;grid-row:3;justify-content:flex-start;}.tch-msg-preview{grid-column:1;grid-row:2;}}
+  .session-card{border:0.5px solid var(--border);border-radius:var(--r-lg);padding:18px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;display:flex;flex-direction:column;gap:10px;}
+  .session-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-light);}
+  .session-name{font-size:16px;font-weight:700;}
+  .session-time{font-size:12px;color:var(--navy-light);display:flex;align-items:center;gap:6px;}
+  .session-btn{align-self:flex-start;margin-top:4px;padding:8px 14px;border:none;border-radius:var(--r);background:var(--amber);color:var(--amber-text);font-size:12px;font-weight:700;cursor:pointer;}
+  .audience-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--white);font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;}
+  .audience-chip.active{background:var(--navy-pale);border-color:var(--navy);color:var(--navy);}
+  .sms-preview{background:var(--surface);border-radius:var(--r);padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.5;}
+  .tpl-btn{padding:6px 11px;border:0.5px solid var(--border);border-radius:var(--r);background:var(--white);font-size:11px;font-weight:600;color:var(--navy);cursor:pointer;}
+  .tpl-btn:hover{background:var(--navy-pale);}
+</style>
+<style>
+  .cx-grid{display:grid;grid-template-columns:1.05fr 1.35fr 1fr;gap:16px;}
+  .cx-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm);min-width:0;}
+  .cx-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .stat-tile{display:flex;align-items:center;gap:10px;padding:12px;background:var(--surface);border-radius:var(--r-md);min-width:0;}
+  .stat-tile-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .stat-tile-icon.blue{background:var(--blue-pale);color:var(--blue);}
+  .stat-tile-icon.green{background:var(--green-pale);color:var(--green);}
+  .stat-tile-icon.amber{background:var(--amber-pale);color:var(--amber-dark);}
+  .stat-tile-icon.red{background:var(--red-pale);color:var(--red);}
+  .stat-tile-val{font-size:20px;font-weight:700;color:var(--navy);line-height:1.1;}
+  .stat-tile-label{font-size:10.5px;color:var(--faint);margin-top:2px;}
+  .cx-compound{display:flex;height:10px;border-radius:var(--r-full);overflow:hidden;background:var(--surface);margin:8px 0 12px;}
+  .cx-compound span{height:100%;display:block;}
+  .cx-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);}
+  .cx-legend span{display:inline-flex;align-items:center;gap:5px;}
+  .cx-dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .prog-tile{background:var(--surface);border-radius:var(--r);padding:11px 12px;min-width:0;}
+  .prog-label{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+  .prog-val{font-size:19px;font-weight:700;color:var(--navy);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .prog-trend{font-size:10.5px;display:flex;align-items:center;gap:3px;margin-top:4px;color:var(--faint);}
+  .prog-trend.up{color:var(--green);}
+  .prog-trend.down{color:var(--red);}
+  .att-action-bar{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--r-lg);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(2,36,72,0.18);}
+  .att-bulk-side{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .att-bulk-label{font-size:11px;font-weight:700;color:var(--navy-light);text-transform:uppercase;letter-spacing:0.06em;}
+  .bulk-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--r);font-size:11px;font-weight:700;cursor:pointer;border:none;transition:all 0.15s;text-transform:uppercase;letter-spacing:0.03em;}
+  .bulk-btn:hover{transform:translateY(-1px);}
+  .bulk-btn i{font-size:14px;}
+  .bulk-btn.present{background:var(--green-pale);color:var(--green-dark);}
+  .bulk-btn.late{background:var(--amber-pale);color:var(--amber-text);}
+  .bulk-btn.absent{background:var(--red-pale);color:var(--red);}
+  .att-bar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .att-autosave{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--navy-light);white-space:nowrap;}
+  .att-autosave i{font-size:14px;color:#8ce8a6;}
+  .att-roster-search{position:relative;}
+  .att-roster-search i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--navy-light);font-size:14px;}
+  .att-roster-search input{padding:7px 12px 7px 30px;border-radius:var(--r);border:0.5px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.12);color:#fff;font-size:12px;outline:none;width:190px;}
+  .att-roster-search input::placeholder{color:rgba(255,255,255,0.55);}
+  .att-roster-search input:focus{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.18);}
+  .att-progress-wrap{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-md);padding:11px 16px;display:flex;align-items:center;gap:14px;}
+  .att-prog-label{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;}
+  .att-prog-bar{flex:1;height:7px;background:var(--surface);border-radius:var(--r-full);overflow:hidden;}
+  .att-prog-fill{height:100%;background:linear-gradient(90deg,var(--green),#62df7d);border-radius:var(--r-full);transition:width 0.3s ease;}
+  .att-prog-pct{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;min-width:34px;text-align:right;}
+  .att-roster{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+  .att-roster table{width:100%;border-collapse:collapse;}
+  .att-roster thead tr{background:var(--surface);border-bottom:0.5px solid var(--border);}
+  .att-row{border-bottom:0.5px solid var(--border);transition:background 0.12s;}
+  .att-row:last-child{border-bottom:none;}
+  .att-row:hover{background:#fbfbfe;}
+  .att-row.row-present{border-left:3px solid var(--green);}
+  .att-row.row-late{border-left:3px solid var(--amber);}
+  .att-row.row-absent{border-left:3px solid var(--red);}
+  .att-row.row-unmarked{border-left:3px solid transparent;}
+  .att-row td{padding:11px 18px;vertical-align:middle;}
+  .att-row-num{font-size:12px;color:var(--faint);font-weight:600;width:44px;}
+  .seg-ctrl{display:inline-flex;background:var(--surface);border-radius:var(--r-md);padding:3px;gap:2px;border:0.5px solid var(--border);}
+  .seg-btn{padding:7px 15px;border-radius:var(--r);font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);user-select:none;text-transform:uppercase;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:4px;background:transparent;border:none;}
+  .seg-btn:hover{background:rgba(0,0,0,0.05);color:var(--text);}
+  .seg-btn.sel-present{background:var(--green);color:#fff;}
+  .seg-btn.sel-late{background:var(--amber);color:var(--amber-text);}
+  .seg-btn.sel-absent{background:var(--red);color:#fff;}
+  .seg-btn i{font-size:13px;}
+  .last-record{font-size:10.5px;font-weight:600;padding:4px 10px;border-radius:var(--r-full);white-space:nowrap;}
+  .last-record.present{background:var(--green-pale);color:var(--green-dark);}
+  .last-record.late{background:var(--amber-pale);color:var(--amber-text);}
+  .last-record.absent{background:var(--red-pale);color:var(--red);}
+  .last-record.none{background:var(--surface);color:var(--faint);}
+  .att-footer-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:0.5px solid var(--border);padding:13px 28px;background:var(--white);flex-shrink:0;flex-wrap:wrap;}
+  .att-footer-left{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--faint);}
+  .att-back-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;}
+  .att-back-btn:hover{color:var(--navy);}
+  .att-back-btn i{font-size:17px;}
+  .att-footer-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .att-draft-btn{padding:9px 18px;border-radius:var(--r);border:1.5px solid var(--navy);background:transparent;color:var(--navy);font-size:12.5px;font-weight:600;cursor:pointer;}
+  .att-draft-btn:hover{background:var(--navy-pale);}
+  .att-submit-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:var(--r);border:none;background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(2,36,72,0.2);}
+  .att-submit-btn:hover{background:var(--navy-mid);}
+  .score-box{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border-radius:var(--r-md);}
+  .score-big{font-size:25px;font-weight:700;color:var(--faint);line-height:1;}
+  .score-cap{font-size:10.5px;color:var(--faint);margin-top:2px;}
+  .score-badge{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:var(--r-full);font-size:10px;font-weight:700;background:var(--surface);color:var(--faint);white-space:nowrap;}
+  .sms-banner{display:flex;align-items:center;gap:12px;padding:13px 15px;background:var(--blue-pale);border:0.5px solid rgba(24,95,165,0.16);border-radius:var(--r-md);}
+  .sms-banner i{font-size:19px;color:var(--blue);flex-shrink:0;}
+  .sms-banner-body{flex:1;min-width:0;}
+  .sms-banner-title{font-size:12.5px;font-weight:700;color:var(--blue-dark);}
+  .sms-banner-sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;}
+  .toggle-wrap{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;}
+  .toggle{width:38px;height:21px;border-radius:var(--r-full);background:#c9cdd4;position:relative;flex-shrink:0;transition:background 0.18s;}
+  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform 0.18s;box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+  .toggle.on{background:var(--green);}
+  .toggle.on::after{transform:translateX(17px);}
+  .toggle-label{font-size:11.5px;font-weight:600;color:var(--muted);}
+  .btn-ghost{padding:9px 16px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;}
+  .btn-ghost:hover{background:var(--surface);}
+  .btn-submit{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border:none;border-radius:var(--r-md);background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;}
+  .btn-submit:hover{background:var(--navy-mid);}
+  .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .guide-tile{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-md);padding:14px;box-shadow:var(--shadow-sm);}
+  .guide-tile i{font-size:19px;color:var(--navy);}
+  .guide-tile-title{font-size:12.5px;font-weight:700;color:var(--navy);margin-top:8px;}
+  .guide-tile-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .cat-chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .cat-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--white);color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;}
+  .cat-chip i{font-size:15px;}
+  .cat-chip.active{background:var(--navy-pale);border-color:var(--navy);color:var(--navy);}
+  .obs-wrap{position:relative;}
+  .obs-wrap textarea{width:100%;min-height:120px;padding:11px 12px 26px;border:0.5px solid var(--border);border-radius:var(--r-md);font-size:13px;color:var(--text);background:var(--white);outline:none;resize:vertical;}
+  .obs-wrap textarea:focus{border-color:var(--navy);}
+  .obs-char-count{position:absolute;right:11px;bottom:9px;font-size:10.5px;color:var(--faint);}
+  .ctx-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .ctx-card{display:flex;gap:11px;padding:13px 14px;border-radius:var(--r-md);background:var(--white);border:0.5px solid var(--border);}
+  .ctx-card i{font-size:19px;color:var(--navy);flex-shrink:0;}
+  .ctx-card-title{font-size:12px;font-weight:700;color:var(--navy);}
+  .ctx-card-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .aud-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:15px;box-shadow:var(--shadow-sm);}
+  .aud-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+  .aud-title{font-size:12.5px;font-weight:700;color:var(--navy);}
+  .aud-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);background:var(--purple-pale);color:var(--purple);}
+  .aud-grade-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .aud-grade-chip{padding:5px 10px;border-radius:var(--r-full);border:1px solid var(--border);background:var(--white);color:var(--muted);font-size:10.5px;font-weight:700;cursor:pointer;}
+  .aud-grade-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .aud-class-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;}
+  .aud-class-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r);background:var(--surface);cursor:pointer;}
+  .aud-class-item:hover{background:var(--navy-pale);}
+  .aud-class-item input{accent-color:var(--navy);cursor:pointer;}
+  .aud-class-name{font-size:11.5px;font-weight:600;color:var(--text);}
+  .aud-class-sub{font-size:10px;color:var(--faint);margin-top:1px;}
+  .aud-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:0.5px solid var(--border);}
+  .aud-foot-count{font-size:11px;font-weight:700;color:var(--navy);}
+  .aud-foot-sel{padding:5px 11px;border:0.5px solid var(--border);border-radius:var(--r);background:var(--white);color:var(--blue);font-size:10.5px;font-weight:700;cursor:pointer;}
+  .reach-card{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--r-lg);padding:15px;color:#fff;margin-top:14px;}
+  .reach-head{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;}
+  .reach-head i{font-size:17px;color:var(--amber);}
+  .reach-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+  .reach-stat-label{font-size:10px;color:var(--navy-light);text-transform:uppercase;letter-spacing:0.05em;}
+  .reach-stat-val{font-size:20px;font-weight:700;line-height:1.1;margin-top:3px;}
+  .reach-stat-sub{font-size:10px;color:var(--navy-light);margin-top:2px;}
+  .reach-bar{height:6px;border-radius:var(--r-full);background:rgba(255,255,255,0.18);margin-top:13px;overflow:hidden;}
+  .reach-bar span{display:block;height:100%;background:var(--amber);border-radius:var(--r-full);}
+  .reach-quote{font-size:11px;color:var(--navy-light);line-height:1.5;margin-top:10px;font-style:italic;}
+  .ann-send-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:0.5px solid var(--border);background:var(--white);padding:12px 28px;flex-shrink:0;flex-wrap:wrap;}
+  .ann-send-preview{display:flex;align-items:center;gap:12px;flex:1;min-width:260px;flex-wrap:wrap;}
+  .ann-preview-box{max-width:360px;padding:8px 12px;background:var(--surface);border-radius:var(--r);font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ann-preview-box strong{color:var(--navy);}
+  .ann-preview-meta{display:flex;flex-direction:column;}
+  .ann-preview-meta strong{font-size:11.5px;color:var(--navy);}
+  .ann-preview-meta span{font-size:10px;color:var(--faint);}
+  .ann-channels{display:flex;gap:12px;flex-wrap:wrap;}
+  .ann-channel{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;}
+  .ann-channel input{accent-color:var(--navy);}
+  .ann-send-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .grade-chip-row{display:flex;gap:7px;flex-wrap:wrap;}
+  .grade-chip{padding:6px 12px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--white);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;}
+  .grade-chip:hover{border-color:var(--navy);color:var(--navy);}
+  .grade-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .stu-mini-pagination{display:flex;gap:4px;flex-wrap:wrap;align-items:center;}
+  .stu-mini-btn{min-width:28px;height:28px;padding:0 7px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);color:var(--muted);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;}
+  .stu-mini-btn:hover:not(:disabled){border-color:var(--navy);color:var(--navy);}
+  .stu-mini-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .stu-mini-btn:disabled{opacity:.4;cursor:not-allowed;}
+  .stu-page-btn{min-width:28px;height:28px;padding:0 7px;border:0.5px solid var(--border);border-radius:var(--r);background:var(--white);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+  .stu-page-btn:hover:not(:disabled){background:var(--navy-pale);color:var(--navy);}
+  .stu-page-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .stu-page-btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .stu-att-wrap{display:flex;flex-direction:column;gap:4px;min-width:76px;}
+  .stu-att-fill{height:100%;border-radius:var(--r-full);}
+  .drawer-mark-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface);border-radius:var(--r);}
+  .drawer-mark-icon{width:30px;height:30px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .drawer-mark-info{flex:1;min-width:0;}
+  .drawer-mark-subj{font-size:12px;font-weight:600;color:var(--text);}
+  .drawer-mark-type{font-size:10.5px;color:var(--faint);}
+  .drawer-mark-pill{padding:3px 9px;border-radius:var(--r-full);font-size:11px;font-weight:700;white-space:nowrap;}
+  .drawer-term-row{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:10px;margin-bottom:8px;}
+  .drawer-term-label{font-size:11px;font-weight:600;color:var(--muted);}
+  .drawer-term-bar{height:7px;background:var(--surface);border-radius:var(--r-full);overflow:hidden;}
+  .drawer-term-bar span{display:block;height:100%;border-radius:var(--r-full);}
+  .drawer-term-val{font-size:11px;font-weight:700;color:var(--navy);text-align:right;}
+  .drawer-contact-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);}
+  .drawer-contact-row i{font-size:15px;color:var(--faint);width:18px;flex-shrink:0;}
+  .drawer-contact-row strong{color:var(--text);}
+  @media(max-width:1300px){.cx-grid{grid-template-columns:1fr 1fr;}.cx-card:last-child{grid-column:1 / -1;}}
+  @media(max-width:1100px){.guide-grid{grid-template-columns:1fr 1fr;}.cx-grid{grid-template-columns:1fr;}.cx-card:last-child{grid-column:auto;}}
+  @media(max-width:768px){
+    .stat-strip{grid-template-columns:1fr 1fr;}
+    .att-action-bar,.att-footer-actions,.ann-send-bar{padding:12px 14px;}
+    .seg-btn{padding:6px 9px;font-size:10px;}
+    .att-row td{padding:9px 10px;}
+    .guide-grid,.ctx-grid{grid-template-columns:1fr;}
+    .ann-send-preview{min-width:0;}
+    .att-roster-search input{width:150px;}
+    .drawer-term-row{grid-template-columns:54px 1fr 40px;}
+    .pr-grid,.hp-grid,.hp-faq-grid{grid-template-columns:1fr;}
+  }
+  .pr-hero{display:flex;align-items:center;gap:18px;}
+  .pr-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;box-shadow:var(--shadow-md);}
+  .pr-name{font-size:20px;font-weight:700;color:var(--navy);}
+  .pr-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+  .pr-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
+  .pr-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;}
+  .pr-section-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em;}
+  .pr-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .pr-field{padding:11px 12px;background:var(--surface);border-radius:var(--r);}
+  .pr-label{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+  .pr-value{font-size:13px;font-weight:600;color:var(--text);margin-top:4px;}
+  .pr-pref{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:0.5px solid var(--border);}
+  .pr-pref:last-child{border-bottom:0;}
+  .pr-pref-copy strong{display:block;font-size:12px;color:var(--text);}
+  .pr-pref-copy span{display:block;font-size:11px;color:var(--faint);margin-top:2px;}
+  .pr-toggle{width:38px;height:22px;border-radius:var(--r-full);border:0;background:#c9ccd3;position:relative;cursor:pointer;flex-shrink:0;transition:background var(--tr);}
+  .pr-toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform var(--tr);box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+  .pr-toggle.on{background:var(--green);}
+  .pr-toggle.on::after{transform:translateX(16px);}
+  .hp-hero{display:flex;align-items:flex-start;gap:14px;}
+  .hp-hero-icon{width:48px;height:48px;border-radius:var(--r-md);background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+  .hp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .hp-card{padding:16px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--white);cursor:pointer;transition:transform var(--tr),box-shadow var(--tr);}
+  .hp-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .hp-card i{font-size:22px;color:var(--navy);}
+  .hp-card strong{display:block;font-size:13px;color:var(--navy);margin:8px 0 4px;}
+  .hp-card span{font-size:11px;color:var(--muted);line-height:1.5;}
+  .hp-faq-grid{display:grid;grid-template-columns:1fr 0.9fr;gap:16px;}
+  .faq-item{border-bottom:0.5px solid var(--border);}
+  .faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;background:none;border:0;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--text);text-align:left;cursor:pointer;}
+  .faq-answer{display:none;padding:0 0 12px;font-size:11.5px;color:var(--muted);line-height:1.6;}
+  .faq-item.open .faq-answer{display:block;}
+  .faq-item.open .faq-question{color:var(--navy);}
+  .hp-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px;}
+  .hp-status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
+  .target-preview{margin-top:6px;padding:8px 10px;border-radius:var(--r);background:var(--navy-pale);color:var(--navy);font-size:11px;line-height:1.5;}
+  .scope-note{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:var(--r);background:var(--amber-pale);color:var(--amber-text);font-size:11.5px;line-height:1.5;margin-bottom:14px;}
+  .scope-note i{font-size:16px;flex-shrink:0;margin-top:1px;}
+</style>
+
+<button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar"><i class="ti ti-chevron-left" id="toggle-icon" aria-hidden="true"></i></button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><span>U</span></div>
+    <div class="brand-text">
+      <div class="brand-name">ubuntu<em>fy</em> <span class="portal-badge">Teacher</span></div>
+      <div class="brand-sub">Westridge High School</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <button class="nav-link active" data-label="Dashboard" data-view="dashboard" onclick="switchMainView('dashboard', this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span class="nl">Dashboard</span></button>
+    <button class="nav-link" data-label="My Classes" data-view="classes" onclick="switchMainView('classes', this)"><i class="ti ti-school" aria-hidden="true"></i><span class="nl">My Classes</span><span class="nav-pill-badge">5</span></button>
+    <button class="nav-link" data-label="Students" data-view="students" onclick="switchMainView('students', this)"><i class="ti ti-users" aria-hidden="true"></i><span class="nl">Students</span><span class="nav-pill-badge">142</span></button>
+    <button class="nav-link" data-label="Attendance" data-view="attendance" onclick="switchMainView('attendance', this)"><i class="ti ti-calendar-check" aria-hidden="true"></i><span class="nl">Attendance</span><span class="nav-pill-badge amber">2 Due</span></button>
+    <button class="nav-link" data-label="Marks" data-view="marks" onclick="switchMainView('marks', this)"><i class="ti ti-star" aria-hidden="true"></i><span class="nl">Marks</span></button>
+
+    <div class="nav-section-title">Teaching</div>
+    <button class="nav-link" data-label="Class Notes" data-view="notes" onclick="switchMainView('notes', this)"><i class="ti ti-notes" aria-hidden="true"></i><span class="nl">Class Notes</span></button>
+    <button class="nav-link" data-label="Messages" data-view="messages" onclick="switchMainView('messages', this)"><i class="ti ti-message" aria-hidden="true"></i><span class="nl">Messages</span><span class="nav-pill-badge amber" id="sb-msg-badge">2</span></button>
+    <button class="nav-link" data-label="Announcements" data-view="announcements" onclick="switchMainView('announcements', this)"><i class="ti ti-speakerphone" aria-hidden="true"></i><span class="nl">Announcements</span></button>
+
+    <div class="nav-section-title">Account</div>
+    <button class="nav-link" data-label="My Profile" data-view="profile" onclick="switchMainView('profile', this)"><i class="ti ti-user" aria-hidden="true"></i><span class="nl">My Profile</span></button>
+    <button class="nav-link" data-label="Help & Support" data-view="help" onclick="switchMainView('help', this)"><i class="ti ti-help-circle" aria-hidden="true"></i><span class="nl">Help &amp; Support</span></button>
+    <button class="nav-link" data-label="Logout" data-view="logout" onclick="handleLogout()"><i class="ti ti-logout" aria-hidden="true"></i><span class="nl">Logout</span></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="start-btn" onclick="switchMainView('attendance')"><i class="ti ti-player-play" aria-hidden="true"></i><span class="sb-text">Start Class</span></button>
+    <div class="school-meta-pill"><i class="ti ti-building" aria-hidden="true"></i><span class="school-meta-text">EMIS: 700231904 · Term 4</span></div>
+  </div>
+</aside>
+
+<div class="main" id="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" title="Open navigation" onclick="toggleMobileSidebar()"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <div class="topbar-title-wrap">
+        <div class="topbar-title" id="page-hdr-title">Dashboard</div>
+        <div class="topbar-sub" id="page-hdr-sub">Educator Overview</div>
+      </div>
+    </div>
+    <div class="search-bar">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input id="global-search" type="text" placeholder="Search students, classes, marks..." oninput="handleUniversalSearch(this.value)">
+      <span class="search-shortcut">/</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><i class="ti ti-calendar" aria-hidden="true"></i><span>Term 4 · Week 6</span></div>
+      <button class="btn-navy" style="padding:6px 12px;font-size:12px;" onclick="openSMSModal()"><i class="ti ti-send" aria-hidden="true"></i> Message Parents</button>
+      <div class="topbar-icon" id="notif-toggle-btn" title="Notifications" onclick="toggleNotifDropdown(event)"><i class="ti ti-bell" aria-hidden="true"></i><span class="notif-badge-pill" id="tb-notif-count">5</span></div>
+      <div class="topbar-icon" title="Help" onclick="switchMainView('help')"><i class="ti ti-help-circle" aria-hidden="true"></i></div>
+      <div class="topbar-user" id="profile-toggle-btn" onclick="toggleProfileDropdown(event)">
+        <div><div class="user-name">Dr. Sipho Moyo</div><div class="user-role">Senior Educator</div></div>
+        <div class="user-avatar">SM</div>
+        <i class="ti ti-chevron-down user-chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="notif-dropdown" id="notif-dropdown">
+      <div class="notif-head"><span class="notif-title">Notifications (5 unread)</span><span class="notif-mark-read" onclick="markAllNotificationsRead()">Mark all read</span></div>
+      <div class="notif-list" id="notif-list">
+        <div class="notif-item unread" onclick="switchMainView('attendance')"><div class="notif-item-icon" style="background:var(--amber-pale);color:var(--amber-dark);"><i class="ti ti-clipboard-list"></i></div><div><div class="notif-item-title">2 attendance registers still open</div><div class="notif-item-time">8 minutes ago · Attendance</div></div></div>
+        <div class="notif-item unread" onclick="switchMainView('marks')"><div class="notif-item-icon" style="background:var(--blue-pale);color:var(--blue);"><i class="ti ti-star"></i></div><div><div class="notif-item-title">12 learner assessments awaiting capture</div><div class="notif-item-time">1 hour ago · Grade 10B Mathematics</div></div></div>
+        <div class="notif-item unread" onclick="switchMainView('announcements')"><div class="notif-item-icon" style="background:var(--green-pale);color:var(--green);"><i class="ti ti-message"></i></div><div><div class="notif-item-title">Parent reply received on Grade 11C notice</div><div class="notif-item-time">3 hours ago · Announcements</div></div></div>
+      </div>
+    </div>
+    <div class="profile-dropdown" id="profile-dropdown">
+      <div class="pdrop-header">
+        <div class="pdrop-name">Dr. Sipho Moyo</div>
+        <div class="pdrop-email">s.moyo@westridgehigh.edu.za</div>
+        <div class="pdrop-school"><i class="ti ti-school"></i> Westridge High School · Educator</div>
+      </div>
+      <div class="pdrop-menu">
+        <div class="pdrop-item" onclick="switchMainView('profile')"><i class="ti ti-user"></i> My Educator Profile</div>
+        <div class="pdrop-item" onclick="switchMainView('classes')"><i class="ti ti-school"></i> My Classes</div>
+        <div class="pdrop-divider"></div>
+        <a class="pdrop-item" href="../portalselection.html"><i class="ti ti-switch-horizontal"></i> Switch Portal</a>
+        <div class="pdrop-item logout" onclick="handleLogout()"><i class="ti ti-logout"></i> Logout</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-view active" id="view-dashboard">
+    <div class="content-scroll">
+      <div class="page-header">
+        <div>
+          <div class="page-title" id="d-greeting">Sawubona, Dr. Moyo 👋</div>
+          <div class="page-subtitle">Welcome back to your educator workspace. Your classes, learners and academic records are ready.</div>
+        </div>
+        <div class="header-actions">
+          <div class="date-chip"><i class="ti ti-calendar"></i><span id="d-date-str">Tuesday, 17 November 2026</span></div>
+          <button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Marks</button>
+          <button class="btn-navy" onclick="switchMainView('attendance')"><i class="ti ti-clipboard-check"></i> Take Attendance</button>
+        </div>
+      </div>
+      <div class="pulse-bar">
+        <div class="pulse-item"><div class="pulse-icon"><i class="ti ti-chalkboard"></i></div><div class="pulse-info"><span class="pulse-label">Classes Today</span><span class="pulse-val">4 <small>sessions scheduled</small></span></div></div>
+        <div class="pulse-item"><div class="pulse-icon"><i class="ti ti-users"></i></div><div class="pulse-info"><span class="pulse-label">My Learners</span><span class="pulse-val">142 <small>across 5 classes</small></span></div></div>
+        <div class="pulse-item"><div class="pulse-icon"><i class="ti ti-clipboard-list"></i></div><div class="pulse-info"><span class="pulse-label">Registers Open</span><span class="pulse-val">2 <small>awaiting submission</small></span></div></div>
+        <div class="pulse-item"><div class="pulse-icon"><i class="ti ti-cloud-check"></i></div><div class="pulse-info"><span class="pulse-label">Portal Sync</span><span class="pulse-val">Synced <small>today, 08:30</small></span></div></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card" onclick="switchMainView('students')"><div><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-users"></i></div><span class="mini-badge">Active</span></div><div class="stat-lbl">Total Students</div><div class="stat-value">142</div><div class="stat-desc">Learners in my classes</div></div><div class="stat-sub green"><i class="ti ti-trending-up"></i><span>+3 from last month</span></div></div>
+        <div class="stat-card" onclick="switchMainView('classes')"><div><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-school"></i></div><span class="mini-badge">5 Classes</span></div><div class="stat-lbl">My Classes</div><div class="stat-value">5</div><div class="stat-desc">Grades 9 to 12 streams</div></div><div class="stat-sub blue"><i class="ti ti-clock"></i><span>Next: Grade 11C @ 11:30</span></div></div>
+        <div class="stat-card priority" onclick="switchMainView('attendance')"><div><div class="stat-card-top"><div class="stat-icon-wrap amber"><i class="ti ti-clipboard-list"></i></div><span class="mini-badge amber">Action Needed</span></div><div class="stat-lbl amber">Attendance Pending</div><div class="stat-value" style="color:var(--amber-dark);">2</div><div class="stat-desc">Registers awaiting submission</div></div><div class="stat-sub amber"><i class="ti ti-alert-triangle"></i><span>Tap to take attendance</span></div></div>
+        <div class="stat-card" onclick="switchMainView('marks')"><div><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="ti ti-star"></i></div><span class="mini-badge">12 Pending</span></div><div class="stat-lbl">Marks To Capture</div><div class="stat-value">12</div><div class="stat-desc">Assessments not yet uploaded</div></div><div class="stat-sub blue"><i class="ti ti-pencil"></i><span>Term 4 cycle</span></div></div>
+        <div class="stat-card" onclick="toggleNotifDropdown(event)"><div><div class="stat-card-top"><div class="stat-icon-wrap red"><i class="ti ti-bell-ringing"></i></div><span class="mini-badge red">5</span></div><div class="stat-lbl">Unread Notifications</div><div class="stat-value" style="color:var(--red);">5</div><div class="stat-desc">Reminders and parent replies</div></div><div class="stat-sub red"><i class="ti ti-clock"></i><span>Latest received 8m ago</span></div></div>
+        <div class="stat-card" onclick="switchMainView('notes')"><div><div class="stat-card-top"><div class="stat-icon-wrap teal"><i class="ti ti-notes"></i></div><span class="mini-badge">Shared</span></div><div class="stat-lbl">Class Notes</div><div class="stat-value">8</div><div class="stat-desc">Resources posted this term</div></div><div class="stat-sub green"><i class="ti ti-check"></i><span>All synced to parents</span></div></div>
+      </div>
+      <div>
+        <div class="section-head"><div><div class="section-title">Class Performance &amp; Engagement</div><div class="section-subtitle">Average achievement and attendance across my assigned classes</div></div><button class="btn-outline" style="padding:6px 12px;font-size:12px;" onclick="showToast('Class performance data refreshed.', 'var(--navy)')"><i class="ti ti-refresh"></i> Refresh</button></div>
+        <div class="charts-grid">
+          <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-chart-pie"></i> Attendance Today</span><span class="card-badge">142 Learners</span></div><div class="gender-wrap"><div class="donut" style="background:conic-gradient(var(--green) 0 93%,var(--amber) 93% 97%,var(--red) 97% 100%);"><div class="donut-inner"><strong>93.7%</strong><span>Present</span></div></div><div class="gender-stats"><div class="gender-box"><div class="gender-icon female" style="background:var(--green-pale);color:var(--green);"><i class="ti ti-circle-check"></i></div><div class="gender-data"><span class="gender-num">133</span><span class="gender-lbl">Present</span><span class="gender-pct">93.7% of my learners</span></div></div><div class="gender-box"><div class="gender-icon male" style="background:var(--amber-pale);color:var(--amber-dark);"><i class="ti ti-clock"></i></div><div class="gender-data"><span class="gender-num">6</span><span class="gender-lbl">Late</span><span class="gender-pct">4.2% of my learners</span></div></div><div class="gender-box"><div class="gender-icon male" style="background:var(--red-pale);color:var(--red);"><i class="ti ti-x"></i></div><div class="gender-data"><span class="gender-num">3</span><span class="gender-lbl">Absent</span><span class="gender-pct">2.1% of my learners</span></div></div></div></div></div>
+          <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-chart-bar"></i> Average Mark by Class</span><div class="chart-filters"><button class="chart-filter active" onclick="setClassChartMode('avg', this)">Averages</button><button class="chart-filter" onclick="setClassChartMode('att', this)">Attendance</button></div></div><div class="grade-bars" id="dash-class-bars"></div></div>
+        </div>
+      </div>
+      <div class="bottom-grid">
+        <div><div class="section-head" style="margin-bottom:12px;"><div><span class="section-title">Recent Educator Activity</span><div class="section-subtitle">Registers, marks and communications</div></div><button class="btn-outline" style="padding:5px 10px;font-size:11px;" onclick="switchMainView('students')">View Learners &rarr;</button></div><div class="activity-list" id="dash-activity-list"></div></div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="overview-card" style="padding:18px;"><div class="section-title" style="font-size:15px;margin-bottom:12px;">Quick Actions</div><div style="display:flex;flex-direction:column;gap:8px;"><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView('attendance')"><i class="ti ti-clipboard-check" style="color:var(--amber-dark);"></i> Submit Class Attendance</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView('marks')"><i class="ti ti-star" style="color:var(--purple);"></i> Capture Learner Marks</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView('notes')"><i class="ti ti-file-plus" style="color:var(--teal);"></i> Post Class Notes</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="openSMSModal()"><i class="ti ti-send" style="color:var(--navy);"></i> Message Parents</button></div></div>
+          <div class="session-card"><div class="session-label">Next session</div><div class="session-name">Grade 11C – Physical Science</div><div class="session-time"><i class="ti ti-clock"></i><span>11:30 AM – 12:30 PM (Lab 2)</span></div><div class="session-time"><i class="ti ti-users"></i><span>29 learners enrolled</span></div><button class="session-btn" onclick="switchMainView('attendance')">Take Attendance &rarr;</button></div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span><span><i class="ti ti-building"></i> Westridge High School · Circuit 04</span></div><div class="footer-right">© 2026 Ubuntufy School Management Platform · V2.8.2 Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-classes">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>My Classes</span></div><div class="page-title">My Classes</div><div class="page-subtitle">Manage your five assigned class streams, attendance registers and class performance.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-school"></i><strong>5</strong> assigned classes</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Class List</button><button class="btn-navy" onclick="switchMainView('attendance')"><i class="ti ti-clipboard-check"></i> Take Attendance</button></div></div>
+      <div class="stat-grid-5">
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-school"></i></div><span class="mini-badge">Assigned</span></div><div class="stat-lbl">My Classes</div><div class="stat-value">5</div><div class="stat-desc">Grades 9 through 12</div></div><div class="stat-sub blue"><i class="ti ti-check"></i><span>All timetabled</span></div></div>
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-users"></i></div><span class="mini-badge">Total</span></div><div class="stat-lbl">My Learners</div><div class="stat-value">142</div><div class="stat-desc">Across all class streams</div></div><div class="stat-sub green"><i class="ti ti-trending-up"></i><span>+3 this month</span></div></div>
+        <div class="stat-card priority"><div><div class="stat-card-top"><div class="stat-icon-wrap amber"><i class="ti ti-clipboard-list"></i></div><span class="mini-badge amber">Open</span></div><div class="stat-lbl amber">Registers Due</div><div class="stat-value" style="color:var(--amber-dark);">2</div><div class="stat-desc">Awaiting your submission</div></div><div class="stat-sub amber"><i class="ti ti-alert-triangle"></i><span>Submit before 16:00</span></div></div>
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="ti ti-star"></i></div><span class="mini-badge">Term 4</span></div><div class="stat-lbl">Average Mark</div><div class="stat-value">72.6%</div><div class="stat-desc">Weighted class average</div></div><div class="stat-sub green"><i class="ti ti-trending-up"></i><span>+2.4% this week</span></div></div>
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap teal"><i class="ti ti-calendar-check"></i></div><span class="mini-badge">Today</span></div><div class="stat-lbl">Sessions Today</div><div class="stat-value">4</div><div class="stat-desc">1 completed · 3 to go</div></div><div class="stat-sub blue"><i class="ti ti-clock"></i><span>Next at 11:30</span></div></div>
+      </div>
+      <div class="cx-grid">
+        <div class="cx-card"><div class="cx-card-head"><div><div class="section-title" style="font-size:15px;">Class Snapshot</div><div class="section-subtitle" id="cx-snapshot-sub">Grade 10B Mathematics</div></div><select class="select-sm" id="cx-class-select" onchange="renderClassSnapshot()"><option value="Grade 10B Mathematics">Grade 10B Mathematics</option><option value="Grade 11C Physical Science">Grade 11C Physical Science</option><option value="Grade 9A Mathematics">Grade 9A Mathematics</option><option value="Grade 12A Mathematics">Grade 12A Mathematics</option><option value="Grade 10C Mathematics">Grade 10C Mathematics</option></select></div><div class="stat-strip" id="cx-stat-strip"></div></div>
+        <div class="cx-card"><div class="cx-card-head"><span class="section-title" style="font-size:15px;">Attendance Today</span><span class="card-badge" id="cx-att-badge">0 marked</span></div><div class="stat-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));" id="cx-att-numbers"></div><div class="cx-compound" id="cx-att-compound"></div><div class="cx-legend"><span><i class="cx-dot" style="background:var(--green);"></i> Present</span><span><i class="cx-dot" style="background:var(--amber);"></i> Late</span><span><i class="cx-dot" style="background:var(--red);"></i> Absent</span></div></div>
+        <div class="cx-card"><div class="cx-card-head"><span class="section-title" style="font-size:15px;">Class Progress</span><button class="btn-outline" style="padding:5px 10px;font-size:11px;" onclick="quickMarkClass()"><i class="ti ti-star"></i> Quick Mark</button></div><div class="prog-grid" id="cx-progress"></div></div>
+      </div>
+      <div class="table-card"><div class="table-filter-bar"><div class="filter-pills" id="class-pills"><button class="pill active" onclick="filterClasses('all', this)">All Classes <span class="count">5</span></button><button class="pill" onclick="filterClasses('In Progress', this)">In Progress <span class="count">1</span></button><button class="pill" onclick="filterClasses('Scheduled', this)">Scheduled <span class="count">2</span></button><button class="pill" onclick="filterClasses('Marks Pending', this)">Marks Pending <span class="count">2</span></button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="class-search" type="text" placeholder="Search class or subject..." oninput="renderClassTable()"></div><select class="select-sm" id="class-grade" onchange="renderClassTable()"><option value="all">All Grades</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></div></div>
+        <div class="responsive-table-wrap"><table><thead><tr><th>Class &amp; Subject</th><th>Grade Stream</th><th>Period &amp; Room</th><th>Learners</th><th>Today's Attendance</th><th>Average Mark</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody id="class-table-body"></tbody></table></div>
+        <div class="table-footer"><span class="page-info" id="class-page-info">Showing 5 classes</span><span class="page-info">Select a class above for its attendance snapshot.</span></div>
+      </div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-students">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Students</span></div><div class="page-title">My Learners</div><div class="page-subtitle">View learner profiles, academic progress and parent contact details for your classes.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-users"></i><strong>142</strong> learners assigned</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export List</button><button class="btn-navy" onclick="switchMainView('marks')"><i class="ti ti-star"></i> Capture Marks</button></div></div>
+      <div class="table-card"><div class="table-filter-bar"><div class="filter-pills" id="student-pills"><button class="pill active" onclick="filterStudents('all', this)">All <span class="count">10</span></button><button class="pill" onclick="filterStudents('present', this)">Present <span class="count">6</span></button><button class="pill" onclick="filterStudents('late', this)">Late <span class="count">2</span></button><button class="pill" onclick="filterStudents('absent', this)">Absent <span class="count">1</span></button><button class="pill" onclick="filterStudents('risk', this)">At Risk <span class="count">1</span></button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="student-search" type="text" placeholder="Name or student ID..." oninput="renderStudentsTable()"></div><select class="select-sm" id="student-grade" onchange="syncStudentGradeChips()"><option value="all">All Grades</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></div></div>
+        <div style="padding:12px 18px;border-bottom:0.5px solid var(--border);"><div class="grade-chip-row" id="student-grade-chips"><button type="button" class="grade-chip active" onclick="setStudentGradeFilter('all', this)">All Grades</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter('Grade 10', this)">Grade 10</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter('Grade 11', this)">Grade 11</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter('Grade 12', this)">Grade 12</button></div></div>
+        <div class="responsive-table-wrap"><table><thead><tr><th>Learner</th><th>Student ID</th><th>Grade</th><th>Attendance</th><th>Average Mark</th><th>Last Active</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody id="student-table-body"></tbody></table></div>
+        <div class="table-footer"><span class="page-info" id="student-page-info">Showing learners</span><div class="stu-mini-pagination" id="student-pagination"></div></div>
+      </div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-attendance">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Attendance Register</span></div><div class="page-title">Attendance Register</div><div class="page-subtitle" id="att-date-title">Mark your register present, late or absent, then finalise the class record.</div></div><div class="header-actions"><select class="select-sm" id="att-class-select" onchange="renderAttendance()"><option value="Grade 10B Mathematics">Grade 10B Mathematics</option><option value="Grade 11C Physical Science">Grade 11C Physical Science</option><option value="Grade 9A Mathematics">Grade 9A Mathematics</option><option value="Grade 12A Mathematics">Grade 12A Mathematics</option></select><div class="count-chip"><i class="ti ti-calendar-check"></i><span id="att-session-date">Today · Term 4</span></div></div></div>
+      <div class="att-action-bar">
+        <div class="att-bulk-side"><span class="att-bulk-label">Mark all</span><button class="bulk-btn present" onclick="markAllAttendance('present')"><i class="ti ti-circle-check"></i> Present</button><button class="bulk-btn late" onclick="markAllAttendance('late')"><i class="ti ti-clock"></i> Late</button><button class="bulk-btn absent" onclick="markAllAttendance('absent')"><i class="ti ti-x"></i> Absent</button></div>
+        <div class="att-bar-right"><div class="att-autosave"><i class="ti ti-cloud-check"></i><span id="att-autosave-label">Auto-saving draft · all changes saved</span></div><div class="att-roster-search"><i class="ti ti-search"></i><input id="att-search" type="text" placeholder="Find learner..." oninput="renderAttendance()"></div></div>
+      </div>
+      <div class="att-progress-wrap"><span class="att-prog-label">Completion</span><div class="att-prog-bar"><div class="att-prog-fill" id="att-prog-fill" style="width:0%"></div></div><span class="att-prog-pct" id="att-prog-pct">0%</span></div>
+      <div class="stat-grid-5">
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-users"></i></div><span class="mini-badge">Roll Call</span></div><div class="stat-lbl">Total Learners</div><div class="stat-value" id="att-total">10</div><div class="stat-desc">On the class register</div></div></div>
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-circle-check"></i></div><span class="mini-badge">Present</span></div><div class="stat-lbl">Present</div><div class="stat-value" id="att-present" style="color:var(--green);">0</div><div class="stat-desc">Marked present today</div></div></div>
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap amber"><i class="ti ti-clock"></i></div><span class="mini-badge">Late</span></div><div class="stat-lbl">Late</div><div class="stat-value" id="att-late" style="color:var(--amber-dark);">0</div><div class="stat-desc">Arrived after register</div></div></div>
+        <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap red"><i class="ti ti-x"></i></div><span class="mini-badge">Absent</span></div><div class="stat-lbl">Absent</div><div class="stat-value" id="att-absent" style="color:var(--red);">0</div><div class="stat-desc">Not present today</div></div></div>
+        <div class="stat-card priority"><div><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="ti ti-progress"></i></div><span class="mini-badge">Live</span></div><div class="stat-lbl amber">Marked So Far</div><div class="stat-value" id="att-marked" style="color:var(--amber-dark);">0/10</div><div class="stat-desc">Complete before 16:00</div></div></div>
+      </div>
+      <div class="att-roster"><table><thead><tr><th style="width:44px;">#</th><th>Learner</th><th>Student ID</th><th>Grade</th><th style="text-align:center;">Attendance status</th><th style="text-align:right;">Previous record</th></tr></thead><tbody id="att-table-body"></tbody></table></div>
+    </div>
+    <div class="att-footer-actions"><div class="att-footer-left"><button class="att-back-btn" onclick="switchMainView('dashboard')"><i class="ti ti-arrow-left"></i> Back to Dashboard</button><span><span class="status-dot"></span> Synced with the school office</span></div><div class="att-footer-right"><button class="att-draft-btn" onclick="saveAttendanceDraft()"><i class="ti ti-device-floppy"></i> Save Draft</button><button class="att-submit-btn" onclick="submitAttendance()"><i class="ti ti-send"></i> Finalise &amp; Submit</button></div></div>
+  </div>
+
+  <div class="page-view" id="view-marks">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Marks</span></div><div class="page-title">Marks &amp; Assessments</div><div class="page-subtitle">Capture assessment scores and review recently uploaded learner results.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-star"></i><strong>12</strong> awaiting capture</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Marksheet</button></div></div>
+      <div class="bottom-grid" style="grid-template-columns:1fr 1.25fr;">
+        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-pencil"></i> Capture New Mark</span><span class="card-badge">Term 4</span></div><form onsubmit="submitMark(event)"><div class="field"><label>Learner</label><select id="mk-student" required><option value="">Select learner...</option></select></div><div class="field"><label>Subject</label><select id="mk-subject"><option>Mathematics</option><option>Physical Science</option><option>English HL</option><option>History</option><option>Geography</option><option>Life Sciences</option></select></div><div class="field"><label>Assessment Type</label><select id="mk-type"><option>Class Test</option><option>Assignment</option><option>Practical</option><option>Exam</option></select></div><div class="field"><label>Academic Term</label><select id="mk-term"><option>Term 1</option><option>Term 2</option><option>Term 3</option><option selected>Term 4</option></select></div><div class="field"><label>Score (%)</label><div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;"><input type="number" id="mk-score" min="0" max="100" required placeholder="0 – 100" oninput="updateMarkPreview()"><div class="score-box"><div><div class="score-big" id="mk-score-big">–</div><div class="score-cap">out of 100</div></div><span class="score-badge" id="mk-score-badge">Enter mark</span></div></div></div><div class="field"><label>Teacher Remarks</label><textarea id="mk-remarks" rows="2" placeholder="Constructive feedback for the learner and guardian..."></textarea></div><div class="sms-banner"><i class="ti ti-message-2"></i><div class="sms-banner-body"><div class="sms-banner-title" id="mk-sms-title">SMS Notification Enabled</div><div class="sms-banner-sub" id="mk-sms-sub">The guardian receives an automated SMS summary on submission.</div></div><div class="toggle-wrap" onclick="toggleMarkSMS()"><div class="toggle on" id="mk-sms-toggle"></div></div></div><div class="sms-preview" id="mk-preview" style="margin-top:10px;">Enter a score to preview the performance level.</div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="clearMarkForm()">Clear</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-check"></i> Save Mark</button></div></form></div>
+        <div class="table-card"><div class="table-filter-bar"><div class="filter-pills"><button class="pill active">Recently Captured</button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="marks-search" type="text" placeholder="Search learner..." oninput="renderRecentMarks()"></div></div></div><div class="responsive-table-wrap"><table><thead><tr><th>Learner &amp; Subject</th><th>Assessment</th><th>When</th><th style="text-align:right;">Score</th></tr></thead><tbody id="marks-recent-body"></tbody></table></div><div class="table-footer"><span class="page-info">Marks are visible to guardians immediately after saving.</span></div></div>
+      </div>
+      <div class="guide-grid"><div class="guide-tile"><i class="ti ti-shield-check"></i><div class="guide-tile-title">POPIA Compliant</div><div class="guide-tile-sub">Learner records are handled according to the POPI Act and school policy.</div></div><div class="guide-tile"><i class="ti ti-history"></i><div class="guide-tile-title">Revision Trail</div><div class="guide-tile-sub">Every mark capture is logged for audit and later review.</div></div><div class="guide-tile"><i class="ti ti-headset"></i><div class="guide-tile-title">Support</div><div class="guide-tile-sub">Portal assistance is available from the Help &amp; Support view.</div></div></div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-notes">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Class Notes</span></div><div class="page-title">Class Notes &amp; Resources</div><div class="page-subtitle">Class-level learning notes and individual guardian observations. Use Announcements for broad multi-class broadcasts.</div></div><button class="btn-navy" onclick="document.getElementById('note-title').focus()"><i class="ti ti-file-plus"></i> New Note</button></div>
+      <div class="scope-note"><i class="ti ti-info-circle"></i><span><strong>Class Notes vs Announcements:</strong> use Class Notes for one class or one learner/parent, including targeted guardian observations. Use Announcements for teacher/admin broadcasts to multiple classes or school groups.</span></div>
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-notes"></i> Detailed Observation</span><span class="card-badge">500 characters</span></div><form onsubmit="submitNote(event)"><div class="field"><label>Target Parent / Guardian</label><select id="note-target" onchange="updateNoteParentPreview()"><option value="">Whole class · all verified guardians</option></select><div class="target-preview" id="note-parent-preview">Visible to all verified guardians in the selected class.</div></div><div class="field"><label>Title</label><input type="text" id="note-title" required placeholder="e.g. Chapter 7 revision notes"></div><div class="field"><label>Observation Category</label><div class="cat-chips" id="note-cat-chips"><button type="button" class="cat-chip active" data-cat="Homework" onclick="selectNoteCategory(this)"><i class="ti ti-file-plus"></i> Homework</button><button type="button" class="cat-chip" data-cat="Study Notes" onclick="selectNoteCategory(this)"><i class="ti ti-book"></i> Study Notes</button><button type="button" class="cat-chip" data-cat="Reminder" onclick="selectNoteCategory(this)"><i class="ti ti-bell"></i> Reminder</button><button type="button" class="cat-chip" data-cat="Achievement" onclick="selectNoteCategory(this)"><i class="ti ti-trophy"></i> Achievement</button><button type="button" class="cat-chip" data-cat="Wellbeing" onclick="selectNoteCategory(this)"><i class="ti ti-heart"></i> Wellbeing</button></div></div><div class="field"><label>Share With</label><select id="note-class" onchange="updateNoteParentPreview()"><option>Grade 10B Mathematics</option><option>Grade 11C Physical Science</option><option>Grade 9A Mathematics</option><option>Grade 12A Mathematics</option><option>All My Classes</option></select></div><div class="field"><label>Detailed Observation</label><div class="obs-wrap"><textarea id="note-body" rows="5" required maxlength="500" oninput="updateNoteCount()" placeholder="Describe progress, support given, or areas requiring attention..."></textarea><div class="obs-char-count" id="note-count">0 / 500</div></div></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="saveNoteDraft()"><i class="ti ti-device-floppy"></i> Save Draft</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Submit Observation</button></div></form></div>
+        <div><div class="section-head"><div><span class="section-title">Shared Notes</span><div class="section-subtitle">Observations and resources published this term</div></div></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;" id="notes-list"></div></div>
+        <div class="ctx-grid"><div class="ctx-card"><i class="ti ti-history"></i><div><div class="ctx-card-title">Privacy Standard</div><div class="ctx-card-sub">Observations are shared only with verified guardians and school administration.</div></div></div><div class="ctx-card"><i class="ti ti-shield-lock"></i><div><div class="ctx-card-title">Ubuntu Ethos</div><div class="ctx-card-sub">Notes focus on constructive feedback, shared growth and learner dignity.</div></div></div></div>
+      </div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-announcements">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Announcements</span></div><div class="page-title">Announcements</div><div class="page-subtitle">Broad multi-class and school-group broadcasts for learners, parents and staff via portal and SMS.</div></div><div class="count-chip"><i class="ti ti-speakerphone"></i><strong>6</strong> sent this term</div></div>
+      <div class="scope-note"><i class="ti ti-broadcast"></i><span><strong>Broadcast channel:</strong> use Announcements for teacher/admin notices across multiple classes or groups. For one class, one learner or a specific parent, use Class Notes.</span></div>
+      <div class="bottom-grid" style="grid-template-columns:1.25fr 0.9fr;">
+        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-edit"></i> Compose Announcement</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="tpl-btn" onclick="useTemplate('homework')">Homework</button><button type="button" class="tpl-btn" onclick="useTemplate('test')">Test Alert</button><button type="button" class="tpl-btn" onclick="useTemplate('meeting')">Parent Meeting</button><button type="button" class="tpl-btn" onclick="useTemplate('general')">General</button></div></div>
+          <form id="ann-form" onsubmit="sendAnnouncement(event)">
+            <div class="field"><label>Subject</label><input type="text" id="ann-subject" required placeholder="Announcement subject" oninput="updateAnnPreview()"></div>
+            <div class="field"><label>Broadcast Audiences</label><div style="display:flex;gap:7px;flex-wrap:wrap;" id="ann-audience"><button type="button" class="audience-chip active" data-aud="Grade 10B Mathematics" onclick="toggleAudience(this)"><i class="ti ti-users"></i> Grade 10B · 31 learners</button><button type="button" class="audience-chip" data-aud="Grade 11C Physical Science" onclick="toggleAudience(this)"><i class="ti ti-users"></i> Grade 11C · 29 learners</button><button type="button" class="audience-chip" data-aud="Grade 9A Mathematics" onclick="toggleAudience(this)"><i class="ti ti-users"></i> Grade 9A · 34 learners</button><button type="button" class="audience-chip" data-aud="All Parents" onclick="toggleAudience(this)"><i class="ti ti-users"></i> All Parents · 142</button></div></div>
+            <div class="field"><label>Message</label><textarea id="ann-body" rows="6" required oninput="updateAnnCount()" placeholder="Write your announcement..."></textarea><div style="font-size:11px;color:var(--faint);text-align:right;" id="ann-count">0 characters</div></div>
+            <div class="sms-preview" id="ann-preview"><strong>SMS preview:</strong> Your message preview will appear here for low-bandwidth delivery.</div>
+            <div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="saveAnnouncementDraft()"><i class="ti ti-device-floppy"></i> Save Draft</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Send Announcement</button></div>
+          </form>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="aud-card"><div class="aud-head"><span class="aud-title">Targeted Audience</span><span class="aud-badge">Targeted</span></div><div class="aud-grade-chips" id="aud-grade-chips"><button type="button" class="aud-grade-chip active" onclick="setAnnGradeFilter('Grade 10', this)">Grade 10</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter('Grade 11', this)">Grade 11</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter('Grade 12', this)">Grade 12</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter('Staff', this)">Staff</button></div><div class="aud-class-list" id="aud-class-list"></div><div class="aud-foot"><span class="aud-foot-count" id="aud-recipient-count">0 recipients selected</span><button type="button" class="aud-foot-sel" onclick="selectAllAnnClasses()">Select All</button></div></div>
+          <div class="reach-card"><div class="reach-head"><i class="ti ti-chart-line"></i> Community Reach</div><div class="reach-stats"><div><div class="reach-stat-label">Open rate</div><div class="reach-stat-val">92%</div><div class="reach-stat-sub">+4% from last week</div></div><div><div class="reach-stat-label">Engaged</div><div class="reach-stat-val">124</div><div class="reach-stat-sub">Parents interacted</div></div></div><div class="reach-bar"><span style="width:75%;"></span></div><div class="reach-quote">"Your last announcement reached 95% of parents within 2 hours."</div></div>
+          <div><div class="section-head"><div><span class="section-title">Recently Sent</span><div class="section-subtitle">Delivered to portal and SMS gateway</div></div></div><div style="display:flex;flex-direction:column;gap:10px;" id="ann-list"></div></div>
+        </div>
+      </div>
+      <div class="ann-send-bar"><div class="ann-send-preview"><div class="ann-preview-box"><strong>SMS:</strong> <span id="ann-sms-preview-text">Your message preview will appear here.</span></div><div class="ann-preview-meta"><strong>Live SMS Preview</strong><span>Auto-formatted for mobile delivery</span></div><div class="ann-channels"><label class="ann-channel"><input type="checkbox" id="ann-channel-push" checked> Push Notification</label><label class="ann-channel"><input type="checkbox" id="ann-channel-email"> Email Digest</label></div></div><div class="ann-send-actions"><button type="button" class="btn-outline" onclick="saveAnnouncementDraft()">Save Draft</button><button type="button" class="btn-navy" onclick="sendAnnouncementFromBar()"><i class="ti ti-send"></i> Send Announcement</button></div></div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-messages">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Messages</span></div><div class="page-title">Messages</div><div class="page-subtitle">Private two-way replies from guardians and class groups. Use Message Parents to start a new SMS.</div></div><button class="btn-navy" onclick="openSMSModal()"><i class="ti ti-plus"></i> Message Parents</button></div>
+      <div class="scope-note"><i class="ti ti-info-circle"></i><span><strong>Messages vs Class Notes vs Announcements:</strong> Messages are two-way replies with one guardian or a group. Class Notes are one-way learning notes or observations for one class, learner or guardian. Announcements are broad multi-class and school-group broadcasts.</span></div>
+      <div class="filter-pills" id="tch-msg-pills"><button class="pill active" onclick="filterTeacherMessages('all', this)">All</button><button class="pill" onclick="filterTeacherMessages('unread', this)">Unread <span class="mini-badge" id="tch-msg-unread-count">2</span></button><button class="pill" onclick="filterTeacherMessages('individual', this)">Guardians</button><button class="pill" onclick="filterTeacherMessages('group', this)">Groups</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;" id="teacher-messages-list"></div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-profile">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>My Profile</span></div><div class="page-title">My Educator Profile</div><div class="page-subtitle">Your Ubuntufy account, teaching details, notification preferences and security settings.</div></div><button class="btn-navy" onclick="openProfileModal()"><i class="ti ti-edit"></i> Edit Profile</button></div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="overview-card">
+          <div class="pr-hero">
+            <div class="pr-avatar" id="pr-avatar">SM</div>
+            <div style="flex:1;"><div class="pr-name" id="pr-name">Dr. Sipho Moyo</div><div class="pr-sub" id="pr-role">Senior Educator · Mathematics &amp; Physical Science</div><div class="pr-sub" id="pr-school">Westridge High School · Circuit 04</div><div class="pr-chips"><span class="mini-badge" id="pr-email">s.moyo@westridgehigh.edu.za</span><span class="mini-badge" id="pr-phone">+27 82 555 0198</span><span class="mini-badge">Verified Educator</span></div></div>
+            <button class="btn-outline" onclick="openSMSModal()"><i class="ti ti-message"></i> Contact Parents</button>
+          </div>
+        </div>
+        <div class="pr-grid">
+          <div class="overview-card">
+            <div class="pr-section-title">Account Information</div>
+            <div class="pr-info-grid">
+              <div class="pr-field"><div class="pr-label">Staff number</div><div class="pr-value">EDU-20481</div></div>
+              <div class="pr-field"><div class="pr-label">Account status</div><div class="pr-value" style="color:var(--green);">Active</div></div>
+              <div class="pr-field"><div class="pr-label">Joined Ubuntufy</div><div class="pr-value">14 January 2024</div></div>
+              <div class="pr-field"><div class="pr-label">Last sign-in</div><div class="pr-value" id="pr-last-login">Today · 07:12</div></div>
+            </div>
+          </div>
+          <div class="overview-card">
+            <div class="pr-section-title">Teaching Profile</div>
+            <div class="pr-info-grid">
+              <div class="pr-field"><div class="pr-label">Subjects</div><div class="pr-value" id="pr-subjects">Mathematics, Physical Science</div></div>
+              <div class="pr-field"><div class="pr-label">Assigned classes</div><div class="pr-value" id="pr-classes">5 class streams</div></div>
+              <div class="pr-field"><div class="pr-label">Learners</div><div class="pr-value">142 assigned</div></div>
+              <div class="pr-field"><div class="pr-label">Department</div><div class="pr-value">Science &amp; Mathematics</div></div>
+            </div>
+          </div>
+          <div class="overview-card">
+            <div class="pr-section-title">Notification Preferences</div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Class note updates</strong><span>Notify guardians when a class note is published.</span></div><button type="button" class="pr-toggle on" id="pref-class-notes" onclick="toggleTeacherPreference('classNotes', this)"></button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Parent SMS receipts</strong><span>Confirm when a guardian SMS is delivered.</span></div><button type="button" class="pr-toggle on" id="pref-sms" onclick="toggleTeacherPreference('smsReceipts', this)"></button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Announcement responses</strong><span>Alert me when parents engage with a broadcast.</span></div><button type="button" class="pr-toggle" id="pref-announcements" onclick="toggleTeacherPreference('announcementResponses', this)"></button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Weekly summary</strong><span>Receive a Monday teaching summary email.</span></div><button type="button" class="pr-toggle on" id="pref-weekly" onclick="toggleTeacherPreference('weeklySummary', this)"></button></div>
+          </div>
+          <div class="overview-card">
+            <div class="pr-section-title">Account &amp; Security</div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Two-factor authentication</strong><span>Extra protection for educator accounts.</span></div><span class="mini-badge" style="color:var(--green);">Enabled</span></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Password</strong><span>Last changed 28 October 2026.</span></div><button type="button" class="btn-outline" onclick="showToast('Password reset link sent to your school email.', 'var(--blue)')">Change</button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Device access</strong><span>3 trusted devices: Laptop, Tablet, Phone.</span></div><button type="button" class="btn-outline" onclick="showToast('Device review opened.', 'var(--navy)')">Review</button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Data privacy</strong><span>POPIA-aligned educator record handling.</span></div><button type="button" class="btn-outline" onclick="switchMainView('help')">Learn more</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-help">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Help &amp; Support</span></div><div class="page-title">Help &amp; Technical Support</div><div class="page-subtitle">Guides, answers and support requests for the Ubuntufy Teacher Suite.</div></div><button class="btn-navy" onclick="openSupportModal()"><i class="ti ti-headset"></i> Contact Support</button></div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="overview-card">
+          <div class="hp-hero"><div class="hp-hero-icon"><i class="ti ti-life-buoy"></i></div><div style="flex:1;"><div class="pr-name">How can we help?</div><div class="pr-sub">Search guides or choose a support topic below. For urgent classroom blockers, send a support request.</div><div class="field" style="margin-top:12px;max-width:520px;"><input type="search" id="help-search" placeholder="Search attendance, marks, notes, parent messaging..." oninput="renderHelpGuides(this.value)" onkeydown="handleHelpSearchKey(event)"></div></div><div class="hp-status"><span class="hp-status-dot"></span> All teacher services operational</div></div>
+        </div>
+        <div class="hp-grid" id="help-guides"></div>
+        <div class="hp-faq-grid">
+          <div class="overview-card"><div class="pr-section-title">Frequently Asked Questions</div><div id="help-faqs"></div></div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="overview-card"><div class="pr-section-title">Support Request</div><div class="pr-sub" style="margin-bottom:12px;">Describe the issue and our school support team will respond during school hours.</div><button class="btn-navy" style="width:100%;" onclick="openSupportModal()"><i class="ti ti-send"></i> Open Support Request</button><button class="btn-outline" style="width:100%;margin-top:8px;" onclick="openSMSModal()"><i class="ti ti-message"></i> Message Parents</button></div>
+            <div class="overview-card"><div class="pr-section-title">System Status</div><div class="hp-status"><span class="hp-status-dot"></span> Portal: Online</div><div class="hp-status"><span class="hp-status-dot"></span> SMS gateway: Connected</div><div class="hp-status"><span class="hp-status-dot"></span> Marks sync: Healthy</div><div class="pr-sub" style="margin-top:10px;">Last checked: 2 minutes ago</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+
+  <div class="page-view" id="view-generic">
+    <div class="content-scroll">
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span id="gen-bc">Module</span></div><div class="page-title" id="gen-title">Section View</div><div class="page-subtitle" id="gen-sub">Educator account information.</div></div><button class="btn-navy" onclick="switchMainView('dashboard')"><i class="ti ti-arrow-left"></i> Return to Dashboard</button></div>
+      <div class="overview-card" style="text-align:center;padding:60px 20px;"><div style="width:60px;height:60px;border-radius:50%;background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;"><i class="ti ti-layout-grid" id="gen-icon"></i></div><h3 style="font-size:18px;font-weight:700;color:var(--navy);" id="gen-head">Educator View</h3><p style="font-size:13px;color:var(--faint);max-width:440px;margin:8px auto 20px;" id="gen-desc">This module is part of the standardized Ubuntufy Teacher Portal Suite.</p><div style="display:flex;gap:10px;justify-content:center;"><button class="btn-navy" onclick="switchMainView('dashboard')"><i class="ti ti-layout-dashboard"></i> Back to Dashboard</button><button class="btn-outline" onclick="openSMSModal()"><i class="ti ti-send"></i> Contact Parents</button></div></div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="stu-drawer-overlay" onclick="closeStudentDrawer(event)">
+  <div class="drawer" onclick="event.stopPropagation()">
+    <div class="drawer-hero">
+      <button class="drawer-close" onclick="closeStudentDrawer()"><i class="ti ti-x"></i></button>
+      <div class="drawer-av" id="dr-av" style="background:var(--navy);color:#fff;">TM</div>
+      <div class="drawer-name" id="dr-name">Learner Name</div>
+      <div class="drawer-meta-row"><span id="dr-id"><i class="ti ti-id"></i> STU-00000</span><span>•</span><span id="dr-grade"><i class="ti ti-school"></i> Grade 10</span><span>•</span><span class="status-pill active" id="dr-status"><i class="ti ti-circle-check"></i> Present</span></div>
+    </div>
+    <div class="tabs"><button class="tab active" onclick="switchDrawerTab('overview', this)">Overview</button><button class="tab" onclick="switchDrawerTab('marks', this)">Marks</button><button class="tab" onclick="switchDrawerTab('attendance', this)">Attendance</button><button class="tab" onclick="switchDrawerTab('contact', this)">Parent Contact</button></div>
+    <div class="drawer-body">
+      <div class="tab-panel active" id="dp-overview"><div><div class="drawer-section-title">Academic Summary</div><div class="drawer-info-grid"><div class="info-block"><span class="info-label">Attendance Rate</span><span class="info-val" id="dr-att">92%</span></div><div class="info-block"><span class="info-label">Average Mark</span><span class="info-val" id="dr-avg">74%</span></div><div class="info-block"><span class="info-label">Last Active</span><span class="info-val" id="dr-active">2 hours ago</span></div><div class="info-block"><span class="info-label">Class Stream</span><span class="info-val" id="dr-stream">Grade 10B</span></div></div></div></div>
+      <div class="tab-panel" id="dp-marks"><div class="drawer-section-title">Recent Assessment Results</div><div id="dr-marks" style="display:flex;flex-direction:column;gap:8px;"></div></div>
+      <div class="tab-panel" id="dp-attendance"><div class="drawer-section-title">Term Attendance</div><div id="dr-attendance-bars"></div><div style="font-size:12px;line-height:1.6;color:var(--muted);margin-top:10px;" id="dr-attendance-text">Attendance records are synced from the class register.</div></div>
+      <div class="tab-panel" id="dp-contact"><div class="drawer-section-title">Guardian Details</div><div class="drawer-info-grid"><div class="info-block"><span class="info-label">Parent / Guardian</span><span class="info-val" id="dr-parent">Parent Name</span></div><div class="info-block"><span class="info-label">Mobile</span><span class="info-val" id="dr-phone">+27 00 000 0000</span></div></div><div style="display:flex;flex-direction:column;gap:7px;margin-top:14px;"><div class="drawer-contact-row"><i class="ti ti-mail"></i><span id="dr-email">guardian@example.com</span></div><div class="drawer-contact-row"><i class="ti ti-map-pin"></i><span>Westridge High School · Circuit 04</span></div></div></div>
+    </div>
+    <div class="drawer-actions"><button class="btn-navy" style="flex:1;" onclick="quickMarkFromDrawer()"><i class="ti ti-star"></i> Record Mark</button><button class="btn-outline" onclick="writeNoteFromDrawer()"><i class="ti ti-notes"></i> Write Note</button><button class="btn-outline" onclick="openSMSModal()"><i class="ti ti-message"></i> Message Parent</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-sms"><div class="sheet"><div class="sheet-hd"><span class="sheet-title">Message Parents</span><button class="sheet-close" onclick="closeSMSModal()"><i class="ti ti-x"></i></button></div><form onsubmit="handleSendSMS(event)"><div class="field"><label>Send To</label><div class="filter-pills" id="sms-mode-chips"><button type="button" class="pill" data-mode="individual" onclick="setSMSMode('individual')">Single guardian</button><button type="button" class="pill active" data-mode="group" onclick="setSMSMode('group')">Class group</button></div></div><div class="field"><label id="sms-target-label">Class group</label><select id="sms-aud" required></select><span id="sms-target-hint" style="display:block;font-size:10.5px;color:var(--faint);line-height:1.45;margin-top:5px;">Everyone in the selected group receives the SMS.</span></div><div class="field"><label>Message (plain text, low-bandwidth)</label><textarea id="sms-text" rows="4" required oninput="calcSMS(this.value)">Dear Parent, this is a reminder that Grade 10B Mathematics homework is due on Friday. Kind regards, Dr. Moyo.</textarea><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:4px;"><span id="sms-counter">0 / 160 characters (1 SMS segment)</span><span style="color:var(--green);font-weight:600;">Gateway: Connected</span></div></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="closeSMSModal()">Cancel</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Send Message</button></div></form></div></div>
+
+<div class="overlay" id="modal-export"><div class="sheet" style="width:480px;"><div class="sheet-hd"><span class="sheet-title">Export Educator Data</span><button class="sheet-close" onclick="closeExportModal()"><i class="ti ti-x"></i></button></div><div class="field"><label>Report Type</label><select id="exp-type"><option>Term 4 Class Marksheet</option><option>Class Attendance Register</option><option>Learner Contact Directory</option><option>Assessment Capture Summary</option></select></div><div class="field"><label>Format</label><select><option>PDF Document</option><option>Excel / CSV Spreadsheet</option></select></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="closeExportModal()">Close</button><button type="button" class="btn-navy" style="flex:2;" onclick="downloadReport()"><i class="ti ti-download"></i> Generate &amp; Download</button></div></div></div>
+
+<div class="overlay" id="modal-profile"><div class="sheet"><div class="sheet-hd"><span class="sheet-title">Edit Educator Profile</span><button type="button" class="sheet-close" onclick="closeProfileModal()"><i class="ti ti-x"></i></button></div><form onsubmit="saveProfile(event)"><div class="field"><label>Full name</label><input type="text" id="pf-name" required></div><div class="field"><label>Role / designation</label><input type="text" id="pf-role" required></div><div class="g2"><div class="field"><label>School email</label><input type="email" id="pf-email" required></div><div class="field"><label>Mobile number</label><input type="text" id="pf-phone" required></div></div><div class="field"><label>School</label><input type="text" id="pf-school" required></div><div class="field"><label>Subjects</label><input type="text" id="pf-subjects" required></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="closeProfileModal()">Cancel</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-device-floppy"></i> Save Changes</button></div></form></div></div>
+
+<div class="overlay" id="modal-support"><div class="sheet"><div class="sheet-hd"><span class="sheet-title">Contact Technical Support</span><button type="button" class="sheet-close" onclick="closeSupportModal()"><i class="ti ti-x"></i></button></div><form onsubmit="submitSupportRequest(event)"><div class="field"><label>Support topic</label><select id="sp-topic"><option>Attendance register</option><option>Marks and assessments</option><option>Class notes or parent notes</option><option>Announcements and SMS</option><option>Login and account access</option><option>Other</option></select></div><div class="field"><label>Priority</label><select id="sp-priority"><option>Normal · school hours</option><option>High · affects my class today</option><option>Urgent · cannot continue teaching</option></select></div><div class="field"><label>Describe the issue</label><textarea id="sp-message" rows="5" required placeholder="Tell us what happened and what you expected to happen..."></textarea></div><div class="field"><label>Attach context</label><select id="sp-context"><option>Include my current class and role</option><option>Include recent activity only</option><option>Do not include account context</option></select></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="closeSupportModal()">Cancel</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Send Request</button></div></form></div></div>
+
+<div class="toast" id="toast"><i class="ti ti-check" id="toast-icon"></i><span id="toast-msg">Operation completed successfully.</span></div>
+
+<script>
+const CLASSES = [
+  {id:'CLS-01',name:'Grade 10B Mathematics',grade:'Grade 10',stream:'10B',period:'Period 3 · 10:00 – 11:00',room:'Room 4B',students:31,present:28,late:2,absent:1,avg:74.2,status:'In Progress'},
+  {id:'CLS-02',name:'Grade 11C Physical Science',grade:'Grade 11',stream:'11C',period:'Period 5 · 11:30 – 12:30',room:'Lab 2',students:29,present:27,late:1,absent:1,avg:68.5,status:'Scheduled'},
+  {id:'CLS-03',name:'Grade 9A Mathematics',grade:'Grade 9',stream:'9A',period:'Period 2 · 08:30 – 09:30',room:'Room 4B',students:34,present:32,late:1,absent:1,avg:71.8,status:'Completed'},
+  {id:'CLS-04',name:'Grade 12A Mathematics',grade:'Grade 12',stream:'12A',period:'Period 7 · 14:00 – 15:00',room:'Room 6A',students:26,present:25,late:0,absent:1,avg:79.4,status:'Scheduled'},
+  {id:'CLS-05',name:'Grade 10C Mathematics',grade:'Grade 10',stream:'10C',period:'Period 4 · 09:00 – 10:00',room:'Room 4B',students:30,present:0,late:0,absent:0,avg:69.1,status:'Marks Pending'}
+];
+
+const STUDENTS = [
+  {id:'STU-88291',name:'Thabo Mokoena',grade:'Grade 10-A',attendance:98,avgMark:87,recentMark:88,colour:'#022448',lastActive:'2 hours ago',status:'present',parent:'Mrs. Mokoena',phone:'+27 82 111 2233',email:'mokoena.parent@email.com',termAtt:[98,95,98,0],marks:[{subj:'Mathematics',type:'Class Test',score:88,icon:'ti-math',colour:'blue'},{subj:'English HL',type:'Essay',score:82,icon:'ti-book',colour:'amber'},{subj:'Physical Science',type:'Practical',score:91,icon:'ti-flask',colour:'teal'}]},
+  {id:'STU-88412',name:'Lerato Molefe',grade:'Grade 10-A',attendance:92,avgMark:74,recentMark:76,colour:'#3b6d11',lastActive:'1 day ago',status:'present',parent:'Mr. Molefe',phone:'+27 73 234 5678',email:'molefe.parent@email.com',termAtt:[95,90,92,0],marks:[{subj:'Mathematics',type:'Assignment',score:76,icon:'ti-math',colour:'blue'},{subj:'History',type:'Essay',score:80,icon:'ti-world',colour:'purple'},{subj:'English HL',type:'Test',score:68,icon:'ti-book',colour:'amber'}]},
+  {id:'STU-88305',name:'Johan Van der Merwe',grade:'Grade 10-B',attendance:85,avgMark:64,recentMark:61,colour:'#185fa5',lastActive:'5 hours ago',status:'late',parent:'Mrs. Van der Merwe',phone:'+27 61 345 6789',email:'vdm.parent@email.com',termAtt:[90,82,85,0],marks:[{subj:'Mathematics',type:'Class Test',score:61,icon:'ti-math',colour:'blue'},{subj:'Physical Science',type:'Lab',score:67,icon:'ti-flask',colour:'teal'},{subj:'Geography',type:'Test',score:58,icon:'ti-ruler',colour:'coral'}]},
+  {id:'STU-88002',name:'Zinhle Gumede',grade:'Grade 11-A',attendance:100,avgMark:92,recentMark:94,colour:'#0f6e56',lastActive:'10 mins ago',status:'present',parent:'Mrs. Gumede',phone:'+27 83 456 7890',email:'gumede.parent@email.com',termAtt:[100,99,100,0],marks:[{subj:'Mathematics',type:'Exam',score:94,icon:'ti-math',colour:'blue'},{subj:'Physical Science',type:'Practical',score:91,icon:'ti-flask',colour:'teal'},{subj:'English HL',type:'Essay',score:89,icon:'ti-book',colour:'amber'}]},
+  {id:'STU-88512',name:'Sipho Ndlovu',grade:'Grade 10-B',attendance:88,avgMark:75,recentMark:72,colour:'#854f0b',lastActive:'3 hours ago',status:'present',parent:'Mr. Ndlovu',phone:'+27 74 567 8901',email:'ndlovu.parent@email.com',termAtt:[92,85,88,0],marks:[{subj:'Business Studies',type:'Assignment',score:78,icon:'ti-currency-dollar',colour:'green'},{subj:'Mathematics',type:'Test',score:66,icon:'ti-math',colour:'blue'},{subj:'History',type:'Essay',score:72,icon:'ti-world',colour:'purple'}]},
+  {id:'STU-88614',name:'Amara Dube',grade:'Grade 10-A',attendance:78,avgMark:58,recentMark:55,colour:'#a32d2d',lastActive:'2 days ago',status:'absent',parent:'Mrs. Dube',phone:'+27 82 678 9012',email:'dube.parent@email.com',termAtt:[85,75,78,0],marks:[{subj:'Mathematics',type:'Class Test',score:52,icon:'ti-math',colour:'blue'},{subj:'English HL',type:'Essay',score:60,icon:'ti-book',colour:'amber'},{subj:'Life Orientation',type:'Portfolio',score:65,icon:'ti-palette',colour:'gray'}]},
+  {id:'STU-88701',name:'Bongani Zwane',grade:'Grade 12-C',attendance:95,avgMark:86,recentMark:88,colour:'#022448',lastActive:'4 hours ago',status:'present',parent:'Mrs. Zwane',phone:'+27 73 789 0123',email:'zwane.parent@email.com',termAtt:[96,94,95,0],marks:[{subj:'Mathematics',type:'Trial Exam',score:88,icon:'ti-math',colour:'blue'},{subj:'Physical Science',type:'Trial Exam',score:85,icon:'ti-flask',colour:'teal'},{subj:'English HL',type:'Trial Exam',score:79,icon:'ti-book',colour:'amber'}]},
+  {id:'STU-88803',name:'Chloe Khoza',grade:'Grade 11-A',attendance:93,avgMark:82,recentMark:80,colour:'#3b6d11',lastActive:'6 hours ago',status:'late',parent:'Mr. Khoza',phone:'+27 61 890 1234',email:'khoza.parent@email.com',termAtt:[95,91,93,0],marks:[{subj:'Life Sciences',type:'Test',score:86,icon:'ti-flask',colour:'teal'},{subj:'Mathematics',type:'Class Test',score:74,icon:'ti-math',colour:'blue'},{subj:'English HL',type:'Essay',score:83,icon:'ti-book',colour:'amber'}]},
+  {id:'STU-88905',name:'David Motsuenyane',grade:'Grade 10-B',attendance:90,avgMark:71,recentMark:69,colour:'#185fa5',lastActive:'1 hour ago',status:'present',parent:'Mrs. Motsuenyane',phone:'+27 83 901 2345',email:'mot.parent@email.com',termAtt:[93,88,90,0],marks:[{subj:'Mathematics',type:'Assignment',score:69,icon:'ti-math',colour:'blue'},{subj:'Geography',type:'Test',score:74,icon:'ti-ruler',colour:'coral'},{subj:'Business Studies',type:'Test',score:66,icon:'ti-currency-dollar',colour:'green'}]},
+  {id:'STU-89001',name:'Lindiwe Shabalala',grade:'Grade 12-C',attendance:96,avgMark:93,recentMark:94,colour:'#5b3fa0',lastActive:'30 mins ago',status:'present',parent:'Mr. Shabalala',phone:'+27 74 012 3456',email:'shabalala.parent@email.com',termAtt:[97,95,96,0],marks:[{subj:'Mathematics',type:'Trial Exam',score:96,icon:'ti-math',colour:'blue'},{subj:'Physical Science',type:'Trial Exam',score:93,icon:'ti-flask',colour:'teal'},{subj:'English HL',type:'Trial Exam',score:91,icon:'ti-book',colour:'amber'}]}
+];
+
+let RECENT_MARKS = [
+  {student:'Thabo Mokoena',subject:'Mathematics',type:'Class Test',score:92,time:'10 mins ago'},
+  {student:'Zanele Ndlovu',subject:'English HL',type:'Assignment',score:78,time:'2 hours ago'},
+  {student:'Ethan Smith',subject:'Physical Science',type:'Practical',score:45,time:'Yesterday'},
+  {student:'Lethabo Zulu',subject:'Mathematics',type:'Class Test',score:64,time:'Yesterday'}
+];
+
+let NOTES = [
+  {title:'Calculus Chapter 7 – homework',category:'Homework',classes:'Grade 10B Mathematics',date:'17 Nov 2026',body:'Complete exercises 7.1 to 7.4 in your workbooks before Friday.'},
+  {title:'Physical Science practical preparation',category:'Study Notes',classes:'Grade 11C Physical Science',date:'16 Nov 2026',body:'Revise the refraction experiment and bring your lab notebooks.'},
+  {title:'Grade 9A test reminder',category:'Reminder',classes:'Grade 9A Mathematics',date:'14 Nov 2026',body:'The algebra test takes place next Tuesday during period 2.'},
+  {title:'Matric trial exam timetable',category:'Resource',classes:'Grade 12A Mathematics',date:'12 Nov 2026',body:'The full trial examination timetable is now available on the school portal.'},
+  {title:'Thabo · Chapter 7 progress observation',category:'Achievement',classes:'Grade 10B Mathematics',date:'17 Nov 2026',body:'Thabo has shown strong improvement in calculus. Keep encouraging daily practice before the final exam.',student:'Thabo Mokoena',parent:'Mrs. Mokoena'}
+];
+
+let ANNOUNCEMENTS = [
+  {subject:'Homework: Mathematics Grade 10 – Chapter 7',audience:'Grade 10B Mathematics',date:'17 Nov 2026',recipients:31,status:'Delivered'},
+  {subject:'Test Alert: Mathematics Midterm – Grade 10',audience:'Grade 10B Mathematics',date:'12 Nov 2026',recipients:31,status:'Delivered'},
+  {subject:'Parent Meeting: Grade 11 Physical Science',audience:'Grade 11C Physical Science',date:'08 Nov 2026',recipients:29,status:'Delivered'}
+];
+
+let TEACHER_MESSAGES = [
+  {id:'TM1',name:'Mrs. Mokoena (Thabo Mokoena)',audience:'parent:STU-88291',audienceType:'individual',subject:'Re: Chapter 7 homework',body:'Thank you for the reminder. Thabo has completed exercises 7.1 to 7.4.',date:'Yesterday',unread:true},
+  {id:'TM2',name:'Mr. Molefe (Lerato Molefe)',audience:'parent:STU-88412',audienceType:'individual',subject:'Lerato’s Mathematics mark',body:'Could you please explain the assignment score of 76%? Lerato would like to improve before the test.',date:'16 Nov 2026',unread:true},
+  {id:'TM3',name:'Parents of Grade 10B Mathematics (31)',audience:'group:Grade 10B Mathematics',audienceType:'group',subject:'Term 4 marksheet deadline',body:'Please submit all Term 4 class marksheets by Friday 27 November.',date:'12 Nov 2026',unread:false}
+];
+
+const ANN_CLASSES = {
+  'Grade 10':[{name:'10A – Mathematics',students:34,parents:28,checked:true},{name:'10B – Mathematics',students:31,parents:31,checked:true},{name:'10C – Mathematics',students:30,parents:25,checked:false}],
+  'Grade 11':[{name:'11A – Physical Science',students:29,parents:27,checked:false},{name:'11B – Physical Science',students:28,parents:24,checked:false}],
+  'Grade 12':[{name:'12A – Mathematics',students:26,parents:26,checked:false},{name:'12B – Life Sciences',students:24,parents:22,checked:false}],
+  'Staff':[{name:'All Staff',students:0,parents:42,checked:false},{name:'Mathematics Department',students:0,parents:8,checked:false}]
+};
+
+const ACTIVITY = [
+  {icon:'ti-calendar-check',color:'green',title:'Attendance submitted – Grade 9A',desc:'32 present, 1 late, 1 absent. Report synced to the office.',time:'1 hour ago'},
+  {icon:'ti-star',color:'blue',title:'Marks uploaded – Grade 10B Mathematics',desc:'Class Test 3 results for 28 learners captured.',time:'2 hours ago'},
+  {icon:'ti-message',color:'amber',title:'Parent reply received',desc:'A guardian replied to the Grade 11C homework notice.',time:'3 hours ago'}
+];
+
+const TEACHER_PROFILE = {name:'Dr. Sipho Moyo',role:'Senior Educator · Mathematics & Physical Science',school:'Westridge High School · Circuit 04',email:'s.moyo@westridgehigh.edu.za',phone:'+27 82 555 0198',subjects:'Mathematics, Physical Science'};
+let TEACHER_PREFS = {classNotes:true,smsReceipts:true,announcementResponses:false,weeklySummary:true};
+const HELP_GUIDES = [
+  {icon:'ti-clipboard-check',title:'Take attendance',desc:'Mark a register present, late or absent, then finalise and submit.',target:'attendance'},
+  {icon:'ti-star',title:'Capture marks',desc:'Submit assessments with live score checks and guardian SMS options.',target:'marks'},
+  {icon:'ti-notes',title:'Write class or parent notes',desc:'Publish class learning notes or target one learner’s guardian.',target:'notes'},
+  {icon:'ti-speakerphone',title:'Send announcements',desc:'Broadcast to multiple classes, grades and parent groups.',target:'announcements'},
+  {icon:'ti-message',title:'Message parents',desc:'Read guardian replies or send a low-bandwidth SMS to one guardian or a group.',target:'messages'},
+  {icon:'ti-user',title:'Update my profile',desc:'Review account details, preferences and security settings.',target:'profile'}
+];
+const HELP_FAQS = [
+  {q:'When should I use Class Notes instead of Announcements?',a:'Use Class Notes for one class, one learner or a specific parent. Use Announcements for teacher/admin broadcasts to multiple classes, grades or staff groups.'},
+  {q:'Can I target one parent with a note?',a:'Yes. In Class Notes, choose a parent/guardian from the Target Parent field. The note will only be visible to that verified guardian and the school administration.'},
+  {q:'How do I correct an attendance register?',a:'Open Attendance, select the class, update the learner status, then finalise and submit again. The latest submitted register replaces the draft.'},
+  {q:'Where do I read parent replies?',a:'Open Messages from the Teaching menu. Replies from guardians and class groups appear there; use Message Parents to start a new SMS.'},
+  {q:'Are parent SMS messages sent immediately?',a:'Messages are queued to the school SMS gateway. Delivery depends on network availability and verified guardian contact details.'},
+  {q:'Who can see my educator profile?',a:'Your name, school and subjects are visible to school administration. Personal contact details remain private and are governed by POPIA.'}
+];
+
+let attendanceState = {};
+let currentMainView = 'dashboard';
+let classChartMode = 'avg';
+let activeClassFilter = 'all';
+let activeStudentFilter = 'all';
+let selectedStudent = null;
+let annGradeFilter = 'Grade 10';
+let markSMSOn = true;
+let attDraftSaved = false;
+let studentPage = 1;
+const STUDENT_PAGE_SIZE = 7;
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupSidebar();
+  renderDate();
+  renderDashCharts();
+  renderActivity();
+  renderClassTable();
+  renderStudentsTable();
+  renderAttendance();
+  renderRecentMarks();
+  renderTeacherMessages();
+  renderNotes();
+  populateNoteTargets();
+  updateNoteParentPreview();
+  renderProfile();
+  renderHelpGuides();
+  renderAnnouncements();
+  renderClassSnapshot();
+  renderAudClasses();
+  updateAnnPreview();
+  updateMarkPreview();
+  setSMSMode(smsMode);
+  const sel = document.getElementById('mk-student');
+  STUDENTS.forEach(s => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name + ' · ' + s.grade; sel.appendChild(o); });
+  calcSMS(document.getElementById('sms-text').value);
+});
+
+function setupSidebar() {
+  const toggleBtn = document.getElementById('sidebar-toggle');
+  const sidebar = document.getElementById('sidebar');
+  const main = document.getElementById('main');
+  const icon = document.getElementById('toggle-icon');
+  toggleBtn.addEventListener('click', () => {
+    const col = sidebar.classList.toggle('collapsed');
+    main.classList.toggle('collapsed', col);
+    toggleBtn.classList.toggle('collapsed', col);
+    icon.className = col ? 'ti ti-chevron-right' : 'ti ti-chevron-left';
+  });
+}
+
+function toggleMobileSidebar() { document.getElementById('sidebar').classList.toggle('mobile-open'); }
+
+function renderDate() {
+  const el = document.getElementById('d-date-str');
+  if (el) el.textContent = new Date().toLocaleDateString('en-ZA', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+function switchMainView(viewName, clickedBtn) {
+  currentMainView = viewName;
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.querySelectorAll('.sidebar-nav .nav-link').forEach(btn => btn.classList.remove('active'));
+  const activeBtn = clickedBtn || document.querySelector('.sidebar-nav .nav-link[data-view="' + viewName + '"]');
+  if (activeBtn) activeBtn.classList.add('active');
+  document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+
+  const titles = {
+    dashboard:{title:'Dashboard',sub:'Educator Overview'},
+    classes:{title:'My Classes',sub:'Manage your assigned class streams and registers.'},
+    students:{title:'Students',sub:'Learner profiles, progress and guardian contacts.'},
+    attendance:{title:'Attendance',sub:'Mark and submit your class attendance registers.'},
+    marks:{title:'Marks & Assessments',sub:'Capture results and review recent assessments.'},
+    notes:{title:'Class Notes',sub:'One-way notes and observations for one class, learner or guardian.'},
+    messages:{title:'Messages',sub:'Two-way replies from guardians and class groups.'},
+    announcements:{title:'Announcements',sub:'Broad multi-class and school-group broadcasts via portal and SMS.'},
+    profile:{title:'My Educator Profile',sub:'Dr. Sipho Moyo · Senior Educator account.'},
+    help:{title:'Help & Technical Support',sub:'Ubuntufy educator knowledge base and support.'}
+  };
+  const info = titles[viewName] || {title:viewName.toUpperCase(),sub:'Educator section records'};
+  document.getElementById('page-hdr-title').textContent = info.title;
+  document.getElementById('page-hdr-sub').textContent = info.sub;
+
+  if (document.getElementById('view-' + viewName)) {
+    document.getElementById('view-' + viewName).classList.add('active');
+  } else {
+    const gen = document.getElementById('view-generic');
+    gen.classList.add('active');
+    document.getElementById('gen-title').textContent = info.title;
+    document.getElementById('gen-head').textContent = info.title;
+    document.getElementById('gen-sub').textContent = info.sub;
+    document.getElementById('gen-bc').textContent = info.title;
+  }
+  if (viewName === 'profile') renderProfile();
+  if (viewName === 'help') renderHelpGuides(document.getElementById('help-search')?.value || '');
+  if (viewName === 'attendance') renderAttendance();
+  if (viewName === 'students') renderStudentsTable();
+  if (viewName === 'classes') { renderClassTable(); renderClassSnapshot(); }
+  if (viewName === 'announcements') { renderAudClasses(); updateAnnPreview(); }
+  if (viewName === 'marks') updateMarkPreview();
+}
+
+function perfClass(mark) { return mark >= 85 ? 'excellent' : mark >= 70 ? 'good' : mark >= 55 ? 'average' : 'risk'; }
+function initials(name) { return name.trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase(); }
+
+function renderDashCharts() {
+  const box = document.getElementById('dash-class-bars');
+  const max = 100;
+  box.innerHTML = CLASSES.map(c => {
+    const val = classChartMode === 'att' ? Math.round((c.present / c.students) * 100) : c.avg;
+    const pct = Math.round(val / max * 100);
+    return '<div class="grade-row"><span class="grade-row-label">' + c.stream + '</span><div class="grade-track"><div class="grade-fill ' + (classChartMode === 'att' ? 'alt' : '') + '" style="width:' + pct + '%"></div></div><span class="grade-value">' + val + '%</span></div>';
+  }).join('');
+}
+
+function setClassChartMode(mode, btn) {
+  classChartMode = mode;
+  document.querySelectorAll('.chart-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDashCharts();
+}
+
+function renderActivity() {
+  document.getElementById('dash-activity-list').innerHTML = ACTIVITY.map(a => '<div class="activity-item"><div class="activity-icon ' + a.color + '"><i class="ti ' + a.icon + '"></i></div><div class="activity-body"><div class="activity-row"><span class="activity-title">' + a.title + '</span><span class="activity-time">' + a.time + '</span></div><div class="activity-desc">' + a.desc + '</div></div></div>').join('');
+}
+
+function renderClassTable() {
+  const tbody = document.getElementById('class-table-body');
+  if (!tbody) return;
+  const q = (document.getElementById('class-search')?.value || '').toLowerCase().trim();
+  const grade = document.getElementById('class-grade')?.value || 'all';
+  const filtered = CLASSES.filter(c => {
+    const matchGrade = grade === 'all' || c.grade === grade;
+    const matchStatus = activeClassFilter === 'all' || c.status === activeClassFilter;
+    const matchQ = !q || c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
+    return matchGrade && matchStatus && matchQ;
+  });
+  tbody.innerHTML = filtered.map(c => {
+    const rate = c.students ? Math.round(c.present / c.students * 100) : 0;
+    const cls = c.status === 'In Progress' ? 'pending' : c.status === 'Completed' ? 'approved' : c.status === 'Marks Pending' ? 'incomplete' : 'active';
+    const icon = c.status === 'Completed' ? 'ti-check' : c.status === 'Marks Pending' ? 'ti-alert-circle' : 'ti-clock';
+    return '<tr onclick="openClassAttendance(\'' + c.name + '\')"><td><div class="student-cell"><div class="stu-avatar"><i class="ti ti-chalkboard"></i></div><div><div class="stu-name">' + c.name + '</div><div class="stu-id">' + c.id + '</div></div></div></td><td><span class="grade-badge">' + c.stream + '</span></td><td>' + c.period + '<div class="stu-id">' + c.room + '</div></td><td><strong>' + c.students + '</strong></td><td>' + (rate ? rate + '% (' + c.present + '/' + c.students + ')' : 'Not marked') + '</td><td><strong>' + c.avg.toFixed(1) + '%</strong></td><td><span class="status-pill ' + cls + '"><i class="ti ' + icon + '"></i> ' + c.status + '</span></td><td style="text-align:right;" onclick="event.stopPropagation()"><button class="act-btn" title="Attendance" onclick="openClassAttendance(\'' + c.name + '\')"><i class="ti ti-clipboard-check"></i></button><button class="act-btn" title="Marks" onclick="switchMainView(\'marks\')"><i class="ti ti-star"></i></button></td></tr>';
+  }).join('') || '<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--faint);">No classes match your filters.</td></tr>';
+}
+
+function filterClasses(status, btn) {
+  activeClassFilter = status;
+  document.querySelectorAll('#class-pills .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderClassTable();
+}
+
+function openClassAttendance(name) {
+  const sel = document.getElementById('att-class-select');
+  if (sel && Array.from(sel.options).some(o => o.value === name)) sel.value = name;
+  switchMainView('attendance');
+}
+
+function gradeFromClass(name) {
+  const match = name.match(/Grade\s+(\d+)/);
+  return match ? 'Grade ' + match[1] : '';
+}
+
+function rosterForClass(name) {
+  const grade = gradeFromClass(name);
+  const list = STUDENTS.filter(s => s.grade.startsWith(grade));
+  return list.length ? list : STUDENTS.slice();
+}
+
+function renderClassSnapshot() {
+  const sel = document.getElementById('cx-class-select');
+  if (!sel) return;
+  const cls = CLASSES.find(c => c.name === sel.value) || CLASSES[0];
+  const roster = rosterForClass(cls.name);
+  const marked = cls.present + cls.late + cls.absent;
+  const sub = document.getElementById('cx-snapshot-sub');
+  if (sub) sub.textContent = cls.name + ' · ' + cls.period + ' · ' + cls.room;
+  const strip = document.getElementById('cx-stat-strip');
+  if (strip) strip.innerHTML = [
+    {icon:'ti-users',color:'blue',val:cls.students,label:'Total learners'},
+    {icon:'ti-circle-check',color:'green',val:cls.present,label:'Present'},
+    {icon:'ti-clock',color:'amber',val:cls.late,label:'Late'},
+    {icon:'ti-x',color:'red',val:cls.absent,label:'Absent'}
+  ].map(t => '<div class="stat-tile"><div class="stat-tile-icon ' + t.color + '"><i class="ti ' + t.icon + '"></i></div><div><div class="stat-tile-val">' + t.val + '</div><div class="stat-tile-label">' + t.label + '</div></div></div>').join('');
+  const badge = document.getElementById('cx-att-badge');
+  if (badge) badge.textContent = marked + ' of ' + cls.students + ' marked';
+  const nums = document.getElementById('cx-att-numbers');
+  if (nums) nums.innerHTML = [
+    {val:cls.present,label:'Present',color:'var(--green)'},
+    {val:cls.late,label:'Late',color:'var(--amber-dark)'},
+    {val:cls.absent,label:'Absent',color:'var(--red)'}
+  ].map(t => '<div class="stat-tile"><div><div class="stat-tile-val" style="color:' + t.color + ';">' + t.val + '</div><div class="stat-tile-label">' + t.label + '</div></div></div>').join('');
+  const compound = document.getElementById('cx-att-compound');
+  if (compound) {
+    const total = cls.students || 1;
+    const rest = Math.max(0, total - cls.present - cls.late - cls.absent);
+    const p = [['var(--green)',cls.present],['var(--amber)',cls.late],['var(--red)',cls.absent],['var(--surface)',rest]];
+    compound.innerHTML = p.map(seg => '<span class="cx-compound-seg" style="background:' + seg[0] + ';width:' + (seg[1] / total * 100) + '%;"></span>').join('');
+  }
+  const progress = document.getElementById('cx-progress');
+  if (progress) {
+    const atRisk = roster.filter(s => s.avgMark < 60).length;
+    const top = roster.reduce((a, b) => !a || b.avgMark > a.avgMark ? b : a, null);
+    progress.innerHTML = '<div class="prog-tile"><div class="prog-label">Average grade</div><div class="prog-val">' + cls.avg.toFixed(1) + '%</div><div class="prog-trend up"><i class="ti ti-trending-up"></i> +2.4% this week</div></div><div class="prog-tile"><div class="prog-label">Assignments done</div><div class="prog-val">12/15</div><div class="prog-trend">Curriculum target 80%</div></div><div class="prog-tile"><div class="prog-label">At-risk learners</div><div class="prog-val" style="color:' + (atRisk ? 'var(--red)' : 'var(--green)') + ';">' + atRisk + '</div><div class="prog-trend ' + (atRisk ? 'down' : 'up') + '"><i class="ti ' + (atRisk ? 'ti-alert-triangle' : 'ti-check') + '"></i> ' + (atRisk ? 'Need intervention' : 'All on track') + '</div></div><div class="prog-tile"><div class="prog-label">Top performer</div><div class="prog-val" style="font-size:15px;">' + (top ? top.name.split(' ')[0] : '—') + '</div><div class="prog-trend">' + (top ? top.avgMark + '% · ' + gradeLabel(top.avgMark) : 'No records') + '</div></div>';
+  }
+}
+
+function gradeLabel(mark) { return mark >= 85 ? 'Excellent' : mark >= 70 ? 'Good' : mark >= 55 ? 'Average' : 'At Risk'; }
+
+function quickMarkClass() {
+  const sel = document.getElementById('cx-class-select');
+  const roster = rosterForClass(sel ? sel.value : CLASSES[0].name);
+  const target = roster.find(s => s.avgMark < 60) || roster[0];
+  if (!target) { showToast('No learners available for this class.', 'var(--red)'); return; }
+  switchMainView('marks');
+  setTimeout(() => {
+    const studentSel = document.getElementById('mk-student');
+    if (studentSel) studentSel.value = target.id;
+    const score = document.getElementById('mk-score');
+    if (score) score.focus();
+  }, 60);
+  showToast('Marks view opened for ' + target.name + '.', 'var(--navy)');
+}
+
+function filteredStudents() {
+  const q = (document.getElementById('student-search')?.value || '').toLowerCase().trim();
+  const grade = document.getElementById('student-grade')?.value || 'all';
+  return STUDENTS.filter(s => {
+    const matchGrade = grade === 'all' || s.grade.startsWith(grade);
+    const matchStatus = activeStudentFilter === 'all' || (activeStudentFilter === 'risk' ? s.avgMark < 60 : s.status === activeStudentFilter);
+    const matchQ = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+    return matchGrade && matchStatus && matchQ;
+  });
+}
+
+function renderStudentPagination(pages) {
+  const el = document.getElementById('student-pagination');
+  if (!el) return;
+  let html = '<button type="button" class="stu-mini-btn" onclick="setStudentPage(' + (studentPage - 1) + ')" ' + (studentPage === 1 ? 'disabled' : '') + '><i class="ti ti-chevron-left"></i></button>';
+  for (let i = 1; i <= pages; i++) html += '<button type="button" class="stu-mini-btn ' + (i === studentPage ? 'active' : '') + '" onclick="setStudentPage(' + i + ')">' + i + '</button>';
+  html += '<button type="button" class="stu-mini-btn" onclick="setStudentPage(' + (studentPage + 1) + ')" ' + (studentPage === pages ? 'disabled' : '') + '><i class="ti ti-chevron-right"></i></button>';
+  el.innerHTML = html;
+}
+
+function setStudentPage(page) {
+  const pages = Math.max(1, Math.ceil(filteredStudents().length / STUDENT_PAGE_SIZE));
+  studentPage = Math.max(1, Math.min(pages, page));
+  renderStudentsTable();
+}
+
+function setStudentGradeFilter(grade, btn) {
+  studentPage = 1;
+  const sel = document.getElementById('student-grade');
+  if (sel) sel.value = grade;
+  document.querySelectorAll('#student-grade-chips .grade-chip').forEach(c => c.classList.toggle('active', c === btn));
+  renderStudentsTable();
+}
+
+function syncStudentGradeChips() {
+  studentPage = 1;
+  const grade = document.getElementById('student-grade')?.value || 'all';
+  const label = grade === 'all' ? 'All Grades' : grade;
+  document.querySelectorAll('#student-grade-chips .grade-chip').forEach(c => c.classList.toggle('active', c.textContent.trim() === label));
+  renderStudentsTable();
+}
+
+function renderStudentsTable() {
+  const tbody = document.getElementById('student-table-body');
+  if (!tbody) return;
+  const filtered = filteredStudents();
+  const pages = Math.max(1, Math.ceil(filtered.length / STUDENT_PAGE_SIZE));
+  if (studentPage > pages) studentPage = pages;
+  if (studentPage < 1) studentPage = 1;
+  const start = (studentPage - 1) * STUDENT_PAGE_SIZE;
+  const pageList = filtered.slice(start, start + STUDENT_PAGE_SIZE);
+  const info = document.getElementById('student-page-info');
+  if (info) info.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + Math.min(start + STUDENT_PAGE_SIZE, filtered.length) + ' of ' + filtered.length + ' learners' : 'Showing 0 learners';
+  tbody.innerHTML = pageList.map(s => {
+    const perf = perfClass(s.avgMark);
+    const cls = s.status === 'present' ? 'approved' : s.status === 'late' ? 'pending' : 'incomplete';
+    const icon = s.status === 'present' ? 'ti-circle-check' : s.status === 'late' ? 'ti-clock' : 'ti-x';
+    return '<tr onclick="openStudentDrawer(\'' + s.id + '\')"><td><div class="student-cell"><div class="stu-avatar" style="background:' + s.colour + '20;color:' + s.colour + ';">' + initials(s.name) + '</div><div><div class="stu-name">' + s.name + '</div><div class="stu-id">' + s.id + '</div></div></div></td><td><span class="id-chip">' + s.id + '</span></td><td><span class="grade-badge">' + s.grade + '</span></td><td><strong>' + s.attendance + '%</strong></td><td><span class="mini-badge perf-' + perf + '">' + s.recentMark + '% · ' + gradeLabel(s.recentMark) + '</span></td><td>' + s.lastActive + '</td><td><span class="status-pill ' + cls + '"><i class="ti ' + icon + '"></i> ' + s.status + '</span></td><td style="text-align:right;" onclick="event.stopPropagation()"><button class="act-btn" title="View profile" onclick="openStudentDrawer(\'' + s.id + '\')"><i class="ti ti-eye"></i></button><button class="act-btn" title="Record mark" onclick="quickMarkFromList(\'' + s.id + '\')"><i class="ti ti-star"></i></button></td></tr>';
+  }).join('') || '<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--faint);">No learners match your filters.</td></tr>';
+  renderStudentPagination(pages);
+}
+
+function filterStudents(status, btn) {
+  activeStudentFilter = status;
+  studentPage = 1;
+  document.querySelectorAll('#student-pills .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderStudentsTable();
+}
+
+function renderAttendance() {
+  const tbody = document.getElementById('att-table-body');
+  if (!tbody) return;
+  const q = (document.getElementById('att-search')?.value || '').toLowerCase().trim();
+  const className = document.getElementById('att-class-select')?.value || CLASSES[0].name;
+  const roster = rosterForClass(className);
+  const list = roster.filter(s => !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q));
+  const icons = {present:'ti-circle-check',late:'ti-clock',absent:'ti-x'};
+  const labels = {present:'Present',late:'Late',absent:'Absent'};
+  tbody.innerHTML = list.map((s, i) => {
+    const state = attendanceState[s.id] || '';
+    const seg = ['present','late','absent'].map(status => '<button type="button" class="seg-btn ' + (state === status ? 'sel-' + status : '') + '" onclick="setAttendance(\'' + s.id + '\',\'' + status + '\')">' + (state === status ? '<i class="ti ' + icons[status] + '"></i> ' : '') + labels[status] + '</button>').join('');
+    const previous = s.status === 'present' ? 'Present' : s.status === 'late' ? 'Late' : 'Absent';
+    return `<tr class="att-row row-${state || 'unmarked'}" id="att-row-${s.id}"><td class="att-row-num">${String(i + 1).padStart(2, '0')}</td><td><div class="student-cell"><div class="stu-avatar" style="background:${s.colour}20;color:${s.colour};">${initials(s.name)}</div><div><div class="stu-name">${s.name}</div><div class="stu-id">${s.grade}</div></div></div></td><td><span class="id-chip">${s.id}</span></td><td><span class="grade-badge">${s.grade}</span></td><td style="text-align:center;"><div class="seg-ctrl">${seg}</div></td><td style="text-align:right;"><span class="last-record ${s.status}">${previous}</span></td></tr>`;
+  }).join('') || '<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--faint);">No learners match your search.</td></tr>';
+  const marked = roster.filter(s => attendanceState[s.id]).length;
+  const counts = {present:0,late:0,absent:0};
+  roster.forEach(s => { if (attendanceState[s.id]) counts[attendanceState[s.id]]++; });
+  document.getElementById('att-total').textContent = roster.length;
+  document.getElementById('att-present').textContent = counts.present;
+  document.getElementById('att-late').textContent = counts.late;
+  document.getElementById('att-absent').textContent = counts.absent;
+  document.getElementById('att-marked').textContent = marked + '/' + roster.length;
+  const pct = roster.length ? Math.round(marked / roster.length * 100) : 0;
+  document.getElementById('att-prog-fill').style.width = pct + '%';
+  document.getElementById('att-prog-pct').textContent = pct + '%';
+  const dateStr = new Date().toLocaleDateString('en-ZA', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const sessionDate = document.getElementById('att-session-date');
+  if (sessionDate) sessionDate.textContent = className + ' · ' + dateStr;
+  const titleDesc = document.getElementById('att-date-title');
+  if (titleDesc) titleDesc.textContent = className + ' · ' + dateStr + ' · Three-state register with autosave.';
+  const auto = document.getElementById('att-autosave-label');
+  if (auto) auto.textContent = attDraftSaved ? 'Draft saved · all changes synced' : 'Auto-saving draft · all changes saved';
+}
+
+function setAttendance(id, status) {
+  attendanceState[id] = status;
+  attDraftSaved = false;
+  renderAttendance();
+}
+
+function markAllAttendance(status) {
+  const roster = rosterForClass(document.getElementById('att-class-select')?.value || CLASSES[0].name);
+  const q = (document.getElementById('att-search')?.value || '').toLowerCase().trim();
+  roster.filter(s => !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q)).forEach(s => attendanceState[s.id] = status);
+  attDraftSaved = false;
+  renderAttendance();
+  const colour = status === 'present' ? 'var(--green)' : status === 'late' ? 'var(--amber-dark)' : 'var(--red)';
+  showToast('Visible learners marked ' + status + '.', colour);
+}
+
+function saveAttendanceDraft() {
+  attDraftSaved = true;
+  const auto = document.getElementById('att-autosave-label');
+  if (auto) auto.textContent = 'Draft saved at ' + new Date().toLocaleTimeString('en-ZA', {hour:'2-digit',minute:'2-digit'});
+  showToast('Attendance draft saved successfully.', 'var(--navy)');
+}
+
+function submitAttendance() {
+  const roster = rosterForClass(document.getElementById('att-class-select')?.value || CLASSES[0].name);
+  const unmarked = roster.filter(s => !attendanceState[s.id]).length;
+  if (unmarked) { showToast('Mark all ' + roster.length + ' learners before finalising (' + unmarked + ' remaining).', 'var(--red)'); return; }
+  roster.forEach(s => { s.status = attendanceState[s.id]; });
+  attDraftSaved = true;
+  renderAttendance();
+  showToast('Attendance finalised and submitted to the school office!', 'var(--green)');
+}
+
+function renderRecentMarks() {
+  const body = document.getElementById('marks-recent-body');
+  if (!body) return;
+  const q = (document.getElementById('marks-search')?.value || '').toLowerCase().trim();
+  const list = RECENT_MARKS.filter(m => !q || m.student.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q));
+  body.innerHTML = list.map(m => {
+    const perf = perfClass(m.score);
+    return '<tr><td><div class="student-cell"><div class="stu-avatar">' + initials(m.student) + '</div><div><div class="stu-name">' + m.student + '</div><div class="stu-id">' + m.subject + '</div></div></div></td><td>' + m.type + ' · ' + (m.term || 'Term 4') + '</td><td>' + m.time + '</td><td style="text-align:right;"><span class="mini-badge perf-' + perf + ' mark-chip">' + m.score + '%</span></td></tr>';
+  }).join('') || '<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--faint);">No marks found.</td></tr>';
+}
+
+function updateMarkPreview() {
+  const input = document.getElementById('mk-score');
+  const box = document.getElementById('mk-preview');
+  const big = document.getElementById('mk-score-big');
+  const badge = document.getElementById('mk-score-badge');
+  if (!input || !box) return;
+  const raw = parseInt(input.value, 10);
+  if (isNaN(raw)) {
+    box.textContent = 'Enter a score to preview the performance level.';
+    if (big) { big.textContent = '–'; big.style.color = 'var(--faint)'; }
+    if (badge) { badge.textContent = 'Enter mark'; badge.style.cssText = 'background:var(--surface);color:var(--faint);'; }
+    return;
+  }
+  const score = Math.max(0, Math.min(100, raw));
+  const perf = perfClass(score);
+  const colours = {excellent:'var(--green)',good:'var(--blue)',average:'var(--amber-dark)',risk:'var(--red)'};
+  if (big) { big.textContent = score + '%'; big.style.color = colours[perf]; }
+  if (badge) { badge.textContent = gradeLabel(score); badge.className = 'score-badge perf-' + perf; }
+  box.innerHTML = '<strong>Live preview:</strong> ' + score + '% · <span class="perf-text-' + perf + '">' + gradeLabel(score).toUpperCase() + '</span> · ' + (markSMSOn ? 'Guardian SMS queued on save.' : 'Guardian SMS is off.');
+}
+
+function toggleMarkSMS() {
+  markSMSOn = !markSMSOn;
+  const toggle = document.getElementById('mk-sms-toggle');
+  if (toggle) toggle.classList.toggle('on', markSMSOn);
+  const title = document.getElementById('mk-sms-title');
+  const sub = document.getElementById('mk-sms-sub');
+  if (title) title.textContent = markSMSOn ? 'SMS Notification Enabled' : 'SMS Notification Disabled';
+  if (sub) sub.textContent = markSMSOn ? 'The guardian receives an automated SMS summary on submission.' : 'The mark will be stored without sending an SMS.';
+  updateMarkPreview();
+  showToast(markSMSOn ? 'Guardian SMS notifications enabled.' : 'Guardian SMS notifications disabled.', 'var(--navy)');
+}
+
+function clearMarkForm() {
+  const student = document.getElementById('mk-student');
+  const subject = document.getElementById('mk-subject');
+  const type = document.getElementById('mk-type');
+  const term = document.getElementById('mk-term');
+  const score = document.getElementById('mk-score');
+  const remarks = document.getElementById('mk-remarks');
+  if (student) student.value = '';
+  if (subject) subject.selectedIndex = 0;
+  if (type) type.selectedIndex = 0;
+  if (term) term.value = 'Term 4';
+  if (score) score.value = '';
+  if (remarks) remarks.value = '';
+  updateMarkPreview();
+}
+
+function submitMark(e) {
+  e.preventDefault();
+  const sel = document.getElementById('mk-student');
+  if (!sel || !sel.value) { showToast('Select a learner before saving.', 'var(--red)'); return; }
+  const student = sel.options[sel.selectedIndex].textContent.split(' · ')[0];
+  const subject = document.getElementById('mk-subject').value;
+  const type = document.getElementById('mk-type').value;
+  const term = document.getElementById('mk-term').value;
+  const score = parseInt(document.getElementById('mk-score').value, 10);
+  if (isNaN(score) || score < 0 || score > 100) { showToast('Enter a valid score between 0 and 100.', 'var(--red)'); return; }
+  const remarks = document.getElementById('mk-remarks').value.trim();
+  RECENT_MARKS.unshift({student:student,subject:subject,type:type,score:score,term:term,time:'Just now'});
+  clearMarkForm();
+  renderRecentMarks();
+  showToast('Mark of ' + score + '% captured for ' + student + (markSMSOn ? ' · guardian SMS queued.' : '.'), 'var(--green)');
+}
+
+let activeTeacherMessageFilter = 'all';
+let smsMode = 'group';
+
+function teacherMessageInitials(name) {
+  return name.replace(/^(Mrs\.|Mr\.|Ms\.|Dr\.)\s*/i, '').replace(/\s*\(.*\)$/, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+}
+
+function renderTeacherMessages() {
+  const list = document.getElementById('teacher-messages-list');
+  if (!list) return;
+  const unread = TEACHER_MESSAGES.filter(m => m.unread).length;
+  const pillCount = document.getElementById('tch-msg-unread-count');
+  if (pillCount) pillCount.textContent = unread;
+  const navBadge = document.getElementById('sb-msg-badge');
+  if (navBadge) navBadge.style.display = unread ? '' : 'none';
+  const filtered = TEACHER_MESSAGES.filter(m => activeTeacherMessageFilter === 'all' || (activeTeacherMessageFilter === 'unread' ? m.unread : m.audienceType === activeTeacherMessageFilter));
+  list.innerHTML = filtered.map(m => '<div class="tch-msg-item ' + (m.unread ? 'unread' : '') + '"><div class="tch-msg-person"><div class="tch-msg-avatar ' + (m.audienceType === 'group' ? 'group' : '') + '">' + teacherMessageInitials(m.name) + '</div><div class="tch-msg-who"><strong>' + m.name + '</strong><span>' + m.date + '</span></div></div><div class="tch-msg-preview"><strong>' + m.subject + '</strong><p>' + m.body + '</p></div><div class="tch-msg-side">' + (m.unread ? '<span class="mini-badge" style="background:var(--amber-pale);color:var(--amber-text);">NEW</span>' : '') + '<button class="tpl-btn" onclick="replyTeacherMessage(\'' + m.id + '\')"><i class="ti ti-reply"></i> Reply</button></div></div>').join('') || '<div class="overview-card" style="text-align:center;padding:32px;color:var(--faint);">No messages in this filter.</div>';
+}
+
+function filterTeacherMessages(filter, btn) {
+  activeTeacherMessageFilter = filter;
+  document.querySelectorAll('#tch-msg-pills .pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTeacherMessages();
+}
+
+function replyTeacherMessage(id) {
+  const message = TEACHER_MESSAGES.find(m => m.id === id);
+  if (!message) return;
+  message.unread = false;
+  renderTeacherMessages();
+  setSMSMode(message.audienceType === 'group' ? 'group' : 'individual');
+  openSMSModal();
+  const sel = document.getElementById('sms-aud');
+  if (sel && [...sel.options].some(o => o.value === message.audience)) sel.value = message.audience;
+}
+
+function smsOptions(mode) {
+  if (mode === 'individual') return STUDENTS.map(s => '<option value="parent:' + s.id + '">' + s.parent + ' · guardian of ' + s.name + '</option>').join('');
+  return CLASSES.map(c => '<option value="group:' + c.name + '">Parents of ' + c.name + ' (' + c.students + ')</option>').join('') + '<option value="group:All Parents">All Parents (142)</option>';
+}
+
+function setSMSMode(mode) {
+  smsMode = mode;
+  const sel = document.getElementById('sms-aud');
+  if (!sel) return;
+  const previous = sel.value;
+  sel.innerHTML = smsOptions(mode);
+  if (previous && [...sel.options].some(o => o.value === previous)) sel.value = previous;
+  document.querySelectorAll('#sms-mode-chips .pill').forEach(p => p.classList.toggle('active', p.dataset.mode === mode));
+  const label = document.getElementById('sms-target-label');
+  const hint = document.getElementById('sms-target-hint');
+  if (label) label.textContent = mode === 'individual' ? 'Guardian' : 'Class group';
+  if (hint) hint.textContent = mode === 'individual' ? 'Only this guardian receives the SMS.' : 'Everyone in the selected group receives the SMS.';
+}
+
+function renderNotes() {
+  const list = document.getElementById('notes-list');
+  if (!list) return;
+  list.innerHTML = NOTES.map((n, i) => '<div class="note-item" onclick="viewNote(' + i + ')"><div class="activity-row"><strong style="font-size:13px;color:var(--navy);">' + n.title + '</strong><span class="activity-time">' + n.date + '</span></div><div style="font-size:12px;color:var(--muted);margin-top:5px;">' + n.body + '</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><span class="mini-badge">' + n.category + '</span><span class="mini-badge">' + n.classes + '</span>' + (n.parent ? '<span class="mini-badge" style="color:var(--purple);">' + n.parent + (n.student ? ' · ' + n.student : '') + '</span>' : '<span class="mini-badge">All guardians</span>') + '</div></div>').join('');
+}
+
+function viewNote(index) {
+  const note = NOTES[index];
+  if (!note) return;
+  showToast(note.title + ' · ' + note.category + ' · ' + (note.parent ? 'targeted to ' + note.parent + (note.student ? ' (' + note.student + ')' : '') : 'shared with ' + note.classes), 'var(--navy)');
+}
+
+function selectNoteCategory(btn) {
+  document.querySelectorAll('#note-cat-chips .cat-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function updateNoteCount() {
+  const body = document.getElementById('note-body');
+  const counter = document.getElementById('note-count');
+  if (!body || !counter) return;
+  if (body.value.length > 500) body.value = body.value.slice(0, 500);
+  const len = body.value.length;
+  counter.textContent = len + ' / 500';
+  counter.style.color = len > 480 ? 'var(--red)' : len > 450 ? 'var(--amber-dark)' : 'var(--faint)';
+}
+
+function populateNoteTargets() {
+  const sel = document.getElementById('note-target');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Whole class · all verified guardians</option>' + STUDENTS.map(s => '<option value="' + s.id + '">' + s.parent + ' · guardian of ' + s.name + '</option>').join('');
+}
+
+function updateNoteParentPreview() {
+  const preview = document.getElementById('note-parent-preview');
+  if (!preview) return;
+  const targetId = document.getElementById('note-target')?.value || '';
+  const className = document.getElementById('note-class')?.value || 'the selected class';
+  const student = STUDENTS.find(s => s.id === targetId);
+  preview.textContent = student ? 'Targeted only to ' + student.parent + ', guardian of ' + student.name + '. School administration can also view this note.' : 'Visible to all verified guardians in ' + className + '.';
+}
+
+function renderProfile() {
+  const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  setText('pr-name', TEACHER_PROFILE.name);
+  setText('pr-role', TEACHER_PROFILE.role);
+  setText('pr-school', TEACHER_PROFILE.school);
+  setText('pr-email', TEACHER_PROFILE.email);
+  setText('pr-phone', TEACHER_PROFILE.phone);
+  setText('pr-subjects', TEACHER_PROFILE.subjects);
+  setText('pr-avatar', initials(TEACHER_PROFILE.name));
+  const prefIds = {classNotes:'pref-class-notes',smsReceipts:'pref-sms',announcementResponses:'pref-announcements',weeklySummary:'pref-weekly'};
+  Object.keys(prefIds).forEach(key => { const el = document.getElementById(prefIds[key]); if (el) el.classList.toggle('on', !!TEACHER_PREFS[key]); });
+}
+
+function openProfileModal() {
+  document.getElementById('pf-name').value = TEACHER_PROFILE.name;
+  document.getElementById('pf-role').value = TEACHER_PROFILE.role;
+  document.getElementById('pf-email').value = TEACHER_PROFILE.email;
+  document.getElementById('pf-phone').value = TEACHER_PROFILE.phone;
+  document.getElementById('pf-school').value = TEACHER_PROFILE.school;
+  document.getElementById('pf-subjects').value = TEACHER_PROFILE.subjects;
+  document.getElementById('modal-profile').classList.add('open');
+}
+
+function closeProfileModal() { document.getElementById('modal-profile').classList.remove('open'); }
+
+function saveProfile(e) {
+  e.preventDefault();
+  TEACHER_PROFILE.name = document.getElementById('pf-name').value.trim();
+  TEACHER_PROFILE.role = document.getElementById('pf-role').value.trim();
+  TEACHER_PROFILE.email = document.getElementById('pf-email').value.trim();
+  TEACHER_PROFILE.phone = document.getElementById('pf-phone').value.trim();
+  TEACHER_PROFILE.school = document.getElementById('pf-school').value.trim();
+  TEACHER_PROFILE.subjects = document.getElementById('pf-subjects').value.trim();
+  renderProfile();
+  closeProfileModal();
+  showToast('Educator profile updated.', 'var(--green)');
+}
+
+function toggleTeacherPreference(key, btn) {
+  TEACHER_PREFS[key] = !TEACHER_PREFS[key];
+  btn.classList.toggle('on', TEACHER_PREFS[key]);
+  const labels = {classNotes:'Class note updates',smsReceipts:'Parent SMS receipts',announcementResponses:'Announcement responses',weeklySummary:'Weekly summary'};
+  showToast(labels[key] + (TEACHER_PREFS[key] ? ' enabled.' : ' disabled.'), 'var(--navy)');
+}
+
+function renderHelpGuides(query) {
+  const q = (query || '').toLowerCase().trim();
+  const guides = HELP_GUIDES.filter(g => !q || g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
+  const faqs = HELP_FAQS.filter(f => !q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q));
+  const guideBox = document.getElementById('help-guides');
+  const faqBox = document.getElementById('help-faqs');
+  if (!guideBox || !faqBox) return;
+  guideBox.innerHTML = guides.map(g => '<div class="hp-card" data-help-target="' + g.target + '" onclick="openHelpGuide(this.dataset.helpTarget)"><i class="ti ' + g.icon + '"></i><strong>' + g.title + '</strong><span>' + g.desc + '</span></div>').join('') || '<div class="overview-card">No guides match your search.</div>';
+  faqBox.innerHTML = faqs.map(f => '<div class="faq-item"><button type="button" class="faq-question" onclick="toggleFaq(this)"><span>' + f.q + '</span><i class="ti ti-chevron-down"></i></button><div class="faq-answer">' + f.a + '</div></div>').join('') || '<div class="pr-sub">No FAQ entries match your search.</div>';
+}
+
+function handleHelpSearchKey(e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  focusFirstHelpGuide();
+}
+
+function focusFirstHelpGuide() {
+  const card = document.querySelector('#help-guides .hp-card');
+  if (card) card.click();
+  else showToast('No matching help guide found.', 'var(--red)');
+}
+
+function openHelpGuide(target) { if (target) switchMainView(target); }
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  if (!item) return;
+  const open = item.classList.toggle('open');
+  const icon = btn.querySelector('i');
+  if (icon) icon.className = open ? 'ti ti-chevron-up' : 'ti ti-chevron-down';
+}
+
+function openSupportModal() { document.getElementById('modal-support').classList.add('open'); }
+function closeSupportModal() { document.getElementById('modal-support').classList.remove('open'); }
+
+function submitSupportRequest(e) {
+  e.preventDefault();
+  const topic = document.getElementById('sp-topic').value;
+  const priority = document.getElementById('sp-priority').value;
+  const message = document.getElementById('sp-message').value.trim();
+  if (message.length < 10) { showToast('Please add a little more detail before sending.', 'var(--red)'); return; }
+  closeSupportModal();
+  e.target.reset();
+  showToast('Support request sent · ' + topic + ' · ' + priority + '.', 'var(--green)');
+}
+
+function saveNoteDraft() {
+  const title = document.getElementById('note-title').value.trim();
+  if (!title) { showToast('Add a title before saving a draft.', 'var(--red)'); return; }
+  showToast('Draft saved for "' + title + '".', 'var(--blue)');
+}
+
+function submitNote(e) {
+  e.preventDefault();
+  const title = document.getElementById('note-title').value.trim();
+  const body = document.getElementById('note-body').value.trim();
+  if (!title || !body) { showToast('Add both a title and an observation.', 'var(--red)'); return; }
+  const targetId = document.getElementById('note-target').value;
+  const student = STUDENTS.find(s => s.id === targetId);
+  const category = document.querySelector('#note-cat-chips .cat-chip.active')?.dataset.cat || 'Homework';
+  const className = document.getElementById('note-class').value;
+  NOTES.unshift({title:title,category:category,classes:className,date:'Today',body:body,student:student ? student.name : '',parent:student ? student.parent : ''});
+  e.target.reset();
+  updateNoteCount();
+  updateNoteParentPreview();
+  renderNotes();
+  showToast(student ? 'Note targeted to ' + student.parent + ' (parent of ' + student.name + ').' : 'Class note shared with all guardians in ' + className + '.', 'var(--green)');
+}
+
+function toggleAudience(btn) { btn.classList.toggle('active'); updateAnnPreview(); }
+function updateAnnCount() {
+  const body = document.getElementById('ann-body');
+  const counter = document.getElementById('ann-count');
+  if (!body || !counter) return;
+  if (body.value.length > 1000) body.value = body.value.slice(0, 1000);
+  counter.textContent = body.value.length + ' / 1000 characters';
+  counter.style.color = body.value.length > 900 ? 'var(--red)' : body.value.length > 800 ? 'var(--amber-dark)' : 'var(--faint)';
+  updateAnnPreview();
+}
+
+function updateAnnPreview() {
+  const subject = (document.getElementById('ann-subject')?.value || '').trim();
+  const text = (document.getElementById('ann-body')?.value || '').trim();
+  const aud = Array.from(document.querySelectorAll('#ann-audience .audience-chip.active')).map(b => b.dataset.aud);
+  const preview = subject || 'Your announcement subject';
+  const box = document.getElementById('ann-preview');
+  if (box) box.innerHTML = '<strong>SMS preview:</strong> ' + (text ? text.slice(0, 140) + (text.length > 140 ? '…' : '') : 'Your message preview will appear here for low-bandwidth delivery.') + '<div style="margin-top:6px;color:var(--navy);font-weight:600;">Audience: ' + (aud.join(', ') || 'None selected') + '</div>';
+  const sticky = document.getElementById('ann-sms-preview-text');
+  if (sticky) sticky.textContent = preview.slice(0, 60) + (preview.length > 60 ? '…' : '') + (text ? ' — ' + text.slice(0, 70) + (text.length > 70 ? '…' : '') : '');
+}
+
+function renderAudClasses() {
+  const list = document.getElementById('aud-class-list');
+  if (!list) return;
+  const classes = ANN_CLASSES[annGradeFilter] || [];
+  list.innerHTML = classes.map((c, i) => '<label class="aud-class-item"><input type="checkbox" ' + (c.checked ? 'checked' : '') + ' onchange="toggleAnnClass(\'' + annGradeFilter + '\',' + i + ')"><span><span class="aud-class-name">' + c.name + '</span><span class="aud-class-sub">' + (c.students ? c.students + ' learners · ' : '') + c.parents + (c.students ? ' parents' : ' staff') + '</span></span></label>').join('');
+  updateAnnRecipientCount();
+}
+
+function toggleAnnClass(grade, index) {
+  const cls = ANN_CLASSES[grade];
+  if (!cls || !cls[index]) return;
+  cls[index].checked = !cls[index].checked;
+  renderAudClasses();
+}
+
+function setAnnGradeFilter(grade, btn) {
+  annGradeFilter = grade;
+  document.querySelectorAll('#aud-grade-chips .aud-grade-chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAudClasses();
+}
+
+function selectAllAnnClasses() {
+  const classes = ANN_CLASSES[annGradeFilter] || [];
+  const allChecked = classes.length > 0 && classes.every(c => c.checked);
+  classes.forEach(c => { c.checked = !allChecked; });
+  renderAudClasses();
+  showToast(allChecked ? 'Selection cleared for ' + annGradeFilter + '.' : 'All ' + annGradeFilter + ' classes selected.', 'var(--navy)');
+}
+
+function updateAnnRecipientCount() {
+  let total = 0;
+  Object.values(ANN_CLASSES).forEach(arr => arr.forEach(c => { if (c.checked) total += c.students + c.parents; }));
+  const el = document.getElementById('aud-recipient-count');
+  if (el) el.textContent = total + ' recipients selected';
+}
+
+function useTemplate(key) {
+  const templates = {
+    homework:{subject:'Homework: Mathematics Grade 10 – Chapter 7',body:'Dear Parents and Students,\n\nPlease note that homework for Chapter 7 is due on Friday. Complete exercises 7.1 to 7.4 and submit your workbooks before class.\n\nKind regards,\nDr. Moyo'},
+    test:{subject:'Test Alert: Mathematics Midterm – Grade 10',body:'Dear Parents and Students,\n\nThe Mathematics midterm assessment is scheduled for next Thursday. Please revise class notes and complete past papers.\n\nBest wishes,\nDr. Moyo'},
+    meeting:{subject:'Parent Meeting: Grade 10 Mathematics',body:'Dear Parents,\n\nYou are invited to the Grade 10 Mathematics parent meeting on Wednesday at 15:00 in the school hall.\n\nKind regards,\nDr. Moyo'},
+    general:{subject:'General Update: Grade 10 Mathematics',body:'Dear Parents and Students,\n\nPlease ensure all outstanding work is submitted by end of week. Learners needing support should attend Tuesday aftercare.\n\nThank you,\nDr. Moyo'}
+  };
+  const t = templates[key];
+  if (!t) return;
+  document.getElementById('ann-subject').value = t.subject;
+  document.getElementById('ann-body').value = t.body;
+  updateAnnCount();
+  showToast(key.charAt(0).toUpperCase() + key.slice(1) + ' template loaded.', 'var(--navy)');
+}
+
+function saveAnnouncementDraft() {
+  const subject = document.getElementById('ann-subject').value.trim();
+  if (!subject) { showToast('Add a subject before saving a draft.', 'var(--red)'); return; }
+  showToast('Announcement saved as a draft.', 'var(--navy)');
+}
+
+function announcementRecipients() {
+  const quick = { 'Grade 10B Mathematics':31, 'Grade 11C Physical Science':29, 'Grade 9A Mathematics':34, 'All Parents':142 };
+  let total = 0;
+  document.querySelectorAll('#ann-audience .audience-chip.active').forEach(b => { total += quick[b.dataset.aud] || 0; });
+  Object.values(ANN_CLASSES).forEach(arr => arr.forEach(c => { if (c.checked) total += c.students + c.parents; }));
+  return total;
+}
+
+function sendAnnouncementFromBar() {
+  const form = document.getElementById('ann-form');
+  if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
+  else if (form) form.dispatchEvent(new Event('submit', {cancelable:true,bubbles:true}));
+}
+
+function sendAnnouncement(e) {
+  e.preventDefault();
+  const subject = document.getElementById('ann-subject').value.trim();
+  const body = document.getElementById('ann-body').value.trim();
+  if (!subject || !body) { showToast('Add both a subject and a message.', 'var(--red)'); return; }
+  const recipients = announcementRecipients();
+  if (!recipients) { showToast('Select at least one audience.', 'var(--red)'); return; }
+  const aud = Array.from(document.querySelectorAll('#ann-audience .audience-chip.active')).map(b => b.dataset.aud);
+  ANNOUNCEMENTS.unshift({subject:subject,audience:aud.join(', ') || 'Targeted classes',date:'Today',recipients:recipients,status:'Delivered'});
+  ACTIVITY.unshift({icon:'ti-speakerphone',color:'blue',title:'Announcement sent: ' + subject.slice(0, 30),desc:'Delivered to ' + recipients + ' recipients.',time:'Just now'});
+  e.target.reset();
+  document.querySelectorAll('#ann-audience .audience-chip').forEach((b, i) => b.classList.toggle('active', i === 0));
+  updateAnnCount();
+  updateAnnPreview();
+  renderAnnouncements();
+  renderActivity();
+  showToast('Announcement broadcast to ' + recipients + ' recipients!', 'var(--green)');
+}
+
+function renderAnnouncements() {
+  const list = document.getElementById('ann-list');
+  if (!list) return;
+  list.innerHTML = ANNOUNCEMENTS.map(a => '<div class="notice-item"><div class="notice-icon"><i class="ti ti-speakerphone"></i></div><div style="flex:1;"><div class="activity-row"><strong style="font-size:12.5px;color:var(--navy);">' + a.subject + '</strong><span class="activity-time">' + a.date + '</span></div><div style="font-size:11.5px;color:var(--muted);margin-top:4px;">' + a.audience + ' · ' + a.recipients + ' recipients</div><div style="margin-top:6px;"><span class="status-pill approved"><i class="ti ti-check"></i> ' + a.status + '</span></div></div></div>').join('');
+}
+
+function openStudentDrawer(id) {
+  const s = STUDENTS.find(x => x.id === id);
+  if (!s) return;
+  selectedStudent = s;
+  const av = document.getElementById('dr-av');
+  av.textContent = initials(s.name);
+  av.style.background = s.colour + '22';
+  av.style.color = s.colour;
+  document.getElementById('dr-name').textContent = s.name;
+  document.getElementById('dr-id').innerHTML = '<i class="ti ti-id"></i> ' + s.id;
+  document.getElementById('dr-grade').innerHTML = '<i class="ti ti-school"></i> ' + s.grade;
+  const status = document.getElementById('dr-status');
+  status.className = 'status-pill ' + (s.status === 'present' ? 'approved' : s.status === 'late' ? 'pending' : 'incomplete');
+  status.innerHTML = '<i class="ti ' + (s.status === 'present' ? 'ti-circle-check' : s.status === 'late' ? 'ti-clock' : 'ti-x') + '"></i> ' + s.status;
+  document.getElementById('dr-att').textContent = s.attendance + '%';
+  document.getElementById('dr-avg').textContent = s.avgMark + '%';
+  document.getElementById('dr-active').textContent = s.lastActive;
+  document.getElementById('dr-stream').textContent = s.grade;
+  const colours = {blue:'var(--blue)',amber:'var(--amber)',teal:'var(--teal)',purple:'var(--purple)',green:'var(--green)',coral:'var(--red)',gray:'var(--faint)'};
+  document.getElementById('dr-marks').innerHTML = s.marks.map(m => '<div class="drawer-mark-row"><span class="drawer-mark-icon" style="background:var(--navy-pale);color:' + (colours[m.colour] || 'var(--navy)') + ';"><i class="ti ' + (m.icon || 'ti-file-check') + '"></i></span><span class="drawer-mark-info"><span class="drawer-mark-subj">' + m.subj + '</span><span class="drawer-mark-type">' + m.type + '</span></span><span class="drawer-mark-pill mini-badge perf-' + perfClass(m.score) + '">' + m.score + '%</span></div>').join('');
+  const terms = ['Term 1','Term 2','Term 3','Term 4'];
+  document.getElementById('dr-attendance-bars').innerHTML = (s.termAtt || []).map((v, i) => '<div class="drawer-term-row"><span class="drawer-term-label">' + (terms[i] || 'Term ' + (i + 1)) + '</span><div class="drawer-term-bar"><span style="width:' + v + '%;background:' + (v >= 90 ? 'var(--green)' : v >= 75 ? 'var(--blue)' : v ? 'var(--amber)' : 'var(--border)') + ';"></span></div><span class="drawer-term-val">' + (v || 0) + '%</span></div>').join('');
+  document.getElementById('dr-attendance-text').textContent = 'Recorded attendance for ' + s.name + ': ' + s.attendance + '% across Term 4. Latest record: ' + s.status + '.';
+  document.getElementById('dr-parent').textContent = s.parent;
+  document.getElementById('dr-phone').textContent = s.phone;
+  document.getElementById('dr-email').textContent = s.email;
+  document.getElementById('stu-drawer-overlay').classList.add('open');
+}
+
+function closeStudentDrawer(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('stu-drawer-overlay').classList.remove('open');
+}
+
+function switchDrawerTab(tabName, btn) {
+  document.querySelectorAll('.drawer .tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('dp-' + tabName).classList.add('active');
+}
+
+function quickMarkFromList(id) { switchMainView('marks'); const sel = document.getElementById('mk-student'); sel.value = id; document.getElementById('mk-score').focus(); }
+function quickMarkFromDrawer() { if (!selectedStudent) return; quickMarkFromList(selectedStudent.id); closeStudentDrawer(); }
+function writeNoteFromDrawer() {
+  if (!selectedStudent) return;
+  const name = selectedStudent.name;
+  const targetId = selectedStudent.id;
+  switchMainView('notes');
+  closeStudentDrawer();
+  setTimeout(() => {
+    const target = document.getElementById('note-target');
+    if (target) target.value = targetId;
+    updateNoteParentPreview();
+    const title = document.getElementById('note-title');
+    if (title) title.focus();
+  }, 60);
+  showToast('Observation composer opened for ' + name + '.', 'var(--navy)');
+}
+
+function openSMSModal() { setSMSMode(smsMode); document.getElementById('modal-sms').classList.add('open'); }
+function closeSMSModal() { document.getElementById('modal-sms').classList.remove('open'); }
+function openExportModal() { document.getElementById('modal-export').classList.add('open'); }
+function closeExportModal() { document.getElementById('modal-export').classList.remove('open'); }
+function handleSendSMS(e) { e.preventDefault(); const sel = document.getElementById('sms-aud'); const label = sel.options[sel.selectedIndex]?.textContent || 'recipient'; closeSMSModal(); showToast('Parent message queued to the SMS gateway · ' + label, 'var(--green)'); }
+function calcSMS(val) {
+  const len = val.length;
+  const segments = Math.max(1, Math.ceil(len / 160));
+  const el = document.getElementById('sms-counter');
+  if (el) el.textContent = len + ' / 160 characters (' + segments + ' SMS segment' + (segments > 1 ? 's' : '') + ')';
+}
+function downloadReport() { const type = document.getElementById('exp-type').value; closeExportModal(); showToast('Generating ' + type + '. Download started!', 'var(--green)'); }
+
+function toggleNotifDropdown(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('profile-dropdown').classList.remove('open');
+  document.getElementById('notif-dropdown').classList.toggle('open');
+}
+function toggleProfileDropdown(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('notif-dropdown').classList.remove('open');
+  document.getElementById('profile-dropdown').classList.toggle('open');
+}
+document.addEventListener('click', () => {
+  document.getElementById('notif-dropdown').classList.remove('open');
+  document.getElementById('profile-dropdown').classList.remove('open');
+});
+function markAllNotificationsRead() {
+  document.getElementById('tb-notif-count').style.display = 'none';
+  document.querySelectorAll('.notif-item.unread').forEach(el => el.classList.remove('unread'));
+  showToast('All notifications marked as read.', 'var(--navy)');
+}
+
+function handleUniversalSearch(q) {
+  const map = {classes:'class-search',students:'student-search',attendance:'att-search',marks:'marks-search',help:'help-search'};
+  const id = map[currentMainView];
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.value = q;
+  if (currentMainView === 'classes') renderClassTable();
+  else if (currentMainView === 'students') renderStudentsTable();
+  else if (currentMainView === 'attendance') renderAttendance();
+  else if (currentMainView === 'marks') renderRecentMarks();
+  else if (currentMainView === 'help') renderHelpGuides(q);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); document.getElementById('global-search').focus(); }
+  if (e.key === 'Escape') {
+    closeStudentDrawer();
+    closeSMSModal();
+    closeExportModal();
+    closeProfileModal();
+    closeSupportModal();
+    document.getElementById('notif-dropdown').classList.remove('open');
+    document.getElementById('profile-dropdown').classList.remove('open');
+  }
+});
+
+function showToast(msg, bg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.style.background = bg || 'var(--navy)';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3200);
+}
+</script>
+<script src="../shared-logout.js"></script>
+</body>
+</html>

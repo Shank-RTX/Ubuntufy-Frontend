@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ubuntufy - Connecting Schools and Parents</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#0B2D4D",
+        primarySoft: "#1E4D7A",
+        gold: "#F4B400",
+        goldSoft: "#FFD36A",
+        background: "#F7F9FC"
+      }
+    }
+  }
+}
+</script>
+
+<style>
+body {
+  font-family: system-ui, sans-serif;
+}
+</style>
+
+</head>
+
+<body class="bg-background text-gray-900">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 bg-white border-b flex justify-between items-center px-6 h-16">
+
+  <div class="font-bold text-primary text-xl">
+    ubuntufy
+  </div>
+
+  <nav class="hidden md:flex gap-6 text-sm text-gray-600">
+    <a href="#">Features</a>
+    <a href="#">How it works</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <button class="bg-primary text-white px-5 py-2 rounded-full hover:opacity-90">
+    Login
+  </button>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="text-center py-24 px-6 bg-white">
+
+  <h1 class="text-4xl md:text-6xl font-bold text-primary mb-6">
+    Connecting Schools & <span class="text-gold">Parents</span>
+  </h1>
+
+  <p class="max-w-2xl mx-auto text-gray-600 mb-10">
+    Simple communication between teachers, parents, and schools through one lightweight platform.
+  </p>
+
+  <div class="flex flex-col sm:flex-row gap-4 justify-center">
+
+    <button class="bg-primary text-white px-10 py-4 rounded-full font-semibold shadow hover:scale-105 transition">
+      Get Started
+    </button>
+
+    <button class="border-2 border-gold text-gold px-10 py-4 rounded-full font-semibold hover:bg-gold hover:text-black transition">
+      Login
+    </button>
+
+  </div>
+
+</section>
+
+<!-- PRODUCT PREVIEW -->
+<section class="py-24 px-6 bg-gray-50 text-center">
+
+  <h2 class="text-3xl font-bold text-primary mb-4">
+    See Ubuntufy in Action
+  </h2>
+
+  <p class="text-gray-600 mb-12">
+    A simple dashboard for schools, teachers, and parents.
+  </p>
+
+  <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-lg text-left">
+
+    <div class="flex justify-between mb-6">
+      <h3 class="font-bold">Parent Dashboard</h3>
+      <span class="text-gold font-semibold">Attendance: 94%</span>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="p-4 bg-gray-100 rounded-xl">
+        <h4 class="font-semibold mb-2">Marks</h4>
+        <p>Math: 82%</p>
+        <p>English: 76%</p>
+      </div>
+
+      <div class="p-4 bg-gray-100 rounded-xl">
+        <h4 class="font-semibold mb-2">Teacher Note</h4>
+        <p>Great participation today.</p>
+      </div>
+
+      <div class="p-4 bg-gray-100 rounded-xl">
+        <h4 class="font-semibold mb-2">Announcement</h4>
+        <p>Parent meeting Friday 18:00</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-24 px-6 bg-white text-center">
+
+  <h2 class="text-3xl font-bold text-primary mb-12">
+    How It Works
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+    <div class="border p-6 rounded-xl">
+      <div class="text-4xl font-bold text-gold mb-3">1</div>
+      <h3 class="font-semibold mb-2">School Registers</h3>
+      <p class="text-gray-600">School creates an account.</p>
+    </div>
+
+    <div class="border p-6 rounded-xl">
+      <div class="text-4xl font-bold text-gold mb-3">2</div>
+      <h3 class="font-semibold mb-2">Teachers Update</h3>
+      <p class="text-gray-600">Attendance, marks and notes are added.</p>
+    </div>
+
+    <div class="border p-6 rounded-xl">
+      <div class="text-4xl font-bold text-gold mb-3">3</div>
+      <h3 class="font-semibold mb-2">Parents Stay Updated</h3>
+      <p class="text-gray-600">Instant notifications keep everyone informed.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="py-24 px-6 bg-white text-center border-t">
+
+  <h2 class="text-3xl font-bold text-primary mb-10">
+    Core Features
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+    <div class="p-6 border rounded-xl">
+      <h3 class="font-bold mb-2">Attendance</h3>
+      <p class="text-gray-600">Real-time tracking for parents.</p>
+    </div>
+
+    <div class="p-6 border rounded-xl">
+      <h3 class="font-bold mb-2">Marks</h3>
+      <p class="text-gray-600">Academic progress visibility.</p>
+    </div>
+
+    <div class="p-6 border rounded-xl">
+      <h3 class="font-bold mb-2">Notes</h3>
+      <p class="text-gray-600">Teacher observations & feedback.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="py-24 px-6 text-center bg-primary text-white relative overflow-hidden">
+
+  <div class="absolute inset-0 opacity-10">
+    <div class="w-[500px] h-[500px] bg-gold blur-[120px] absolute top-0 left-1/2 -translate-x-1/2"></div>
+  </div>
+
+  <h2 class="text-3xl md:text-4xl font-bold mb-4">
+    Ready to get started?
+  </h2>
+
+  <p class="mb-8 opacity-80">
+    Start connecting your school community today.
+  </p>
+
+  <button class="bg-gold text-black px-10 py-4 rounded-full font-bold hover:scale-105 transition shadow-lg">
+    Request Access
+  </button>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="py-10 text-center text-sm text-gray-500">
+  © 2024 Ubuntufy
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Ubuntify – Profile</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css'>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#022448;--navy-mid:#1e3a5f;--navy-light:#adc8f5;--navy-pale:#e6f1fb;--amber:#fea619;--amber-dark:#854f0b;--amber-pale:#faeeda;--amber-text:#633806;--green:#3b6d11;--green-pale:#eaf3de;--green-dark:#27500a;--red:#a32d2d;--red-pale:#fcebeb;--blue:#185fa5;--blue-pale:#e6f1fb;--purple:#5b3fa0;--purple-pale:#f0ecfa;--teal:#0f6e56;--teal-pale:#e1f5ee;--surface:#f4f3f7;--white:#fff;--border:rgba(0,0,0,.09);--border-subtle:rgba(0,0,0,.05);--text:#1a1c1e;--muted:#43474e;--faint:#74777f;--r:8px;--r-md:12px;--r-lg:16px;--sidebar-w:240px;--sidebar-collapsed:64px;--tr:.22s cubic-bezier(.4,0,.2,1);--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 14px rgba(0,0,0,.08);--shadow-lg:0 10px 30px rgba(2,36,72,.14)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--surface);color:var(--text);display:flex;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+.sidebar{width:var(--sidebar-w);background:var(--white);border-right:.5px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;transition:width var(--tr),transform var(--tr);overflow:hidden}
+.sidebar.collapsed{width:var(--sidebar-collapsed)}
+.sidebar-brand{padding:0 16px;border-bottom:.5px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;height:60px}
+.brand-icon{width:34px;height:34px;background:var(--navy);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(2,36,72,.25)}
+.brand-icon span{font-size:16px;font-weight:700;color:#fff}
+.brand-text{overflow:hidden;transition:opacity var(--tr),width var(--tr);white-space:nowrap}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none}
+.sidebar.collapsed .sidebar-brand{padding:0 15px;justify-content:center;gap:0}
+.brand-name{font-size:19px;font-weight:700;color:var(--navy);letter-spacing:-.02em;display:flex;align-items:center;gap:4px}
+.portal-badge{font-size:9px;font-weight:700;padding:2px 6px;background:var(--amber-pale);color:var(--amber-text);border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+.brand-sub{font-size:11px;color:var(--faint);font-weight:500;margin-top:1px}
+.sidebar-nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overflow-x:hidden}
+.sidebar-nav::-webkit-scrollbar{width:4px}.sidebar-nav::-webkit-scrollbar-thumb{background:#d5d7de;border-radius:10px}
+.nav-section-title{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;padding:12px 10px 4px;white-space:nowrap;transition:opacity var(--tr)}
+.sidebar.collapsed .nav-section-title{opacity:0;height:0;padding:0;margin:0;overflow:hidden}
+.nav-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .12s;white-space:nowrap;position:relative;border:none;background:transparent;width:100%;text-align:left}
+.nav-link i{font-size:18px;flex-shrink:0;color:var(--faint)}
+.nav-link .nl{flex:1;text-align:left;transition:opacity var(--tr)}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none}
+.nav-link:hover{background:var(--surface);color:var(--text)}.nav-link:hover i{color:var(--navy)}
+.nav-link.active{background:var(--navy-pale);color:var(--navy);font-weight:600}.nav-link.active i{color:var(--navy)}
+.nav-link.active::after{content:'';position:absolute;right:0;top:18%;bottom:18%;width:3px;background:var(--navy);border-radius:3px 0 0 3px}
+.nav-pill-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px;background:var(--surface);color:var(--muted);transition:opacity var(--tr)}
+.sidebar.collapsed .nav-pill-badge{opacity:0}.nav-pill-badge.alert{background:var(--red-pale);color:var(--red)}
+.sidebar.collapsed .nav-link::before{content:attr(data-label);position:absolute;left:calc(var(--sidebar-collapsed) + 6px);background:var(--navy);color:#fff;padding:6px 12px;border-radius:var(--r);font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:200;box-shadow:var(--shadow-md)}
+.sidebar.collapsed .nav-link:hover::before{opacity:1}
+.sidebar-bottom{padding:12px 10px;border-top:.5px solid var(--border);flex-shrink:0;background:var(--white)}
+.start-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;background:var(--navy);color:#fff;border:none;border-radius:var(--r-md);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;transition:all var(--tr);width:100%}
+.start-btn i{font-size:17px;flex-shrink:0}.start-btn .sb-text{transition:opacity var(--tr)}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden}.start-btn:hover{background:var(--navy-mid)}
+.sidebar-toggle{position:fixed;top:16px;left:calc(var(--sidebar-w) - 14px);z-index:60;width:28px;height:28px;border-radius:50%;background:var(--white);border:.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:left var(--tr);color:var(--muted);font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px)}
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:0;max-height:100vh;overflow:hidden;transition:margin-left var(--tr)}
+.main.collapsed{margin-left:var(--sidebar-collapsed)}
+.topbar{background:var(--white);border-bottom:.5px solid var(--border);padding:0 28px;height:60px;min-height:60px;display:flex;align-items:center;gap:16px;flex-shrink:0;z-index:40}
+.topbar-left{display:flex;align-items:center;gap:12px}.topbar-title-wrap{display:flex;flex-direction:column}
+.topbar-title{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.01em}.topbar-sub{font-size:11px;color:var(--faint)}
+.mobile-menu-btn{display:none;width:34px;height:34px;border-radius:var(--r);border:.5px solid var(--border);background:var(--surface);color:var(--navy);font-size:19px;cursor:pointer;align-items:center;justify-content:center}
+.search-bar{flex:1;max-width:420px;position:relative;margin-left:12px}.search-bar i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px}
+.search-bar input{width:100%;padding:8px 34px 8px 36px;border:.5px solid var(--border);border-radius:20px;font-size:13px;background:var(--surface);color:var(--text);outline:none;transition:all .15s}
+.search-bar input:focus{border-color:var(--navy);background:var(--white);box-shadow:0 0 0 3px rgba(2,36,72,.06)}
+.search-shortcut{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:600;color:var(--faint);background:var(--white);border:.5px solid var(--border);border-radius:4px;padding:1px 5px}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.date-chip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface);padding:6px 10px;border-radius:var(--r);white-space:nowrap}.date-chip i{font-size:15px;color:var(--navy)}
+.topbar-icon{position:relative;width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted);cursor:pointer}.topbar-icon:hover{background:var(--surface);color:var(--navy)}
+.notif-badge-pill{position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.notif-dropdown{display:none;position:absolute;top:44px;right:-70px;width:330px;background:var(--white);border:.5px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:12px;z-index:120}.notif-dropdown.open{display:block}
+.notif-dropdown-title{font-size:12px;font-weight:700;color:var(--navy);padding:2px 2px 8px;border-bottom:.5px solid var(--border);margin-bottom:6px}
+.notif-dropdown-item{padding:9px 8px;border-radius:var(--r);cursor:pointer;display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.4}.notif-dropdown-item:hover{background:var(--surface)}
+.notif-dropdown-item i{font-size:16px;color:var(--navy);flex-shrink:0}.notif-dropdown-item strong{display:block;color:var(--navy);font-size:12px;margin-bottom:2px}
+.topbar-user{display:flex;align-items:center;gap:10px;padding-left:12px;border-left:.5px solid var(--border);cursor:pointer;position:relative}
+.user-name{font-size:12px;font-weight:700;color:var(--navy)}.user-role{font-size:10px;color:var(--faint)}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;overflow:hidden;flex-shrink:0}.user-avatar img{width:100%;height:100%;object-fit:cover}.user-chevron{font-size:16px;color:var(--faint)}
+.profile-dropdown{display:none;position:absolute;top:46px;right:0;width:210px;background:var(--white);border:.5px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:100}.profile-dropdown.open{display:block}
+.profile-dropdown button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:none;background:transparent;border-radius:var(--r);font-size:12px;color:var(--muted);cursor:pointer;text-align:left}.profile-dropdown button:hover{background:var(--surface);color:var(--navy)}
+.page-view{display:flex;flex-direction:column;overflow:hidden;min-height:0;flex:1}
+.content-scroll{flex:1;overflow-y:auto;padding:24px 28px 38px;display:flex;flex-direction:column;gap:18px;min-height:0}.content-scroll>*{flex-shrink:0}.content-scroll::-webkit-scrollbar{width:6px}.content-scroll::-webkit-scrollbar-thumb{background:#c8cad2;border-radius:10px}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--faint);margin-bottom:8px}.breadcrumb a{color:var(--blue);text-decoration:none;font-weight:600}.breadcrumb i{font-size:13px}
+.page-title{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-.02em}.page-subtitle{font-size:13px;color:var(--faint);margin-top:5px;max-width:780px;line-height:1.5}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-navy,.btn-outline,.btn-clear,.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:var(--r-md);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-navy{background:var(--navy);color:#fff;border:none;box-shadow:0 2px 6px rgba(2,36,72,.18)}.btn-navy:hover{background:var(--navy-mid);transform:translateY(-1px)}
+.btn-outline{background:var(--white);color:var(--navy);border:.5px solid var(--border)}.btn-outline:hover{background:var(--surface);border-color:rgba(0,0,0,.18)}
+.btn-clear{padding:7px 10px;background:var(--surface);color:var(--muted);border:.5px solid var(--border);font-size:12px}.btn-clear:hover{background:var(--navy-pale);color:var(--navy)}
+.btn-danger{background:var(--red);color:#fff;border:none}.btn-danger:hover{background:#8c2424}
+.mini-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--surface);color:var(--muted);white-space:nowrap}.mini-badge.amber{background:var(--amber);color:var(--amber-text)}.mini-badge.green{background:var(--green-pale);color:var(--green-dark)}.mini-badge.blue{background:var(--blue-pale);color:var(--blue)}
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;background:var(--surface);color:var(--muted)}.status-pill.active,.status-pill.ready,.status-pill.current{background:var(--green-pale);color:var(--green-dark)}.status-pill.pending{background:var(--amber-pale);color:var(--amber-text)}
+.settings-card{background:var(--white);border:.5px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.settings-card-hd{padding:16px 20px;border-bottom:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.settings-card-hd h2{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.01em}.settings-card-hd p{font-size:12px;color:var(--faint);margin-top:3px}
+.settings-card-bd{padding:20px;display:flex;flex-direction:column;gap:16px}
+.settings-card-ft{padding:14px 20px;border-top:.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.settings-card-ft .ft-note{font-size:11px;color:var(--faint);line-height:1.4}.settings-card-ft .ft-actions{display:flex;gap:8px;flex-wrap:wrap}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.span-2{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.field label .req{color:var(--red);margin-left:2px}
+.field input,.field select,.field textarea{width:100%;padding:9px 10px;border:.5px solid var(--border);border-radius:var(--r);font-size:12.5px;color:var(--text);background:var(--white);outline:none;transition:all .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(2,36,72,.05)}
+.field input:disabled,.field select:disabled{background:var(--surface);color:var(--faint);cursor:not-allowed}
+.field.invalid input,.field.invalid select{border-color:var(--red);background:#fffafa}
+.field .hint{font-size:10.5px;color:var(--faint);line-height:1.4}.field .err{display:none;font-size:10.5px;font-weight:600;color:var(--red)}.field.invalid .err{display:block}
+.error-box{display:none;padding:11px 13px;border-radius:var(--r);background:var(--red-pale);border:.5px solid rgba(163,45,45,.25);color:var(--red);font-size:12px;line-height:1.5}.error-box.show{display:block}.error-box strong{display:block;margin-bottom:3px}
+.check-list{display:grid;grid-template-columns:1fr;gap:8px}.check-item{display:flex;align-items:flex-start;gap:9px;padding:10px;border:.5px solid var(--border);border-radius:var(--r);font-size:12px;color:var(--muted);cursor:pointer;background:var(--white)}.check-item input{margin-top:2px;accent-color:var(--navy)}.check-item:hover{border-color:rgba(0,0,0,.18)}.check-item strong{display:block;color:var(--navy);font-size:12px}.check-item span{display:block;color:var(--faint);font-size:10.5px;margin-top:2px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info-tile{padding:12px 13px;border:.5px solid var(--border);border-radius:var(--r);background:var(--surface)}.info-tile .stat-lbl{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}.info-tile .info-value{font-size:12.5px;font-weight:700;color:var(--navy);margin-top:5px;word-break:break-word}.info-tile .info-sub{font-size:10.5px;color:var(--muted);margin-top:4px}
+.profile-header-card{overflow:hidden}.profile-cover{height:96px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%)}
+.profile-header-body{padding:0 22px 20px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:-38px}
+.profile-avatar-lg{width:84px;height:84px;border-radius:50%;border:4px solid var(--white);background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;overflow:hidden;flex-shrink:0;box-shadow:var(--shadow-md)}.profile-avatar-lg img{width:100%;height:100%;object-fit:cover}
+.profile-identity{flex:1;min-width:220px;padding-top:42px}.profile-name{font-size:21px;font-weight:700;color:var(--navy);letter-spacing:-.01em}.profile-email{font-size:12.5px;color:var(--muted);margin-top:3px}.profile-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.85fr);gap:18px;align-items:start}.profile-column{display:flex;flex-direction:column;gap:18px;min-width:0}
+.logo-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.profile-photo-preview{width:72px;height:72px;border-radius:var(--r-md);border:1px dashed var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:20px;font-weight:700;color:var(--navy)}.profile-photo-preview img{width:100%;height:100%;object-fit:cover;background:var(--white)}.logo-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.logo-actions input[type=file]{font-size:11px;max-width:280px}
+.password-input{position:relative}.password-input input{padding-right:42px}.password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:none;background:transparent;color:var(--faint);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:6px}.password-toggle:hover{background:var(--surface);color:var(--navy)}
+.strength-box{padding:12px 13px;border:.5px solid var(--border);border-radius:var(--r);background:var(--surface)}.strength-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted)}.strength-track{height:7px;background:var(--white);border-radius:10px;overflow:hidden;margin:8px 0 6px;border:.5px solid var(--border)}.strength-fill{height:100%;width:0;border-radius:10px;background:var(--red);transition:width .2s,background .2s}.strength-fill.medium{background:var(--amber)}.strength-fill.strong{background:var(--green)}.strength-hint{font-size:10.5px;color:var(--faint);line-height:1.5}
+.activity-list{display:flex;flex-direction:column}.activity-item{display:flex;gap:11px;padding:12px 0;border-bottom:.5px solid var(--border)}.activity-item:first-child{padding-top:0}.activity-item:last-child{border-bottom:none;padding-bottom:0}.activity-icon{width:32px;height:32px;border-radius:var(--r);background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.activity-title{font-size:12.5px;font-weight:700;color:var(--navy)}.activity-desc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}.activity-time{font-size:10px;color:var(--faint);margin-top:4px}
+.session-list{display:flex;flex-direction:column;gap:8px}.session-item{padding:11px 12px;border:.5px solid var(--border);border-radius:var(--r);display:flex;align-items:flex-start;gap:10px}.session-item i{font-size:17px;color:var(--navy);flex-shrink:0}.session-item strong{display:block;font-size:12px;color:var(--navy)}.session-item span{display:block;font-size:10.5px;color:var(--faint);margin-top:2px;line-height:1.4}
+.footer{padding:12px 28px;border-top:.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap}.footer-left{display:flex;align-items:center;gap:18px;font-size:11px;color:var(--faint);flex-wrap:wrap}.footer-left span{display:flex;align-items:center;gap:5px}.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}.footer-right{font-size:11px;color:var(--faint)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all .25s cubic-bezier(.4,0,.2,1);pointer-events:none;max-width:min(420px,calc(100vw - 40px))}.toast.show{transform:translateY(0);opacity:1;pointer-events:auto}.toast i{font-size:18px;flex-shrink:0}.toast.error{background:var(--red)}
+@media(max-width:1250px){.profile-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:var(--shadow-lg)}.sidebar.mobile-open{transform:translateX(0)}.sidebar.collapsed{width:var(--sidebar-w)}.sidebar.collapsed .brand-text,.sidebar.collapsed .nav-link .nl,.sidebar.collapsed .nav-pill-badge,.sidebar.collapsed .nav-section-title{opacity:1;width:auto;height:auto;pointer-events:auto;padding:initial;margin:initial}.sidebar-toggle{display:none}.mobile-menu-btn{display:flex}.main,.main.collapsed{margin-left:0}.topbar{padding:0 14px;gap:10px}.search-bar{display:none}.topbar-right{gap:8px}.topbar-user{padding-left:8px}.user-name,.user-role,.user-chevron{display:none}.content-scroll{padding:18px 14px 30px}.page-header{flex-direction:column}.header-actions{width:100%}.header-actions button{flex:1;min-width:130px}.form-grid{grid-template-columns:1fr}.settings-card-hd,.settings-card-bd,.settings-card-ft{padding:16px}.profile-header-body{padding:0 16px 18px}.profile-identity{padding-top:38px}.info-grid{grid-template-columns:1fr}.footer{padding:12px 14px}.footer-left{gap:10px;flex-wrap:wrap}.notif-dropdown{right:-40px;width:min(330px,calc(100vw - 28px))}}
+@media(max-width:480px){.page-title{font-size:23px}.header-actions button{min-width:100%}.settings-card-ft .ft-actions{width:100%}.settings-card-ft .ft-actions button{flex:1}.profile-header-body{align-items:flex-start}.profile-identity{padding-top:42px}}
+</style>
+</head>
+<body>
+<button class='sidebar-toggle' id='sidebarToggle' title='Toggle sidebar'><i class='ti ti-chevron-left' id='sidebarToggleIcon'></i></button>
+<aside class='sidebar' id='sidebar'>
+  <div class='sidebar-brand'>
+    <div class='brand-icon'><span>U</span></div>
+    <div class='brand-text'><div class='brand-name'>Ubuntufy <span class='portal-badge'>Admin</span></div><div class='brand-sub'>School Management</div></div>
+  </div>
+  <nav class='sidebar-nav'>
+    <div class='nav-section-title'>Main</div>
+    <button class='nav-link' data-label='Dashboard' data-nav='dashboard' onclick='navClick(event)'><i class='ti ti-layout-dashboard'></i><span class='nl'>Dashboard</span></button>
+    <button class='nav-link' data-label='Students' data-nav='students' onclick='navClick(event)'><i class='ti ti-school'></i><span class='nl'>Students</span></button>
+    <button class='nav-link' data-label='Teachers & Users' data-nav='teachers' onclick='navClick(event)'><i class='ti ti-users-group'></i><span class='nl'>Teachers & Users</span></button>
+    <button class='nav-link' data-label='Classes & Enrollments' data-nav='classes' onclick='navClick(event)'><i class='ti ti-building-store'></i><span class='nl'>Classes & Enrollments</span><span class='nav-pill-badge amber' id='navPendingCount'>0</span></button>
+    <div class='nav-section-title'>Communication</div>
+    <button class='nav-link' data-label='Announcements' data-nav='announcements' onclick='navClick(event)'><i class='ti ti-megaphone'></i><span class='nl'>Announcements</span></button>
+    <button class='nav-link' data-label='Notifications' data-nav='notifications' onclick='navClick(event)'><i class='ti ti-bell'></i><span class='nl'>Notifications</span><span class='nav-pill-badge alert' id='navNotifCount'>0</span></button>
+    <button class='nav-link' data-label='SMS Logs' data-nav='sms' onclick='navClick(event)'><i class='ti ti-message-circle'></i><span class='nl'>SMS Logs</span></button>
+    <div class='nav-section-title'>School Management</div>
+    <button class='nav-link' data-label='Reports & Exports' data-nav='reports' onclick='navClick(event)'><i class='ti ti-chart-bar'></i><span class='nl'>Reports & Exports</span></button>
+    <button class='nav-link' data-label='School Settings' data-nav='settings' onclick='navClick(event)'><i class='ti ti-settings'></i><span class='nl'>School Settings</span></button>
+    <button class='nav-link' data-label='Audit Log' data-nav='audit' onclick='navClick(event)'><i class='ti ti-history'></i><span class='nl'>Audit Log</span></button>
+    <div class='nav-section-title'>Account</div>
+    <button class='nav-link active' data-label='Profile' data-nav='profile' onclick='navClick(event)'><i class='ti ti-user'></i><span class='nl'>Profile</span></button>
+    <button class='nav-link' data-label='Help & Support' data-nav='help' onclick='navClick(event)'><i class='ti ti-help-circle'></i><span class='nl'>Help & Support</span></button>
+    <button class='nav-link' data-label='Logout' data-nav='logout' onclick='navClick(event)'><i class='ti ti-logout'></i><span class='nl'>Logout</span></button>
+  </nav>
+  <div class='sidebar-bottom'><button class='start-btn' onclick='editProfile()'><i class='ti ti-user-edit'></i><span class='sb-text'>Edit Profile</span></button></div>
+</aside>
+<div class='main' id='main'>
+  <header class='topbar'>
+    <div class='topbar-left'><button class='mobile-menu-btn' id='mobileMenuBtn' title='Open navigation'><i class='ti ti-menu-2'></i></button><div class='topbar-title-wrap'><span class='topbar-title'>Account</span><span class='topbar-sub'>Personal account settings</span></div></div>
+    <div class='search-bar'><i class='ti ti-search'></i><input id='globalSearch' type='text' placeholder='Search profile settings…' autocomplete='off'><span class='search-shortcut'>⌘ K</span></div>
+    <div class='topbar-right'>
+      <div class='date-chip'><i class='ti ti-calendar-event'></i><span id='currentDate'>—</span></div>
+      <div class='topbar-icon' id='notifBtn' title='Profile notifications'><i class='ti ti-bell'></i><span class='notif-badge-pill' id='topbarNotifCount'>0</span><div class='notif-dropdown' id='notifDropdown'></div></div>
+      <div class='topbar-user' id='userMenuBtn'><div class='user-avatar' id='topbarAvatar'>AM</div><div><div class='user-name' id='topbarName'>A. Mokoena</div><div class='user-role'>School Administrator</div></div><i class='ti ti-chevron-down user-chevron'></i><div class='profile-dropdown' id='profileDropdown'><button onclick='profileAction("profile")'><i class='ti ti-user'></i>My profile</button><button onclick='profileAction("settings")'><i class='ti ti-settings'></i>School settings</button><button onclick='profileAction("password")'><i class='ti ti-key'></i>Change password</button><button onclick='profileAction("logout")'><i class='ti ti-logout'></i>Log out</button></div></div>
+    </div>
+  </header>
+  <div class='page-view'>
+    <div class='content-scroll'>
+      <section class='page-header'>
+        <div><div class='breadcrumb'><a href='#' onclick='navClick("dashboard");return false;'>Dashboard</a><i class='ti ti-chevron-right'></i><span>Account</span><i class='ti ti-chevron-right'></i><span>Profile</span></div><h1 class='page-title'>Profile</h1><p class='page-subtitle'>Manage your personal details, account preferences and simulated security settings.</p></div>
+        <div class='header-actions'><button class='btn-navy' id='editProfileBtn'><i class='ti ti-user-edit'></i>Edit Profile</button></div>
+      </section>
+      <section class='settings-card profile-header-card'>
+        <div class='profile-cover'></div>
+        <div class='profile-header-body'>
+          <div class='profile-avatar-lg' id='headerAvatar'>AM</div>
+          <div class='profile-identity'><div class='profile-name' id='headerName'>Amahle Mokoena</div><div class='profile-email' id='headerEmail'>a.mokoena@ubuntify.school</div><div class='profile-badges'><span class='mini-badge blue'>School Administrator</span><span class='mini-badge green'>Active account</span><span class='mini-badge' id='headerSchool'>Ubuntify School</span></div></div>
+          <button class='btn-outline' id='headerEditBtn'><i class='ti ti-pencil'></i>Edit Profile</button>
+        </div>
+      </section>
+      <div class='profile-layout'>
+        <div class='profile-column'>
+          <section class='settings-card'>
+            <div class='settings-card-hd'><div><h2>Personal Information</h2><p>Update the details other users see in Ubuntify.</p></div><span class='mini-badge' id='editStateBadge'>View only</span></div>
+            <form id='profileForm' novalidate>
+              <div class='settings-card-bd'>
+                <div class='error-box' id='profileErrorBox'></div>
+                <div class='logo-row'>
+                  <div class='profile-photo-preview' id='photoPreview'><span>AM</span></div>
+                  <div class='logo-actions'><input type='file' id='photoInput' accept='image/*' disabled title='Choose a profile photo'><div class='hint'>PNG, JPG or GIF up to 2 MB. The preview stays in this browser.</div></div>
+                </div>
+                <div class='form-grid'>
+                  <div class='field'><label for='firstName'>First name<span class='req'>*</span></label><input id='firstName' type='text' disabled><span class='err'></span></div>
+                  <div class='field'><label for='lastName'>Last name<span class='req'>*</span></label><input id='lastName' type='text' disabled><span class='err'></span></div>
+                  <div class='field'><label for='email'>Email address<span class='req'>*</span></label><input id='email' type='email' disabled><span class='err'></span></div>
+                  <div class='field'><label for='phone'>Phone number<span class='req'>*</span></label><input id='phone' type='tel' disabled><span class='err'></span></div>
+                  <div class='field span-2'><label for='displayName'>Preferred display name<span class='req'>*</span></label><input id='displayName' type='text' disabled><span class='hint'>Shown in topbars and activity lists where a short name is needed.</span><span class='err'></span></div>
+                </div>
+              </div>
+              <div class='settings-card-ft'><span class='ft-note'>Role and account status are managed through administration workflows.</span><div class='ft-actions'><button type='button' class='btn-outline' id='cancelProfileBtn' disabled>Cancel</button><button type='submit' class='btn-navy' id='saveProfileBtn' disabled><i class='ti ti-device-floppy'></i>Save Changes</button></div></div>
+            </form>
+          </section>
+          <section class='settings-card'>
+            <div class='settings-card-hd'><div><h2>Security</h2><p>Simulated password validation and session information.</p></div><span class='mini-badge amber'>Prototype only</span></div>
+            <div class='settings-card-bd'>
+              <form id='passwordForm' novalidate>
+                <div class='error-box' id='passwordErrorBox'></div>
+                <div class='form-grid'>
+                  <div class='field span-2'><label for='currentPassword'>Current password<span class='req'>*</span></label><div class='password-input'><input id='currentPassword' type='password' autocomplete='current-password' placeholder='Enter current password'><button type='button' class='password-toggle' data-toggle-password title='Show password'><i class='ti ti-eye'></i></button></div><span class='err'></span></div>
+                  <div class='field span-2'><label for='newPassword'>New password<span class='req'>*</span></label><div class='password-input'><input id='newPassword' type='password' autocomplete='new-password' placeholder='At least 8 characters'><button type='button' class='password-toggle' data-toggle-password title='Show password'><i class='ti ti-eye'></i></button></div><span class='err'></span></div>
+                  <div class='field span-2'><label for='confirmPassword'>Confirm new password<span class='req'>*</span></label><div class='password-input'><input id='confirmPassword' type='password' autocomplete='new-password' placeholder='Repeat new password'><button type='button' class='password-toggle' data-toggle-password title='Show password'><i class='ti ti-eye'></i></button></div><span class='err'></span></div>
+                </div>
+                <div class='strength-box'><div class='strength-head'><span>Password strength</span><span id='strengthLabel'>Not set</span></div><div class='strength-track'><div class='strength-fill' id='strengthFill'></div></div><div class='strength-hint' id='strengthHint'>Use at least 8 characters with a mix of uppercase, lowercase, numbers and symbols.</div></div>
+                <div class='settings-card-ft' style='padding:0;border:none;background:transparent'><span class='ft-note'>No password is changed or stored by this prototype.</span><div class='ft-actions'><button type='button' class='btn-outline' id='clearPasswordBtn'>Clear</button><button type='submit' class='btn-navy' id='savePasswordBtn'><i class='ti ti-shield-check'></i>Save Password</button></div></div>
+              </form>
+              <div style='border-top:.5px solid var(--border);padding-top:16px'><div style='font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px'>Active sessions</div><div class='session-list'>
+                <div class='session-item'><i class='ti ti-device-laptop'></i><div><strong>Chrome on Windows · This device</strong><span>Johannesburg, South Africa · Simulated IP 192.0.2.18 · Last active 18 Nov 2026, 08:35</span></div></div>
+                <div class='session-item'><i class='ti ti-device-tablet'></i><div><strong>Safari on iPad</strong><span>Cape Town, South Africa · Simulated IP 192.0.2.46 · Last active 17 Nov 2026, 19:12</span></div></div>
+                <div class='session-item'><i class='ti ti-device-mobile'></i><div><strong>Ubuntify mobile app</strong><span>Durban, South Africa · Simulated IP 192.0.2.77 · Last active 15 Nov 2026, 07:48</span></div></div>
+              </div></div>
+            </div>
+          </section>
+        </div>
+        <div class='profile-column'>
+          <section class='settings-card'>
+            <div class='settings-card-hd'><div><h2>Account Information</h2><p>Read-only account metadata.</p></div><i class='ti ti-shield-lock' style='color:var(--navy)'></i></div>
+            <div class='settings-card-bd'><div class='info-grid'>
+              <div class='info-tile'><div class='stat-lbl'>User ID</div><div class='info-value'>USR-0004</div></div>
+              <div class='info-tile'><div class='stat-lbl'>Assigned role</div><div class='info-value'>School Administrator</div><div class='info-sub'>Read-only</div></div>
+              <div class='info-tile'><div class='stat-lbl'>School association</div><div class='info-value' id='accountSchool'>Ubuntify School</div></div>
+              <div class='info-tile'><div class='stat-lbl'>Account status</div><div class='info-value'><span class='status-pill active'>Active</span></div><div class='info-sub'>Managed by administration</div></div>
+              <div class='info-tile'><div class='stat-lbl'>Account created</div><div class='info-value'>15 Jan 2025</div></div>
+              <div class='info-tile'><div class='stat-lbl'>Last login</div><div class='info-value'>18 Nov 2026, 08:35</div></div>
+              <div class='info-tile'><div class='stat-lbl'>Last profile update</div><div class='info-value' id='lastProfileUpdate'>—</div></div>
+            </div></div>
+          </section>
+          <section class='settings-card'>
+            <div class='settings-card-hd'><div><h2>Preferences</h2><p>Personal display and notification choices.</p></div></div>
+            <form id='preferencesForm' novalidate>
+              <div class='settings-card-bd'>
+                <div class='form-grid'>
+                  <div class='field span-2'><label for='language'>Preferred language</label><select id='language'><option>English (South Africa)</option><option>isiZulu</option><option>Afrikaans</option><option>Sesotho</option></select></div>
+                  <div class='field'><label for='dateFormat'>Date format</label><select id='dateFormat'><option>DD MMM YYYY</option><option>YYYY-MM-DD</option><option>MM/DD/YYYY</option></select></div>
+                  <div class='field'><label for='timeFormat'>Time format</label><select id='timeFormat'><option>24-hour</option><option>12-hour</option></select></div>
+                </div>
+                <div class='check-list'>
+                  <label class='check-item'><input type='checkbox' id='emailNotifications'><span><strong>Email notifications</strong><span>Important account and school updates</span></span></label>
+                  <label class='check-item'><input type='checkbox' id='smsNotifications'><span><strong>SMS notifications</strong><span>Short alerts where a number is available</span></span></label>
+                  <label class='check-item'><input type='checkbox' id='inAppNotifications'><span><strong>In-app notifications</strong><span>Alerts inside the Ubuntify interface</span></span></label>
+                </div>
+              </div>
+              <div class='settings-card-ft'><span class='ft-note'>Theme settings are not part of the existing design system.</span><div class='ft-actions'><button type='submit' class='btn-navy' id='savePreferencesBtn'><i class='ti ti-device-floppy'></i>Save Preferences</button></div></div>
+            </form>
+          </section>
+          <section class='settings-card'>
+            <div class='settings-card-hd'><div><h2>Profile Activity</h2><p>Demonstration records for this prototype.</p></div><span class='mini-badge'>Recent</span></div>
+            <div class='settings-card-bd'><div class='activity-list' id='activityList'></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <footer class='footer'><div class='footer-left'><span><i class='ti ti-circle-check status-dot'></i> Profile saved locally</span><span><i class='ti ti-user'></i> Account module</span><span><i class='ti ti-shield-lock'></i> No passwords stored</span></div><div class='footer-right'><button class='btn-clear' id='resetDemoBtn'><i class='ti ti-refresh'></i>Reset demo data</button></div></footer>
+  </div>
+</div>
+<div class='toast' id='toast'><i class='ti ti-circle-check' id='toastIcon'></i><span id='toastMsg'>Saved</span></div>
+<script>const PROFILE_KEY='ubuntify_profile_v1';
+const PREFS_KEY='ubuntify_profile_prefs_v1';
+const ACTIVITY_KEY='ubuntify_profile_activity_v1';
+const SCHOOL_SETTINGS_KEY='ubuntify_school_settings_v1';
+const PROTOTYPE_TODAY='2026-11-18T08:35:00Z';
+const DEFAULT_PROFILE={firstName:'Amahle',lastName:'Mokoena',email:'a.mokoena@ubuntify.school',phone:'+27 82 551 0198',displayName:'A. Mokoena',photo:'',updatedAt:'2026-11-12T10:20:00Z'};
+const DEFAULT_PREFERENCES={language:'English (South Africa)',dateFormat:'DD MMM YYYY',timeFormat:'24-hour',emailNotifications:true,smsNotifications:true,inAppNotifications:true};
+const DEFAULT_ACTIVITIES=[{id:'ACT-SEED-4',title:'Last login',description:'Signed in from Chrome on Windows',ts:'2026-11-18T08:35:00Z',icon:'ti ti-login'},{id:'ACT-SEED-3',title:'Profile updated',description:'Display name and contact details reviewed',ts:'2026-11-12T10:20:00Z',icon:'ti ti-user-edit'},{id:'ACT-SEED-2',title:'Password change requested',description:'Simulated password validation completed locally',ts:'2026-10-28T14:08:00Z',icon:'ti ti-key'},{id:'ACT-SEED-1',title:'Notification preferences updated',description:'Email and in-app notifications enabled',ts:'2026-10-15T09:12:00Z',icon:'ti ti-bell'}];
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let savedProfile=Object.assign({},DEFAULT_PROFILE,loadJSON(PROFILE_KEY,DEFAULT_PROFILE));
+let draftProfile=copy(savedProfile);
+let preferences=Object.assign({},DEFAULT_PREFERENCES,loadJSON(PREFS_KEY,DEFAULT_PREFERENCES));
+let activities=loadJSON(ACTIVITY_KEY,DEFAULT_ACTIVITIES);
+if(!Array.isArray(activities)||!activities.length)activities=copy(DEFAULT_ACTIVITIES);
+let editing=false;
+let toastTimer=null;
+
+function copy(value){return JSON.parse(JSON.stringify(value))}
+function loadJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):copy(fallback)}catch(e){return copy(fallback)}}
+function saveJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){showToast('Local storage is unavailable; changes are session-only.','alert-triangle',true);return false}}
+function escapeHtml(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function initialsFrom(profile){return ((profile.firstName||'').charAt(0)+(profile.lastName||'').charAt(0)).toUpperCase()||'AM'}
+function fullName(profile){return [profile.firstName,profile.lastName].filter(Boolean).join(' ')}
+function readSchoolName(){try{const raw=localStorage.getItem(SCHOOL_SETTINGS_KEY);if(!raw)return 'Ubuntify School';const settings=JSON.parse(raw);return (settings.appearance&&settings.appearance.displayName)||(settings.general&&settings.general.schoolName)||'Ubuntify School'}catch(e){return 'Ubuntify School'}}
+function formatDateTime(iso){const date=new Date(iso);if(isNaN(date.getTime()))return '—';return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(date)}
+function formatActivityTime(ts){const date=new Date(ts);if(isNaN(date.getTime()))return '—';const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false}).format(date);if(String(ts).slice(0,10)==='2026-11-18')return 'Today, '+time;return formatDateTime(ts)}
+function formatPrototypeDate(){const date=new Date(PROTOTYPE_TODAY);const day=String(date.getUTCDate()).padStart(2,'0');const month=String(date.getUTCMonth()+1).padStart(2,'0');const year=date.getUTCFullYear();if(preferences.dateFormat==='YYYY-MM-DD')return year+'-'+month+'-'+day;if(preferences.dateFormat==='MM/DD/YYYY')return month+'/'+day+'/'+year;return '18 Nov 2026'}
+function showToast(message,icon,error){const toast=document.getElementById('toast');document.getElementById('toastMsg').textContent=message;document.getElementById('toastIcon').className='ti ti-'+(icon||'circle-check');toast.classList.toggle('error',!!error);toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},3200)}
+
+function setAvatar(id,photo,initials){const el=document.getElementById(id);if(photo){el.innerHTML='<img src="'+escapeHtml(photo)+'" alt="">'}else{el.textContent=initials}}
+function renderHeader(){const name=fullName(savedProfile);const initials=initialsFrom(savedProfile);const school=readSchoolName();document.getElementById('headerName').textContent=name;document.getElementById('headerEmail').textContent=savedProfile.email;document.getElementById('topbarName').textContent=savedProfile.displayName||initials;document.getElementById('headerSchool').textContent=school;document.getElementById('accountSchool').textContent=school;setAvatar('headerAvatar',savedProfile.photo,initials);setAvatar('topbarAvatar',savedProfile.photo,initials)}
+function renderProfileForm(){document.getElementById('firstName').value=draftProfile.firstName||'';document.getElementById('lastName').value=draftProfile.lastName||'';document.getElementById('email').value=draftProfile.email||'';document.getElementById('phone').value=draftProfile.phone||'';document.getElementById('displayName').value=draftProfile.displayName||'';['firstName','lastName','email','phone','displayName','photoInput'].forEach(function(id){document.getElementById(id).disabled=!editing});document.getElementById('saveProfileBtn').disabled=!editing;document.getElementById('cancelProfileBtn').disabled=!editing;document.getElementById('editStateBadge').textContent=editing?'Editing':'View only';renderPhotoPreview()}
+function renderPhotoPreview(){const el=document.getElementById('photoPreview');if(draftProfile.photo){el.innerHTML='<img src="'+escapeHtml(draftProfile.photo)+'" alt="">'}else{el.innerHTML='<span>'+escapeHtml(initialsFrom(draftProfile))+'</span>'}}
+function renderAccountInfo(){document.getElementById('lastProfileUpdate').textContent=formatDateTime(savedProfile.updatedAt||DEFAULT_PROFILE.updatedAt)}
+function renderPreferences(){function setSelect(id,value,fallback){const el=document.getElementById(id);el.value=value||fallback;if(!el.value)el.value=el.options[0].value}setSelect('language',preferences.language,DEFAULT_PREFERENCES.language);setSelect('dateFormat',preferences.dateFormat,DEFAULT_PREFERENCES.dateFormat);setSelect('timeFormat',preferences.timeFormat,DEFAULT_PREFERENCES.timeFormat);document.getElementById('emailNotifications').checked=preferences.emailNotifications!==false;document.getElementById('smsNotifications').checked=preferences.smsNotifications!==false;document.getElementById('inAppNotifications').checked=preferences.inAppNotifications!==false}
+function renderActivity(){const list=document.getElementById('activityList');list.innerHTML=activities.slice(0,4).map(function(item){return '<div class="activity-item"><div class="activity-icon"><i class="ti '+escapeHtml(item.icon||'ti-activity')+'"></i></div><div><div class="activity-title">'+escapeHtml(item.title)+'</div><div class="activity-desc">'+escapeHtml(item.description)+'</div><div class="activity-time">'+escapeHtml(formatActivityTime(item.ts))+'</div></div></div>'}).join('')}
+function renderNotifications(){const dropdown=document.getElementById('notifDropdown');const count=Math.min(activities.length,3);document.getElementById('topbarNotifCount').textContent=count;document.getElementById('navNotifCount').textContent=count;dropdown.innerHTML='<div class="notif-dropdown-title">Profile notifications</div>'+activities.slice(0,3).map(function(item){return '<div class="notif-dropdown-item" onclick="goToNotifications()"><i class="ti '+escapeHtml(item.icon||'ti-bell')+'"></i><div><strong>'+escapeHtml(item.title)+'</strong>'+escapeHtml(item.description)+'<br><span style="font-size:10px;color:var(--faint)">'+escapeHtml(formatActivityTime(item.ts))+'</span></div></div>'}).join('')}
+function renderDate(){document.getElementById('currentDate').textContent=formatPrototypeDate()}
+function applySearch(){const term=document.getElementById('globalSearch').value.trim().toLowerCase();document.querySelectorAll('.settings-card').forEach(function(card){card.style.display=!term||card.textContent.toLowerCase().indexOf(term)>-1?'':'none'})}
+function renderAll(){renderHeader();renderProfileForm();renderAccountInfo();renderPreferences();renderActivity();renderNotifications();renderDate();updateStrength();applySearch()}
+
+function clearFieldErrors(form){form.querySelectorAll('.field.invalid').forEach(function(field){field.classList.remove('invalid');const err=field.querySelector('.err');if(err)err.textContent=''});const box=form.querySelector('.error-box');if(box)box.classList.remove('show')}
+function markFieldError(id,message){const input=document.getElementById(id);const field=input.closest('.field');if(field)field.classList.add('invalid');const err=field&&field.querySelector('.err');if(err)err.textContent=message}
+function showValidationErrors(box,errors){box.innerHTML='<strong>Please correct the following:</strong><ul style="margin:6px 0 0 16px">'+errors.map(function(error){return '<li>'+escapeHtml(error)+'</li>'}).join('')+'</ul>';box.classList.add('show')}
+function validateProfileForm(){const errors=[];const first=document.getElementById('firstName').value.trim();const last=document.getElementById('lastName').value.trim();const email=document.getElementById('email').value.trim();const phone=document.getElementById('phone').value.trim();const display=document.getElementById('displayName').value.trim();if(!first)errors.push('First name is required.');if(!last)errors.push('Last name is required.');if(!email)errors.push('Email address is required.');else if(!EMAIL_RE.test(email))errors.push('Enter a valid email address.');if(!phone)errors.push('Phone number is required.');else if(phone.replace(/\D/g,'').length<7)errors.push('Enter a valid phone number.');if(!display)errors.push('Preferred display name is required.');if(!first)markFieldError('firstName','Required');if(!last)markFieldError('lastName','Required');if(!email||!EMAIL_RE.test(email))markFieldError('email',email?'Enter a valid email address.':'Required');if(!phone||phone.replace(/\D/g,'').length<7)markFieldError('phone',phone?'Enter a valid phone number.':'Required');if(!display)markFieldError('displayName','Required');return errors}
+function editProfile(){if(editing){showToast('Profile is already in edit mode','pencil');return}editing=true;draftProfile=copy(savedProfile);clearFieldErrors(document.getElementById('profileForm'));renderProfileForm();document.getElementById('firstName').focus();showToast('Profile edit mode enabled','pencil')}
+function cancelProfile(){if(!editing){showToast('No unsaved changes to cancel','info-circle');return}editing=false;draftProfile=copy(savedProfile);clearFieldErrors(document.getElementById('profileForm'));renderProfileForm();showToast('Profile changes cancelled','rotate')}
+function saveProfile(event){event.preventDefault();if(!editing){showToast('Click Edit Profile first','alert-triangle',true);return}clearFieldErrors(document.getElementById('profileForm'));const errors=validateProfileForm();if(errors.length){showValidationErrors(document.getElementById('profileErrorBox'),errors);return}draftProfile.firstName=document.getElementById('firstName').value.trim();draftProfile.lastName=document.getElementById('lastName').value.trim();draftProfile.email=document.getElementById('email').value.trim();draftProfile.phone=document.getElementById('phone').value.trim();draftProfile.displayName=document.getElementById('displayName').value.trim();savedProfile=copy(draftProfile);savedProfile.updatedAt=new Date().toISOString();saveJSON(PROFILE_KEY,savedProfile);draftProfile=copy(savedProfile);editing=false;addActivity('Profile updated','Personal information and photo preference saved locally.','ti ti-user-edit');renderAll();showToast('Profile changes saved','device-floppy')}
+function onPhotoChange(event){if(!editing){event.target.value='';return}const file=event.target.files&&event.target.files[0];if(!file)return;if(file.type.indexOf('image/')!==0){showToast('Choose an image file','alert-triangle',true);event.target.value='';return}if(file.size>2*1024*1024){showToast('Image must be 2 MB or smaller','alert-triangle',true);event.target.value='';return}const reader=new FileReader();reader.onload=function(){draftProfile.photo=String(reader.result);renderPhotoPreview();showToast('Profile photo preview updated','photo')};reader.onerror=function(){showToast('Could not read the selected image','alert-triangle',true)};reader.readAsDataURL(file)}
+
+function updateStrength(){const value=document.getElementById('newPassword').value;let score=0;if(value.length>=8)score++;if(/[a-z]/.test(value)&&/[A-Z]/.test(value))score++;if(/\d/.test(value))score++;if(/[^A-Za-z0-9]/.test(value))score++;const fill=document.getElementById('strengthFill');const label=document.getElementById('strengthLabel');const hint=document.getElementById('strengthHint');fill.className='strength-fill'+(score>=4?' strong':score>=3?' medium':'');fill.style.width=value?Math.max(12,score*25)+'%':'0%';if(!value){label.textContent='Not set';hint.textContent='Use at least 8 characters with a mix of uppercase, lowercase, numbers and symbols.'}else if(score<=1){label.textContent='Weak';hint.textContent='Add more characters and mix uppercase, lowercase, numbers and symbols.'}else if(score===2){label.textContent='Fair';hint.textContent='Add a number or symbol to make this password stronger.'}else if(score===3){label.textContent='Good';hint.textContent='This would pass the simulated password checks.'}else{label.textContent='Strong';hint.textContent='This would pass the simulated password checks.'}return score}
+function togglePasswordVisibility(event){const button=event.currentTarget;const input=button.closest('.password-input').querySelector('input');const reveal=input.type==='password';input.type=reveal?'text':'password';button.innerHTML='<i class="ti ti-'+(reveal?'eye-off':'eye')+'"></i>';button.title=reveal?'Hide password':'Show password'}
+function resetPasswordFields(){document.getElementById('passwordForm').reset();document.getElementById('passwordForm').querySelectorAll('input').forEach(function(input){input.type='password'});document.querySelectorAll('[data-toggle-password]').forEach(function(button){button.innerHTML='<i class="ti ti-eye"></i>';button.title='Show password'});updateStrength()}
+function clearPassword(){clearFieldErrors(document.getElementById('passwordForm'));resetPasswordFields();showToast('Password fields cleared','eraser')}
+function savePassword(event){event.preventDefault();const form=document.getElementById('passwordForm');clearFieldErrors(form);const current=document.getElementById('currentPassword').value;const next=document.getElementById('newPassword').value;const confirm=document.getElementById('confirmPassword').value;const errors=[];if(!current)errors.push('Current password is required.');if(next.length<8)errors.push('New password must be at least 8 characters.');else if(updateStrength()<2)errors.push('Choose a stronger new password.');if(!confirm)errors.push('Confirm new password is required.');else if(next!==confirm)errors.push('New password and confirmation must match.');if(!current)markFieldError('currentPassword','Required');if(next.length<8)markFieldError('newPassword','Use at least 8 characters.');else if(updateStrength()<2)markFieldError('newPassword','Choose a stronger password.');if(!confirm)markFieldError('confirmPassword','Required');else if(next!==confirm)markFieldError('confirmPassword','Passwords do not match.');if(errors.length){showValidationErrors(document.getElementById('passwordErrorBox'),errors);return}addActivity('Password change requested','Simulated password validation completed locally; no password was changed or stored.','ti ti-key');resetPasswordFields();showToast('Password validation simulated — no password changed','shield-check')}
+
+function savePreferences(event){event.preventDefault();preferences={language:document.getElementById('language').value,dateFormat:document.getElementById('dateFormat').value,timeFormat:document.getElementById('timeFormat').value,emailNotifications:document.getElementById('emailNotifications').checked,smsNotifications:document.getElementById('smsNotifications').checked,inAppNotifications:document.getElementById('inAppNotifications').checked};saveJSON(PREFS_KEY,preferences);addActivity('Notification preferences updated','Language, date, time and notification preferences saved locally.','ti ti-bell');renderDate();showToast('Preferences saved','settings')}
+function addActivity(title,description,icon){activities.unshift({id:'ACT-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),title:title,description:description,ts:new Date().toISOString(),icon:icon||'ti ti-activity'});activities=activities.slice(0,8);saveJSON(ACTIVITY_KEY,activities);renderActivity();renderNotifications()}
+function resetDemo(){savedProfile=copy(DEFAULT_PROFILE);draftProfile=copy(savedProfile);preferences=copy(DEFAULT_PREFERENCES);activities=copy(DEFAULT_ACTIVITIES);editing=false;saveJSON(PROFILE_KEY,savedProfile);saveJSON(PREFS_KEY,preferences);saveJSON(ACTIVITY_KEY,activities);clearFieldErrors(document.getElementById('profileForm'));clearFieldErrors(document.getElementById('passwordForm'));resetPasswordFields();document.getElementById('globalSearch').value='';renderAll();showToast('Demo data reset','refresh')}
+
+function toggleSidebar(){const sidebar=document.getElementById('sidebar');const main=document.getElementById('main');const toggle=document.getElementById('sidebarToggle');const icon=document.getElementById('sidebarToggleIcon');if(window.innerWidth<=768){sidebar.classList.toggle('mobile-open');return}const collapsed=sidebar.classList.toggle('collapsed');main.classList.toggle('collapsed',collapsed);toggle.classList.toggle('collapsed',collapsed);icon.className='ti ti-'+(collapsed?'chevron-right':'chevron-left')}
+function navClick(event){const key=(event&&event.currentTarget&&event.currentTarget.dataset.nav)||(typeof event==='string'?event:'');const sidebar=document.getElementById('sidebar');sidebar.classList.remove('mobile-open');const urls={dashboard:'admin-dashboard.html',students:'admin-students.html',teachers:'admin-teachers.html',classes:'admin-classes.html',announcements:'announcements.html',notifications:'notifications.html',sms:'sms-logs.html',reports:'reports-exports.html',settings:'school-settings.html',audit:'audit-log.html'};const labels={dashboard:'Dashboard',students:'Students',teachers:'Teachers & Users',classes:'Classes & Enrollments',announcements:'Announcements',notifications:'Notifications',sms:'SMS Logs',reports:'Reports & Exports',settings:'School Settings',audit:'Audit Log',help:'Help & Support',logout:'Logout'};if(key==='profile'){window.scrollTo(0,0);showToast('Profile is already open','user');return}if(key==='logout'){showToast('Logout is simulated in this prototype','logout');return}if(urls[key]){window.location.href=urls[key];return}showToast((labels[key]||'This section')+' is not part of this prototype','info-circle')}
+function profileAction(action){document.getElementById('profileDropdown').classList.remove('open');if(action==='profile'){window.scrollTo(0,0);showToast('Profile is already open','user');return}if(action==='settings'){window.location.href='school-settings.html';return}if(action==='password'){document.getElementById('currentPassword').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('currentPassword').focus();showToast('Password validation section ready','key');return}showToast('Logout is simulated in this prototype','logout')}
+function goToNotifications(){document.getElementById('notifDropdown').classList.remove('open');window.location.href='notifications.html'}
+function handleOutsideClick(event){const notif=document.getElementById('notifBtn');const user=document.getElementById('userMenuBtn');if(!notif.contains(event.target))document.getElementById('notifDropdown').classList.remove('open');if(!user.contains(event.target))document.getElementById('profileDropdown').classList.remove('open')}
+function handleKeydown(event){if((event.metaKey||event.ctrlKey)&&String(event.key).toLowerCase()==='k'){event.preventDefault();document.getElementById('globalSearch').focus();return}if(event.key==='Escape'){document.getElementById('notifDropdown').classList.remove('open');document.getElementById('profileDropdown').classList.remove('open');document.getElementById('sidebar').classList.remove('mobile-open');const search=document.getElementById('globalSearch');if(document.activeElement===search&&search.value){search.value='';applySearch()}}}
+
+function init(){document.getElementById('sidebarToggle').addEventListener('click',toggleSidebar);document.getElementById('mobileMenuBtn').addEventListener('click',toggleSidebar);document.getElementById('notifBtn').addEventListener('click',function(event){if(event.target.closest('#notifDropdown'))return;event.stopPropagation();document.getElementById('profileDropdown').classList.remove('open');document.getElementById('notifDropdown').classList.toggle('open')});document.getElementById('userMenuBtn').addEventListener('click',function(event){event.stopPropagation();document.getElementById('notifDropdown').classList.remove('open');document.getElementById('profileDropdown').classList.toggle('open')});document.getElementById('editProfileBtn').addEventListener('click',editProfile);document.getElementById('headerEditBtn').addEventListener('click',editProfile);document.getElementById('cancelProfileBtn').addEventListener('click',cancelProfile);document.getElementById('profileForm').addEventListener('submit',saveProfile);document.getElementById('photoInput').addEventListener('change',onPhotoChange);document.getElementById('passwordForm').addEventListener('submit',savePassword);document.getElementById('clearPasswordBtn').addEventListener('click',clearPassword);document.querySelectorAll('[data-toggle-password]').forEach(function(button){button.addEventListener('click',togglePasswordVisibility)});document.getElementById('newPassword').addEventListener('input',updateStrength);document.getElementById('preferencesForm').addEventListener('submit',savePreferences);document.getElementById('resetDemoBtn').addEventListener('click',resetDemo);document.getElementById('globalSearch').addEventListener('input',applySearch);document.addEventListener('click',handleOutsideClick);document.addEventListener('keydown',handleKeydown);renderAll()}
+init();</script>
+<script src="shared-logout.js"></script>
+</body>
+</html>

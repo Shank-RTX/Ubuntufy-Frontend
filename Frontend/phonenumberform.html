@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Enter Phone | Ubuntufy</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#0B2D4D",
+        gold: "#F4B400",
+        background: "#F7F9FC",
+        surface: "#FFFFFF",
+        outline: "#D1D5DB"
+      }
+    }
+  }
+}
+</script>
+
+<style>
+body {
+  font-family: system-ui, sans-serif;
+}
+</style>
+
+</head>
+
+<body class="bg-background min-h-screen flex items-center justify-center px-6">
+
+<!-- CARD -->
+<div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+
+  <!-- HEADER -->
+  <div class="text-center mb-8">
+
+    <div class="text-sm text-gray-500 mb-3">
+      Selected Portal:
+      <span class="font-bold text-primary" id="portalLabel">Parent</span>
+    </div>
+
+    <h1 class="text-2xl font-bold text-primary">
+      Enter your phone number
+    </h1>
+
+    <p class="text-gray-600 mt-2 text-sm">
+      We’ll send you a secure OTP to continue
+    </p>
+
+  </div>
+
+  <!-- FORM -->
+  <form onsubmit="goToOTP(event)" class="space-y-5">
+
+    <div>
+
+      <label class="text-sm text-gray-600">Phone Number</label>
+
+      <div class="flex mt-2">
+
+        <div class="px-4 flex items-center bg-gray-100 border border-gray-300 rounded-l-lg">
+          +27
+        </div>
+
+        <input
+          type="tel"
+          placeholder="82 123 4567"
+          class="w-full border border-gray-300 rounded-r-lg px-4 py-3 focus:outline-none focus:border-primary"
+          required
+        />
+
+      </div>
+
+    </div>
+
+    <button
+      class="w-full bg-primary text-white py-3 rounded-full font-semibold hover:scale-105 transition"
+      type="submit"
+    >
+      Send OTP
+    </button>
+
+  </form>
+
+</div>
+
+<script>
+  // read portal from previous page
+  const portal = localStorage.getItem("ubuntufy_role") || "parent";
+
+  document.getElementById("portalLabel").innerText =
+    portal.charAt(0).toUpperCase() + portal.slice(1);
+
+  function goToOTP(e) {
+    e.preventDefault();
+
+    // move to OTP page
+    window.location.href = "otp.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+# Implement Shared Logout Behaviour — Ubuntify
+
+## Objective
+Implement a consistent, functional Logout interaction across the Ubuntify HTML prototypes. Logout must be available under the **Account** section of the sidebar on every page.
+
+This is an HTML-first prototype task. Do not implement React, backend authentication, APIs, or real session management.
+
+## 1. Inspect Existing Designs
+Before making changes:
+- Inspect `lma.html`, `stichdemo.html`, and the completed HTML prototypes.
+- Identify the existing sidebar, navigation structure, modal design, buttons, typography, colours, and spacing.
+- Reuse the existing design system exactly.
+- Do not redesign the interface or introduce new styles.
+
+## 2. Sidebar Logout Item
+- Ensure Logout appears under the Account section.
+- Use the same icon and styling conventions as the existing navigation.
+- Keep it visually distinct from normal page navigation only if the existing design already supports this.
+- Logout must work from every page, not just the Dashboard.
+
+## 3. Logout Confirmation Modal
+When the user clicks Logout, display a confirmation modal.
+
+**Modal content:**
+
+Title: `Log out?`
+
+Message: `Are you sure you want to log out of your Ubuntify account?`
+
+Buttons:
+- Cancel
+- Confirm Logout
+
+Requirements:
+- Match the existing modal design.
+- Include a backdrop.
+- Close when the user clicks outside the modal, if consistent with existing modal behaviour.
+- Support the Escape key.
+- Prevent interaction with the background while open.
+
+## 4. Button Behaviour
+
+**Cancel**
+- Close the modal.
+- Keep the user on the current page.
+- Preserve all current page data and state.
+
+**Confirm Logout**
+- Show a brief loading/processing state.
+- Clear only simulated authentication/session information.
+- Do not clear school data, settings, reports, preferences, or other saved prototype data.
+- Redirect to the existing login prototype if one exists.
+- If no login prototype exists, display a simple simulated logout confirmation instead of navigating to a broken link.
+
+## 5. Shared Implementation
+Do not create different logout logic for individual pages.
+
+Implement the interaction as a shared reusable component or shared JavaScript function that can be used by every prototype.
+
+Ensure:
+- Consistent modal appearance.
+- Consistent behaviour across all pages.
+- No duplicated or conflicting logout handlers.
+- Navigation remains functional.
+
+For the future React implementation, document that logout must invalidate the real authentication session, clear authentication state, redirect to login, and protect authenticated routes. Do not implement that real authentication logic in these HTML prototypes.
+
+## 6. Testing and Quality Assurance
+Test logout from:
+- Dashboard
+- Students
+- Teachers & Users
+- Classes & Subjects
+- Enrollments
+- Announcements
+- Notifications
+- SMS Logs
+- Reports & Exports
+- School Settings
+- Audit Log
+- Profile
+- Help & Support
+
+Verify:
+- Modal opens correctly.
+- Cancel works.
+- Confirm Logout works.
+- Escape key works.
+- No broken redirects.
+- Existing page functionality remains intact.
+- No console errors.
+- Responsive behaviour works on desktop, tablet, and mobile.
+
+## 7. Important Restrictions
+- Do not create a separate Logout page.
+- Do not modify the React application.
+- Do not implement real authentication.
+- Do not clear unrelated localStorage data.
+- Do not overwrite approved HTML prototypes.
+- Preserve the existing Ubuntify design system.
+
+## Final Deliverable
+Implement the shared Logout interaction across all HTML prototypes.
+
+At completion, report:
+1. Files inspected.
+2. Files modified.
+3. How the shared logout behaviour was implemented.
+4. What happens when users confirm or cancel.
+5. Any remaining limitations.

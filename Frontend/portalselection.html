@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Select Portal | Ubuntufy</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#0B2D4D",
+        gold: "#F4B400",
+        background: "#F7F9FC"
+      }
+    }
+  }
+}
+</script>
+
+<style>
+body {
+  font-family: system-ui, sans-serif;
+}
+</style>
+
+</head>
+
+<body class="bg-background min-h-screen flex items-center justify-center px-6">
+
+<div class="w-full max-w-4xl text-center">
+
+  <!-- HEADER -->
+  <h1 class="text-3xl md:text-4xl font-bold text-primary mb-3">
+    Choose Your Portal
+  </h1>
+
+  <p class="text-gray-600 mb-12">
+    Select how you’re accessing Ubuntufy today
+  </p>
+
+  <!-- PORTAL CARDS -->
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <!-- PARENT -->
+    <button onclick="goToOTP('parent')" class="bg-white rounded-2xl shadow p-8 hover:scale-105 transition border hover:border-gold text-left">
+
+      <div class="text-4xl mb-4">👨‍👩‍👧</div>
+
+      <h2 class="text-xl font-bold text-primary mb-2">
+        Parent Portal
+      </h2>
+
+      <p class="text-gray-600 text-sm">
+        View attendance, marks, and school updates.
+      </p>
+
+    </button>
+
+    <!-- TEACHER -->
+    <button onclick="goToOTP('teacher')" class="bg-white rounded-2xl shadow p-8 hover:scale-105 transition border hover:border-gold text-left">
+
+      <div class="text-4xl mb-4">🍎</div>
+
+      <h2 class="text-xl font-bold text-primary mb-2">
+        Teacher Portal
+      </h2>
+
+      <p class="text-gray-600 text-sm">
+        Manage classes, attendance, and student notes.
+      </p>
+
+    </button>
+
+    <!-- ADMIN -->
+    <button onclick="goToOTP('admin')" class="bg-white rounded-2xl shadow p-8 hover:scale-105 transition border hover:border-gold text-left">
+
+      <div class="text-4xl mb-4">🏫</div>
+
+      <h2 class="text-xl font-bold text-primary mb-2">
+        Admin Portal
+      </h2>
+
+      <p class="text-gray-600 text-sm">
+        Manage school data, users, and reports.
+      </p>
+
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+function goToOTP(role) {
+  // store selected role locally (MVP state management)
+  localStorage.setItem("ubuntufy_role", role);
+
+  // go to OTP page
+  window.location.href = "phonenumberform.html";
+}
+</script>
+
+</body>
+</html>

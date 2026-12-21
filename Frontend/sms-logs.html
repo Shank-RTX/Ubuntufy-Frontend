@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubuntufy – SMS Logs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#022448;--navy-mid:#1e3a5f;--navy-light:#adc8f5;--navy-pale:#e6f1fb;--amber:#fea619;--amber-dark:#854f0b;--amber-pale:#faeeda;--amber-text:#633806;--green:#3b6d11;--green-pale:#eaf3de;--green-dark:#27500a;--red:#a32d2d;--red-pale:#fcebeb;--blue:#185fa5;--blue-pale:#e6f1fb;--blue-dark:#0c447c;--purple:#5b3fa0;--purple-pale:#f0ecfa;--teal:#0f6e56;--teal-pale:#e1f5ee;--surface:#f4f3f7;--white:#fff;--border:rgba(0,0,0,0.09);--border-subtle:rgba(0,0,0,0.05);--text:#1a1c1e;--muted:#43474e;--faint:#74777f;--r:8px;--r-md:12px;--r-lg:16px;--sidebar-w:240px;--sidebar-collapsed:64px;--tr:0.22s cubic-bezier(.4,0,.2,1);--shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow-md:0 4px 14px rgba(0,0,0,0.08);--shadow-lg:0 10px 30px rgba(2,36,72,0.14);}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--surface);color:var(--text);display:flex;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;}
+button,input,select,textarea{font-family:inherit;}
+.sidebar{width:var(--sidebar-w);background:var(--white);border-right:0.5px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;transition:width var(--tr),transform var(--tr);overflow:hidden;}
+.sidebar.collapsed{width:var(--sidebar-collapsed);}
+.sidebar-brand{padding:0 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;height:60px;}
+.brand-icon{width:34px;height:34px;background:var(--navy);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(2,36,72,0.25);}
+.brand-icon span{font-size:16px;font-weight:700;color:#fff;}
+.brand-text{overflow:hidden;transition:opacity var(--tr),width var(--tr);white-space:nowrap;}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none;}
+.sidebar.collapsed .sidebar-brand{padding:0 15px;justify-content:center;gap:0;}
+.brand-name{font-size:19px;font-weight:700;color:var(--navy);letter-spacing:-0.02em;display:flex;align-items:center;gap:4px;}
+.portal-badge{font-size:9px;font-weight:700;padding:2px 6px;background:var(--amber-pale);color:var(--amber-text);border-radius:4px;text-transform:uppercase;letter-spacing:0.04em;}
+.brand-sub{font-size:11px;color:var(--faint);font-weight:500;margin-top:1px;}
+.sidebar-nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overflow-x:hidden;}
+.sidebar-nav::-webkit-scrollbar{width:4px;}
+.sidebar-nav::-webkit-scrollbar-thumb{background:#d5d7de;border-radius:10px;}
+.nav-section-title{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.08em;padding:12px 10px 4px;white-space:nowrap;transition:opacity var(--tr);}
+.sidebar.collapsed .nav-section-title{opacity:0;height:0;padding:0;margin:0;overflow:hidden;}
+.nav-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all 0.12s;white-space:nowrap;position:relative;border:none;background:transparent;width:100%;text-align:left;}
+.nav-link i{font-size:18px;flex-shrink:0;color:var(--faint);}
+.nav-link .nl{flex:1;text-align:left;transition:opacity var(--tr);}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none;}
+.nav-link:hover{background:var(--surface);color:var(--text);}
+.nav-link:hover i{color:var(--navy);}
+.nav-link.active{background:var(--navy-pale);color:var(--navy);font-weight:600;}
+.nav-link.active i{color:var(--navy);}
+.nav-link.active::after{content:'';position:absolute;right:0;top:18%;bottom:18%;width:3px;background:var(--navy);border-radius:3px 0 0 3px;}
+.nav-pill-badge{font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px;background:var(--surface);color:var(--muted);transition:opacity var(--tr);}
+.sidebar.collapsed .nav-pill-badge{opacity:0;}
+.nav-pill-badge.alert{background:var(--red-pale);color:var(--red);}
+.sidebar.collapsed .nav-link::before{content:attr(data-label);position:absolute;left:calc(var(--sidebar-collapsed) + 6px);background:var(--navy);color:#fff;padding:6px 12px;border-radius:var(--r);font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.15s;z-index:200;box-shadow:var(--shadow-md);}
+.sidebar.collapsed .nav-link:hover::before{opacity:1;}
+.sidebar-bottom{padding:12px 10px;border-top:0.5px solid var(--border);display:flex;flex-direction:column;gap:8px;flex-shrink:0;background:var(--white);}
+.start-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;background:var(--navy);color:#fff;border:none;border-radius:var(--r-md);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;transition:all var(--tr);width:100%;}
+.start-btn i{font-size:17px;flex-shrink:0;}
+.start-btn .sb-text{transition:opacity var(--tr);}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden;}
+.start-btn:hover{background:var(--navy-mid);}
+.sidebar-toggle{position:fixed;top:16px;left:calc(var(--sidebar-w) - 14px);z-index:60;width:28px;height:28px;border-radius:50%;background:var(--white);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:left var(--tr);color:var(--muted);font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,0.12);}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px);}
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:0;max-height:100vh;overflow:hidden;transition:margin-left var(--tr);}
+.main.collapsed{margin-left:var(--sidebar-collapsed);}
+.topbar{background:var(--white);border-bottom:0.5px solid var(--border);padding:0 28px;height:60px;min-height:60px;display:flex;align-items:center;gap:16px;flex-shrink:0;z-index:40;}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-title-wrap{display:flex;flex-direction:column;}
+.topbar-title{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-0.01em;}
+.topbar-sub{font-size:11px;color:var(--faint);}
+.mobile-menu-btn{display:none;width:34px;height:34px;border-radius:var(--r);border:0.5px solid var(--border);background:var(--surface);color:var(--navy);font-size:19px;cursor:pointer;align-items:center;justify-content:center;}
+.search-bar{flex:1;max-width:420px;position:relative;margin-left:12px;}
+.search-bar i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px;}
+.search-bar input{width:100%;padding:8px 34px 8px 36px;border:0.5px solid var(--border);border-radius:20px;font-size:13px;background:var(--surface);color:var(--text);outline:none;transition:all 0.15s;}
+.search-bar input:focus{border-color:var(--navy);background:var(--white);box-shadow:0 0 0 3px rgba(2,36,72,0.06);}
+.search-shortcut{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:600;color:var(--faint);background:var(--white);border:0.5px solid var(--border);border-radius:4px;padding:1px 5px;}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.date-chip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface);padding:6px 10px;border-radius:var(--r);white-space:nowrap;}
+.date-chip i{font-size:15px;color:var(--navy);}
+.topbar-icon{position:relative;width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted);cursor:pointer;}
+.topbar-icon:hover{background:var(--surface);color:var(--navy);}
+.notif-badge-pill{position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 3px;}
+.notif-dropdown{display:none;position:absolute;top:44px;right:-70px;width:320px;background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:12px;z-index:120;}
+.notif-dropdown.open{display:block;}
+.notif-dropdown-title{font-size:12px;font-weight:700;color:var(--navy);padding:2px 2px 8px;border-bottom:0.5px solid var(--border);margin-bottom:6px;}
+.notif-dropdown-item{padding:9px 8px;border-radius:var(--r);cursor:pointer;display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.4;}
+.notif-dropdown-item:hover{background:var(--surface);}
+.notif-dropdown-item i{font-size:16px;color:var(--navy);flex-shrink:0;}
+.notif-dropdown-item strong{display:block;color:var(--navy);font-size:12px;margin-bottom:2px;}
+.topbar-user{display:flex;align-items:center;gap:10px;padding-left:12px;border-left:0.5px solid var(--border);cursor:pointer;position:relative;}
+.user-name{font-size:12px;font-weight:700;color:var(--navy);}
+.user-role{font-size:10px;color:var(--faint);}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.user-chevron{font-size:16px;color:var(--faint);}
+.profile-dropdown{display:none;position:absolute;top:46px;right:0;width:210px;background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:100;}
+.profile-dropdown.open{display:block;}
+.profile-dropdown button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:none;background:transparent;border-radius:var(--r);font-size:12px;color:var(--muted);cursor:pointer;text-align:left;}
+.profile-dropdown button:hover{background:var(--surface);color:var(--navy);}
+.page-view{display:flex;flex-direction:column;overflow:hidden;min-height:0;flex:1;}
+.content-scroll{flex:1;overflow-y:auto;padding:24px 28px 38px;display:flex;flex-direction:column;gap:20px;min-height:0;}
+.content-scroll::-webkit-scrollbar{width:6px;}
+.content-scroll::-webkit-scrollbar-thumb{background:#c8cad2;border-radius:10px;}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--faint);margin-bottom:8px;}
+.breadcrumb a{color:var(--blue);text-decoration:none;font-weight:600;}
+.breadcrumb i{font-size:13px;}
+.page-title{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-0.02em;}
+.page-subtitle{font-size:13px;color:var(--faint);margin-top:5px;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.count-chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border:0.5px solid var(--border);border-radius:var(--r-md);font-size:12px;font-weight:600;color:var(--muted);background:var(--white);box-shadow:var(--shadow-sm);}
+.count-chip i{font-size:16px;color:var(--navy);}
+.count-chip strong{color:var(--navy);font-size:14px;}
+.export-wrap{position:relative;}
+.export-menu{display:none;position:absolute;top:46px;right:0;width:230px;background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:110;}
+.export-menu.open{display:block;}
+.export-menu-title{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.06em;padding:7px 9px 5px;}
+.export-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border:none;background:transparent;border-radius:var(--r);font-size:12px;color:var(--muted);cursor:pointer;text-align:left;}
+.export-menu button:hover{background:var(--surface);color:var(--navy);}
+.btn-navy,.btn-outline,.btn-danger,.btn-amber{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:var(--r-md);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s;}
+.btn-navy{background:var(--navy);color:#fff;border:none;box-shadow:0 2px 6px rgba(2,36,72,0.18);}
+.btn-navy:hover{background:var(--navy-mid);transform:translateY(-1px);}
+.btn-outline{background:var(--white);color:var(--navy);border:0.5px solid var(--border);}
+.btn-outline:hover{background:var(--surface);border-color:rgba(0,0,0,0.18);}
+.btn-danger{background:var(--red);color:#fff;border:none;}
+.btn-danger:hover{background:#8a2525;}
+.btn-amber{background:var(--amber);color:var(--amber-text);border:none;}
+.btn-amber:hover{background:#e89510;}
+.btn-navy i,.btn-outline i,.btn-danger i,.btn-amber i,.mini-btn i{font-size:15px;}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-md);width:max-content;max-width:100%;box-sizing:border-box;min-height:42px;align-items:center;flex-shrink:0;overflow-x:auto;overflow-y:hidden;box-shadow:var(--shadow-sm);}
+.tab-btn{padding:9px 14px;border:none;background:transparent;border-radius:var(--r);font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.tab-btn i{font-size:16px;}
+.tab-btn:hover{background:var(--surface);color:var(--navy);}
+.tab-btn.active{background:var(--navy);color:#fff;}
+.tab-count{font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;background:var(--surface);color:var(--muted);}
+.tab-btn.active .tab-count{background:rgba(255,255,255,0.25);color:#fff;}
+.view-panel{display:none;flex-direction:column;gap:20px;}
+.view-panel.active{display:flex;}
+.stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;}
+.stat-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:16px 14px;transition:all 0.15s;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between;min-width:0;}
+.stat-card:hover{border-color:rgba(0,0,0,0.18);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.stat-card.priority{border:1.5px solid var(--amber);background:#fffdf7;}
+.stat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:6px;}
+.stat-icon-wrap{width:38px;height:38px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.stat-icon-wrap.blue{background:var(--blue-pale);color:var(--blue);}
+.stat-icon-wrap.green{background:var(--green-pale);color:var(--green);}
+.stat-icon-wrap.purple{background:var(--purple-pale);color:var(--purple);}
+.stat-icon-wrap.teal{background:var(--teal-pale);color:var(--teal);}
+.stat-icon-wrap.amber{background:var(--amber-pale);color:var(--amber-dark);}
+.stat-icon-wrap.red{background:var(--red-pale);color:var(--red);}
+.mini-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--surface);color:var(--muted);white-space:nowrap;}
+.mini-badge.amber{background:var(--amber);color:var(--amber-text);}
+.mini-badge.green{background:var(--green-pale);color:var(--green-dark);}
+.mini-badge.red{background:var(--red-pale);color:var(--red);}
+.stat-lbl{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+.stat-lbl.amber{color:var(--amber-dark);}
+.stat-value{font-size:26px;font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-0.02em;}
+.stat-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+.stat-sub{font-size:10.5px;margin-top:9px;padding-top:7px;border-top:0.5px solid var(--border-subtle);display:flex;align-items:center;gap:4px;font-weight:500;color:var(--faint);}
+.stat-sub i{font-size:13px;}
+.stat-sub.green{color:var(--green);}
+.stat-sub.amber{color:var(--amber-dark);}
+.stat-sub.red{color:var(--red);}
+.stat-sub.blue{color:var(--blue);}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.section-title{font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-0.01em;}
+.section-subtitle{font-size:12px;color:var(--faint);margin-top:2px;}
+.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;}
+.quick-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm);cursor:pointer;transition:all 0.15s;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.quick-card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.quick-icon{width:38px;height:38px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--navy-pale);color:var(--navy);}
+.quick-icon.green{background:var(--green-pale);color:var(--green);}
+.quick-icon.amber{background:var(--amber-pale);color:var(--amber-dark);}
+.quick-icon.blue{background:var(--blue-pale);color:var(--blue);}
+.quick-icon.purple{background:var(--purple-pale);color:var(--purple);}
+.quick-icon.red{background:var(--red-pale);color:var(--red);}
+.quick-label{font-size:12px;font-weight:700;color:var(--navy);}
+.quick-value{font-size:23px;font-weight:700;color:var(--navy);line-height:1.1;}
+.quick-desc{font-size:11px;color:var(--faint);line-height:1.4;}
+.overview-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;}
+.overview-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm);}
+.overview-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:0.5px solid var(--border);margin-bottom:12px;flex-wrap:wrap;}
+.overview-card-title{font-size:14px;font-weight:700;color:var(--navy);}
+.mini-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:0.5px solid var(--border);background:var(--white);color:var(--muted);border-radius:6px;font-size:10.5px;font-weight:600;cursor:pointer;}
+.mini-btn:hover{border-color:var(--navy);color:var(--navy);background:var(--navy-pale);}
+.recent-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:0.5px solid var(--border-subtle);}
+.recent-item:last-child{border-bottom:none;padding-bottom:0;}
+.recent-main{min-width:0;}
+.recent-title{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.35;}
+.recent-meta{font-size:11px;color:var(--faint);margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.usage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+.usage-tile{padding:12px;background:var(--surface);border-radius:var(--r);min-width:0;}
+.usage-tile .stat-lbl{margin-bottom:6px;}
+.usage-tile .stat-value{font-size:21px;}
+.breakdown-row{margin-bottom:12px;}
+.breakdown-row:last-child{margin-bottom:0;}
+.breakdown-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);margin-bottom:5px;}
+.breakdown-head strong{color:var(--navy);}
+.breakdown-track{height:7px;border-radius:10px;background:var(--surface);overflow:hidden;}
+.breakdown-fill{height:100%;border-radius:10px;background:var(--navy);}
+.breakdown-fill.delivered{background:var(--green);}
+.breakdown-fill.pending{background:var(--amber);}
+.breakdown-fill.failed{background:var(--red);}
+.breakdown-fill.rejected{background:var(--purple);}
+.sim-note{font-size:10.5px;color:var(--faint);line-height:1.5;margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);}
+.table-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;}
+.filter-bar{padding:15px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--white);}
+.filter-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.table-input-search{position:relative;}
+.table-input-search i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);}
+.table-input-search input{padding:7px 12px 7px 30px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;outline:none;width:230px;background:var(--white);color:var(--text);}
+.table-input-search input:focus{border-color:var(--navy);width:260px;}
+.filter-select{padding:7px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;color:var(--text);background:var(--white);outline:none;cursor:pointer;max-width:170px;}
+.filter-select:focus{border-color:var(--navy);}
+.btn-clear{padding:7px 10px;border:0.5px solid var(--border);background:var(--surface);color:var(--muted);border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+.btn-clear:hover{background:var(--red-pale);color:var(--red);border-color:var(--red);}
+.responsive-table-wrap{overflow-x:auto;width:100%;}
+table{width:100%;border-collapse:collapse;text-align:left;}
+.data-table{min-width:1080px;}
+thead tr{background:var(--surface);border-bottom:0.5px solid var(--border);}
+th{padding:12px 16px;font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;}
+tbody tr{border-bottom:0.5px solid var(--border);transition:background 0.12s;cursor:pointer;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#fafafc;}
+td{padding:12px 16px;font-size:12.5px;color:var(--text);vertical-align:middle;}
+.id-cell{font-weight:700;color:var(--navy);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;}
+.recipient-cell{font-weight:700;color:var(--navy);}
+.recipient-sub{font-size:10.5px;color:var(--faint);margin-top:2px;}
+.muted-cell{font-size:12px;color:var(--muted);white-space:nowrap;}
+.preview-cell{max-width:260px;font-size:12px;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.category-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--r);background:var(--blue-pale);color:var(--blue-dark);font-size:11px;font-weight:600;white-space:nowrap;}
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.status-pill.delivered{background:var(--green-pale);color:var(--green-dark);}
+.status-pill.pending{background:var(--amber-pale);color:var(--amber-text);}
+.status-pill.failed{background:var(--red-pale);color:var(--red);}
+.status-pill.rejected{background:var(--purple-pale);color:var(--purple);}
+.action-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;white-space:nowrap;}
+.action-pill.eligible{background:var(--amber-pale);color:var(--amber-text);}
+.action-pill.reviewed{background:var(--green-pale);color:var(--green-dark);}
+.action-pill.ineligible{background:var(--surface);color:var(--faint);}
+.action-btns{display:flex;align-items:center;gap:4px;justify-content:flex-end;flex-wrap:wrap;}
+.act-btn{width:29px;height:29px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:var(--muted);}
+.act-btn:hover{background:var(--navy-pale);color:var(--navy);}
+.act-btn.amber:hover{background:var(--amber-pale);color:var(--amber-dark);}
+.act-btn.danger:hover{background:var(--red-pale);color:var(--red);}
+.empty-state{padding:44px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.empty-state-icon{width:56px;height:56px;border-radius:50%;background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:4px;}
+.empty-state h3{font-size:16px;font-weight:700;color:var(--navy);}
+.empty-state p{font-size:12.5px;color:var(--faint);max-width:430px;line-height:1.5;}
+.table-footer{padding:12px 18px;border-top:0.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;}
+.page-info{color:var(--faint);}
+.page-btns{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.page-btn{min-width:30px;height:30px;padding:0 8px;border-radius:var(--r);border:0.5px solid var(--border);background:var(--white);font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);}
+.page-btn:hover:not(:disabled){background:var(--navy-pale);color:var(--navy);border-color:var(--navy);}
+.page-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.page-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.page-btn i{font-size:16px;}
+.detail-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;}
+.detail-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm);}
+.detail-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.info-block{display:flex;flex-direction:column;}
+.info-label{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.info-val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;line-height:1.4;word-break:break-word;}
+.info-block.wide{grid-column:1/-1;}
+.detail-message{font-size:13px;line-height:1.7;color:var(--text);background:var(--surface);border-radius:var(--r);padding:14px;white-space:pre-wrap;word-break:break-word;}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.timeline-step{display:grid;grid-template-columns:26px 1fr;gap:10px;position:relative;padding-bottom:18px;}
+.timeline-step:last-child{padding-bottom:0;}
+.timeline-step::before{content:'';position:absolute;left:12px;top:24px;bottom:0;width:2px;background:var(--border);}
+.timeline-step:last-child::before{display:none;}
+.timeline-dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--surface);color:var(--faint);z-index:1;}
+.timeline-step.done .timeline-dot{background:var(--green-pale);color:var(--green);}
+.timeline-step.current .timeline-dot{background:var(--amber-pale);color:var(--amber-dark);}
+.timeline-step.failed .timeline-dot{background:var(--red-pale);color:var(--red);}
+.timeline-label{font-size:12.5px;font-weight:700;color:var(--navy);}
+.timeline-time{font-size:11px;color:var(--faint);margin-top:2px;}
+.timeline-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
+.footer{padding:12px 28px;border-top:0.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap;}
+.footer-left{display:flex;align-items:center;gap:18px;font-size:11px;color:var(--faint);flex-wrap:wrap;}
+.footer-left span{display:flex;align-items:center;gap:5px;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;}
+.footer-right{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--faint);}
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(2,36,72,0.38);z-index:300;justify-content:flex-end;}
+.drawer-overlay.open{display:flex;}
+.drawer{width:560px;max-width:94vw;background:var(--white);height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,0.16);transform:translateX(100%);transition:transform 0.26s cubic-bezier(.4,0,.2,1);}
+.drawer-overlay.open .drawer{transform:translateX(0);}
+.drawer-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:24px;color:#fff;position:relative;flex-shrink:0;}
+.drawer-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+.drawer-title{font-size:20px;font-weight:700;padding-right:40px;line-height:1.3;}
+.drawer-meta-row{display:flex;align-items:center;gap:10px;margin-top:7px;font-size:12px;color:var(--navy-light);flex-wrap:wrap;}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+.drawer-body::-webkit-scrollbar{width:5px;}
+.drawer-body::-webkit-scrollbar-thumb{background:#d5d7de;border-radius:10px;}
+.drawer-section-title{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.07em;padding-bottom:6px;border-bottom:0.5px solid var(--border);margin-bottom:10px;}
+.drawer-actions{padding:15px 24px;border-top:0.5px solid var(--border);background:var(--white);display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;}
+.drawer-actions button{flex:1;min-width:110px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(2,36,72,0.42);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.sheet{background:var(--white);border-radius:var(--r-lg);width:620px;max-width:100%;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg);animation:sheetIn 0.2s cubic-bezier(.4,0,.2,1);}
+.sheet.narrow{width:460px;}
+@keyframes sheetIn{from{opacity:0;transform:scale(0.96);}to{opacity:1;transform:scale(1);}}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:0.5px solid var(--border);gap:12px;}
+.sheet-title{font-size:17px;font-weight:700;color:var(--navy);}
+.sheet-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--surface);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sheet-actions{display:flex;gap:10px;margin-top:20px;padding-top:14px;border-top:0.5px solid var(--border);flex-wrap:wrap;}
+.sheet-actions button{flex:1;min-width:130px;}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);pointer-events:none;max-width:min(420px,calc(100vw - 40px));}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+.toast i{font-size:18px;flex-shrink:0;}
+@media(max-width:1500px){.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.usage-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:1100px){.overview-grid,.detail-layout{grid-template-columns:1fr;}}
+@media(max-width:960px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.date-chip{display:none;}.usage-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:768px){.sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:var(--shadow-lg);}.sidebar.mobile-open{transform:translateX(0);}.sidebar.collapsed{width:var(--sidebar-w);}.sidebar.collapsed .brand-text,.sidebar.collapsed .nav-link .nl,.sidebar.collapsed .nav-pill-badge,.sidebar.collapsed .nav-section-title{opacity:1;width:auto;height:auto;pointer-events:auto;padding:initial;margin:initial;}.sidebar-toggle{display:none;}.mobile-menu-btn{display:flex;}.main,.main.collapsed{margin-left:0;}.topbar{padding:0 14px;gap:10px;}.search-bar{display:none;}.topbar-right{gap:8px;}.topbar-user{padding-left:8px;}.user-name,.user-role,.user-chevron{display:none;}.content-scroll{padding:18px 14px 30px;gap:18px;}.page-header{flex-direction:column;}.header-actions{width:100%;}.header-actions button,.header-actions .count-chip,.header-actions .export-wrap{flex:1;min-width:130px;}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.usage-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.filter-bar{padding:14px;}.filter-controls{width:100%;}.table-input-search,.table-input-search input,.table-input-search input:focus{width:100%;flex:1;}.filter-select{flex:1;min-width:120px;max-width:none;}.detail-info-grid{grid-template-columns:1fr;}.sheet{padding:18px;max-height:94vh;}.drawer{width:100%;max-width:100vw;}.drawer-actions button{min-width:100%;}.footer{padding:12px 14px;}.footer-left{gap:10px;flex-wrap:wrap;}.notif-dropdown{right:-40px;width:min(320px,calc(100vw - 28px));}}
+@media(max-width:480px){.stat-grid,.quick-grid,.usage-grid{grid-template-columns:1fr;}.page-title{font-size:23px;}.sheet-actions button{min-width:100%;}}
+</style>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar"><i class="ti ti-chevron-left" id="sidebarToggleIcon"></i></button>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><span>U</span></div>
+    <div class="brand-text">
+      <div class="brand-name">Ubuntufy <span class="portal-badge">Admin</span></div>
+      <div class="brand-sub">School Management</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <button class="nav-link" data-label="Dashboard" data-nav="dashboard" onclick="navClick('dashboard')"><i class="ti ti-layout-dashboard"></i><span class="nl">Dashboard</span></button>
+    <button class="nav-link" data-label="Students" data-nav="students" onclick="navClick('students')"><i class="ti ti-school"></i><span class="nl">Students</span></button>
+    <button class="nav-link" data-label="Teachers & Users" data-nav="teachers" onclick="navClick('teachers')"><i class="ti ti-users-group"></i><span class="nl">Teachers & Users</span></button>
+    <button class="nav-link" data-label="Classes & Enrollments" data-nav="classes" onclick="navClick('classes')"><i class="ti ti-building-store"></i><span class="nl">Classes & Enrollments</span><span class="nav-pill-badge amber" id="navPendingCount">0</span></button>
+    <div class="nav-section-title">Communication</div>
+    <button class="nav-link" data-label="Announcements" data-nav="announcements" onclick="navClick('announcements')"><i class="ti ti-megaphone"></i><span class="nl">Announcements</span></button>
+    <button class="nav-link" data-label="Notifications" data-nav="notifications" onclick="navClick('notifications')"><i class="ti ti-bell"></i><span class="nl">Notifications</span><span class="nav-pill-badge alert" id="navNotifCount">0</span></button>
+    <button class="nav-link active" data-label="SMS Logs" data-nav="sms" onclick="navClick('sms')"><i class="ti ti-message-circle"></i><span class="nl">SMS Logs</span></button>
+    <div class="nav-section-title">School Management</div>
+    <button class="nav-link" data-label="Reports & Exports" data-nav="reports" onclick="navClick('reports')"><i class="ti ti-chart-bar"></i><span class="nl">Reports & Exports</span></button>
+    <button class="nav-link" data-label="School Settings" data-nav="settings" onclick="navClick('settings')"><i class="ti ti-settings"></i><span class="nl">School Settings</span></button>
+    <button class="nav-link" data-label="Audit Log" data-nav="audit" onclick="navClick('audit')"><i class="ti ti-history"></i><span class="nl">Audit Log</span></button>
+    <div class="nav-section-title">Account</div>
+    <button class="nav-link" data-label="Profile" data-nav="profile" onclick="navClick('profile')"><i class="ti ti-user"></i><span class="nl">Profile</span></button>
+    <button class="nav-link" data-label="Help & Support" data-nav="help" onclick="navClick('help')"><i class="ti ti-help-circle"></i><span class="nl">Help & Support</span></button>
+    <button class="nav-link" data-label="Logout" data-nav="logout" onclick="navClick('logout')"><i class="ti ti-logout"></i><span class="nl">Logout</span></button>
+  </nav>
+  <div class="sidebar-bottom"><button class="start-btn" onclick="setView('failed')"><i class="ti ti-alert-circle"></i><span class="sb-text">Review Failed SMS</span></button></div>
+</aside>
+<div class="main" id="main">
+  <header class="topbar">
+    <div class="topbar-left"><button class="mobile-menu-btn" id="mobileMenuBtn" title="Open navigation"><i class="ti ti-menu-2"></i></button><div class="topbar-title-wrap"><span class="topbar-title">Communication</span><span class="topbar-sub">SMS delivery logs and usage</span></div></div>
+    <div class="search-bar"><i class="ti ti-search"></i><input id="globalSearch" type="text" placeholder="Search SMS logs…" autocomplete="off"><span class="search-shortcut">⌘ K</span></div>
+    <div class="topbar-right">
+      <div class="date-chip"><i class="ti ti-calendar-event"></i><span id="currentDate">—</span></div>
+      <div class="topbar-icon" id="notifBtn" title="SMS alerts"><i class="ti ti-bell"></i><span class="notif-badge-pill" id="topbarNotifCount">0</span><div class="notif-dropdown" id="notifDropdown"></div></div>
+      <div class="topbar-user" id="userMenuBtn"><div class="user-avatar">AM</div><div><div class="user-name">A. Mokoena</div><div class="user-role">School Administrator</div></div><i class="ti ti-chevron-down user-chevron"></i><div class="profile-dropdown" id="profileDropdown"><button onclick="profileAction('profile')"><i class="ti ti-user"></i>My profile</button><button onclick="profileAction('settings')"><i class="ti ti-settings"></i>School settings</button><button onclick="profileAction('password')"><i class="ti ti-key"></i>Change password</button><button onclick="profileAction('logout')"><i class="ti ti-logout"></i>Log out</button></div></div>
+    </div>
+  </header>
+  <div class="page-view">
+    <div class="content-scroll">
+      <section class="page-header">
+        <div><div class="breadcrumb"><a href="#" onclick="navClick('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Communication</span><i class="ti ti-chevron-right"></i><span>SMS Logs</span></div><h1 class="page-title">SMS Logs</h1><p class="page-subtitle">Monitor simulated SMS delivery, inspect failures and analyse message usage across Ubuntify.</p></div>
+        <div class="header-actions">
+          <div class="count-chip"><i class="ti ti-message-circle"></i><strong id="headerSmsCount">0</strong> messages</div>
+          <div class="export-wrap"><button class="btn-navy" id="exportBtn"><i class="ti ti-download"></i>Export CSV <i class="ti ti-chevron-down"></i></button><div class="export-menu" id="exportMenu"><div class="export-menu-title">Export records</div><button data-export="all"><i class="ti ti-files"></i>All SMS records</button><button data-export="delivered"><i class="ti ti-circle-check"></i>Delivered messages</button><button data-export="pending"><i class="ti ti-clock"></i>Pending messages</button><button data-export="failed"><i class="ti ti-alert-circle"></i>Failed messages</button></div></div>
+        </div>
+      </section>
+      <div class="tabs" id="mainTabs">
+        <button class="tab-btn active" data-view="overview"><i class="ti ti-chart-dots"></i>SMS Overview <span class="tab-count" id="tabOverviewCount">0</span></button>
+        <button class="tab-btn" data-view="all"><i class="ti ti-files"></i>All SMS Logs <span class="tab-count" id="tabAllCount">0</span></button>
+        <button class="tab-btn" data-view="delivered"><i class="ti ti-circle-check"></i>Delivered <span class="tab-count" id="tabDeliveredCount">0</span></button>
+        <button class="tab-btn" data-view="pending"><i class="ti ti-clock"></i>Pending <span class="tab-count" id="tabPendingCount">0</span></button>
+        <button class="tab-btn" data-view="failed"><i class="ti ti-alert-circle"></i>Failed <span class="tab-count" id="tabFailedCount">0</span></button>
+        <button class="tab-btn" data-view="details"><i class="ti ti-list-details"></i>Message Details <span class="tab-count" id="tabDetailsCount">0</span></button>
+      </div>
+      <section class="stat-grid">
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-message-circle"></i></div><span class="mini-badge">2026</span></div><div><div class="stat-lbl">Total SMS Messages</div><div class="stat-value" id="statTotal">0</div><div class="stat-desc">All logged messages</div></div><div class="stat-sub blue"><i class="ti ti-list"></i><span>Simulated records only</span></div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-circle-check"></i></div><span class="mini-badge green">Complete</span></div><div><div class="stat-lbl">Successfully Delivered</div><div class="stat-value" id="statDelivered">0</div><div class="stat-desc">Shown as delivered in mock data</div></div><div class="stat-sub green"><i class="ti ti-send"></i><span>No real gateway used</span></div></div>
+        <div class="stat-card priority"><div class="stat-card-top"><div class="stat-icon-wrap amber"><i class="ti ti-clock"></i></div><span class="mini-badge amber">Queue</span></div><div><div class="stat-lbl stat-lbl amber">Pending Delivery</div><div class="stat-value" id="statPending">0</div><div class="stat-desc">Awaiting simulated delivery</div></div><div class="stat-sub amber"><i class="ti ti-hourglass"></i><span>Monitor only</span></div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap red"><i class="ti ti-alert-circle"></i></div><span class="mini-badge red">Attention</span></div><div><div class="stat-lbl">Failed Messages</div><div class="stat-value" id="statFailed">0</div><div class="stat-desc">Includes rejected records</div></div><div class="stat-sub red"><i class="ti ti-refresh"></i><span>Retry where eligible</span></div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="ti ti-chart-line"></i></div><span class="mini-badge">Rate</span></div><div><div class="stat-lbl">Delivery Rate</div><div class="stat-value" id="statDeliveryRate">0%</div><div class="stat-desc">Delivered divided by total logs</div></div><div class="stat-sub"><i class="ti ti-info-circle"></i><span>Calculated from mock data</span></div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon-wrap teal"><i class="ti ti-coin"></i></div><span class="mini-badge">Estimate</span></div><div><div class="stat-lbl">Estimated SMS Usage</div><div class="stat-value" id="statUsage">R0.00</div><div class="stat-desc">Based on message segments</div></div><div class="stat-sub"><i class="ti ti-info-circle"></i><span>Simulated cost only</span></div></div>
+      </section>
+      <div class="view-panel active" id="overviewPanel">
+        <section>
+          <div class="section-head"><div><h2 class="section-title">Quick Actions</h2><p class="section-subtitle">Monitoring shortcuts for the SMS logs dashboard.</p></div></div>
+          <div class="quick-grid">
+            <div class="quick-card" onclick="setView('all')"><div class="quick-icon"><i class="ti ti-files"></i></div><div class="quick-label">View All SMS</div><div class="quick-value" id="quickTotal">0</div><div class="quick-desc">Open the complete log</div></div>
+            <div class="quick-card" onclick="setView('delivered')"><div class="quick-icon green"><i class="ti ti-circle-check"></i></div><div class="quick-label">View Delivered</div><div class="quick-value" id="quickDelivered">0</div><div class="quick-desc">Inspect completed messages</div></div>
+            <div class="quick-card" onclick="setView('pending')"><div class="quick-icon amber"><i class="ti ti-clock"></i></div><div class="quick-label">View Pending</div><div class="quick-value" id="quickPending">0</div><div class="quick-desc">Review queued messages</div></div>
+            <div class="quick-card" onclick="setView('failed')"><div class="quick-icon red"><i class="ti ti-alert-circle"></i></div><div class="quick-label">View Failed</div><div class="quick-value" id="quickFailed">0</div><div class="quick-desc">Inspect failures and retries</div></div>
+            <div class="quick-card" id="quickExport"><div class="quick-icon purple"><i class="ti ti-download"></i></div><div class="quick-label">Export SMS Logs</div><div class="quick-value"><i class="ti ti-file-spreadsheet"></i></div><div class="quick-desc">Generate a local CSV</div></div>
+            <div class="quick-card" id="quickUsage"><div class="quick-icon blue"><i class="ti ti-chart-bar"></i></div><div class="quick-label">View Usage Summary</div><div class="quick-value" id="quickUsageCost">R0.00</div><div class="quick-desc">Review simulated cost</div></div>
+          </div>
+        </section>
+        <section id="usageSection">
+          <div class="section-head"><div><h2 class="section-title">SMS Usage & Cost Overview</h2><p class="section-subtitle" id="usageTimeLabel">Calculated from the selected time period.</p></div><select class="filter-select" id="usagePeriod"><option value="today">Today</option><option value="week" selected>Last 7 days</option><option value="month">Last 30 days</option><option value="academic">This academic year</option></select></div>
+          <div class="overview-card">
+            <div class="overview-card-head"><div class="overview-card-title">Usage Snapshot</div><span class="mini-badge">Simulated estimate</span></div>
+            <div class="usage-grid">
+              <div class="usage-tile"><div class="stat-lbl">Total messages</div><div class="stat-value" id="usageTotal">0</div></div>
+              <div class="usage-tile"><div class="stat-lbl">Delivered</div><div class="stat-value" id="usageDelivered">0</div></div>
+              <div class="usage-tile"><div class="stat-lbl">Failed / rejected</div><div class="stat-value" id="usageFailed">0</div></div>
+              <div class="usage-tile"><div class="stat-lbl">Message segments</div><div class="stat-value" id="usageSegments">0</div></div>
+              <div class="usage-tile"><div class="stat-lbl">Estimated cost</div><div class="stat-value" id="usageCost">R0.00</div></div>
+            </div>
+            <div class="sim-note" id="usageNote">Assumption: R0.65 per message segment. This estimate is not provider billing and no SMS messages are sent.</div>
+          </div>
+        </section>
+        <section class="overview-grid">
+          <div class="overview-card">
+            <div class="overview-card-head"><div class="overview-card-title">Recent SMS Activity</div><button class="btn-clear" onclick="setView('all')"><i class="ti ti-arrow-right"></i>View all</button></div>
+            <div id="recentMessages"></div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-card-head"><div class="overview-card-title">Message Category Analysis</div><span class="mini-badge" id="categoryAnalysisCount">0 messages</span></div>
+            <div id="categoryBreakdown"></div>
+            <div class="pref-section-title" style="margin-top:18px;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;padding-bottom:6px;border-bottom:.5px solid var(--border);">Delivery status</div>
+            <div id="statusBreakdown" style="margin-top:10px;"></div>
+          </div>
+        </section>
+      </div>
+      <div class="view-panel" id="listPanel">
+        <section>
+          <div class="section-head"><div><h2 class="section-title" id="listSectionTitle">All SMS Logs</h2><p class="section-subtitle" id="listSectionSubtitle">Search and monitor every simulated SMS record.</p></div><span class="mini-badge" id="smsResultCount">0 messages</span></div>
+          <div class="table-card">
+            <div class="filter-bar">
+              <div class="filter-controls">
+                <div class="table-input-search"><i class="ti ti-search"></i><input id="smsSearch" type="text" placeholder="ID, recipient, phone or content…" autocomplete="off"></div>
+                <select class="filter-select" id="statusFilter"><option value="all">All statuses</option><option>Delivered</option><option>Pending</option><option>Failed</option><option>Rejected</option></select>
+                <select class="filter-select" id="categoryFilter"><option value="all">All categories</option></select>
+                <select class="filter-select" id="sourceFilter"><option value="all">All sources</option></select>
+                <select class="filter-select" id="dateFilter"><option value="all">Any date</option><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option><option value="academic">This academic year</option></select>
+                <select class="filter-select" id="recipientTypeFilter"><option value="all">All recipient types</option></select>
+                <button class="btn-clear" id="clearSmsFilters"><i class="ti ti-filter-off"></i>Clear</button>
+              </div>
+            </div>
+            <div class="responsive-table-wrap"><table class="data-table"><thead id="smsTableHead"></thead><tbody id="smsTableBody"></tbody></table></div>
+            <div class="table-footer"><div class="page-info" id="smsPageInfo">Showing 0–0 of 0 messages</div><div class="page-btns" id="smsPagination"></div></div>
+          </div>
+        </section>
+      </div>
+      <div class="view-panel" id="detailsPanel">
+        <div id="detailsPanelContent"></div>
+      </div>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><i class="ti ti-circle-check status-dot"></i> Prototype data saved locally</span><span><i class="ti ti-message-circle"></i> Communication module</span><span><i class="ti ti-shield-lock"></i> No real SMS messages sent</span></div><div class="footer-right"><button class="btn-clear" id="resetDemoBtn"><i class="ti ti-refresh"></i>Reset demo data</button></div></footer>
+  </div>
+</div>
+<div class="drawer-overlay" id="detailOverlay"><div class="drawer" role="dialog" aria-modal="true"><div class="drawer-hero"><button class="drawer-close" data-close="detailOverlay"><i class="ti ti-x"></i></button><div class="drawer-title" id="detailTitle">—</div><div class="drawer-meta-row" id="detailMeta"></div></div><div class="drawer-body" id="detailBody"></div><div class="drawer-actions" id="detailActions"></div></div></div>
+<div class="overlay" id="confirmOverlay"><div class="sheet narrow" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title" id="confirmTitle">Confirm action</div><button class="sheet-close" data-close="confirmOverlay"><i class="ti ti-x"></i></button></div><p id="confirmMessage" style="font-size:13px;color:var(--muted);line-height:1.6;"></p><div class="sheet-actions"><button type="button" class="btn-outline" data-close="confirmOverlay">Cancel</button><button type="button" class="btn-danger" id="confirmAction">Confirm</button></div></div></div>
+<div class="toast" id="toast"><i class="ti ti-circle-check" id="toastIcon"></i><span id="toastMsg">Saved</span></div>
+<script>
+const STORAGE_KEY='ubuntify_sms_logs_v1';
+const COST_PER_SEGMENT=0.65;
+const CATEGORIES=['Announcements','Enrollment Updates','Student Notifications','Teacher Notifications','Attendance Alerts','Examination Notices','Emergency Alerts','Administrative Messages'];
+const SOURCE_MODULES=['Announcements','Notifications','Students','Teachers & Users','Classes & Enrollments','Academic Activities'];
+const RECIPIENT_TYPES=['Parent','Teacher','Student','Administrator','Group'];
+const SMS_SEED=[
+{smsId:'SMS-2026-0001',recipientId:'PAR-2026-014',recipientName:'Mrs. Lerato Dlamini',phoneNumber:'+27831234567',message:'A new school announcement has been published. Please log in to the parent portal to read the full notice.',category:'Announcements',sourceModule:'Announcements',relatedRecordId:'ANN-2026-017',status:'Delivered',segments:1,createdAt:'2026-11-18T07:20',deliveredAt:'2026-11-18T07:21',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0002',recipientId:'STU-2026-108',recipientName:'Sipho Ndlovu',phoneNumber:'+27824561122',message:'Attendance records are missing for today. Please report to the grade office before the next lesson.',category:'Attendance Alerts',sourceModule:'Notifications',relatedRecordId:'ATT-2026-118',status:'Delivered',segments:1,createdAt:'2026-11-18T07:05',deliveredAt:'2026-11-18T07:06',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Student',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0003',recipientId:'PAR-2026-021',recipientName:'Mr. Johan van Wyk',phoneNumber:'+27835551234',message:'Your enrollment application has been received and is awaiting administrator approval.',category:'Enrollment Updates',sourceModule:'Classes & Enrollments',relatedRecordId:'ENR-2026-044',status:'Pending',segments:1,createdAt:'2026-11-18T08:10',deliveredAt:'',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0004',recipientId:'TCH-2026-031',recipientName:'Ms. Zanele Khumalo',phoneNumber:'+27827654321',message:'A new teacher account has been created. Please verify your profile and update your qualification documents.',category:'Teacher Notifications',sourceModule:'Teachers & Users',relatedRecordId:'USR-2026-052',status:'Delivered',segments:2,createdAt:'2026-11-17T16:40',deliveredAt:'2026-11-17T16:42',failureReason:'',retryEligible:false,estimatedCost:1.30,recipientType:'Teacher',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0005',recipientId:'PAR-2026-044',recipientName:'Mrs. Nomsa Sithole',phoneNumber:'+27839998877',message:'The Grade 12 examination timetable has been revised. Please collect the updated copy from the grade office.',category:'Examination Notices',sourceModule:'Academic Activities',relatedRecordId:'EXM-2026-025',status:'Delivered',segments:1,createdAt:'2026-11-17T15:20',deliveredAt:'2026-11-17T15:21',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0006',recipientId:'PAR-2026-052',recipientName:'Mr. Pieter Botha',phoneNumber:'+27824443333',message:'A scheduled parent-teacher meeting notice is queued for publication. This is a simulated delivery record.',category:'Announcements',sourceModule:'Announcements',relatedRecordId:'ANN-2026-004',status:'Pending',segments:2,createdAt:'2026-11-17T14:10',deliveredAt:'',failureReason:'',retryEligible:false,estimatedCost:1.30,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0007',recipientId:'STU-2026-099',recipientName:'Thandi Mokoena',phoneNumber:'+27831112222',message:'Your student registration has been submitted. Please confirm your contact details with the grade office.',category:'Student Notifications',sourceModule:'Students',relatedRecordId:'STU-2026-019',status:'Failed',segments:1,createdAt:'2026-11-17T12:30',deliveredAt:'',failureReason:'Invalid phone number',retryEligible:true,estimatedCost:0.65,recipientType:'Student',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0008',recipientId:'PAR-2026-067',recipientName:'Mrs. Sarah Dlamini',phoneNumber:'+27837776666',message:'Your enrollment approval has been completed and your learner has been assigned to a class.',category:'Enrollment Updates',sourceModule:'Classes & Enrollments',relatedRecordId:'ENR-2026-039',status:'Delivered',segments:1,createdAt:'2026-11-16T10:15',deliveredAt:'2026-11-16T10:16',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0009',recipientId:'TCH-2026-018',recipientName:'Mr. Sibusiso Dube',phoneNumber:'+27828889999',message:'Teacher profile verification is required before your account is fully activated.',category:'Teacher Notifications',sourceModule:'Teachers & Users',relatedRecordId:'USR-2026-048',status:'Rejected',segments:1,createdAt:'2026-11-16T09:00',deliveredAt:'',failureReason:'Message rejected',retryEligible:false,estimatedCost:0.65,recipientType:'Teacher',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0010',recipientId:'PAR-2026-088',recipientName:'Mr. Daniel Peters',phoneNumber:'+27833334444',message:'Attendance records for your learner are incomplete. Please contact the class teacher.',category:'Attendance Alerts',sourceModule:'Notifications',relatedRecordId:'ATT-2026-118',status:'Failed',segments:1,createdAt:'2026-11-15T13:25',deliveredAt:'',failureReason:'Recipient unavailable',retryEligible:true,estimatedCost:0.65,recipientType:'Parent',reviewed:true,retryCount:0},
+{smsId:'SMS-2026-0011',recipientId:'GRADES-12',recipientName:'Grade 12 Cohort',phoneNumber:'+27860000012',message:'The final examination venue allocations have been updated. Please check the notice board after assembly.',category:'Examination Notices',sourceModule:'Announcements',relatedRecordId:'EXM-2026-022',status:'Delivered',segments:3,createdAt:'2026-11-15T08:00',deliveredAt:'2026-11-15T08:02',failureReason:'',retryEligible:false,estimatedCost:1.95,recipientType:'Group',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0012',recipientId:'PAR-2026-035',recipientName:'Mrs. Ayanda Cele',phoneNumber:'+27829990011',message:'The parent portal will be unavailable during the scheduled maintenance window.',category:'Administrative Messages',sourceModule:'Notifications',relatedRecordId:'SYS-MAINT-2026-11-22',status:'Delivered',segments:1,createdAt:'2026-11-14T17:45',deliveredAt:'2026-11-14T17:46',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0013',recipientId:'STU-2026-112',recipientName:'Kabelo Mokoena',phoneNumber:'+27825554444',message:'A new admission record was created and is waiting for final approval from the administration office.',category:'Student Notifications',sourceModule:'Students',relatedRecordId:'STU-2026-021',status:'Pending',segments:1,createdAt:'2026-11-14T11:30',deliveredAt:'',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Student',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0014',recipientId:'TCH-2026-004',recipientName:'Mrs. Nomvula Khumalo',phoneNumber:'+27821113333',message:'Emergency evacuation drill confirmed for the second period. Please follow the published assembly procedure.',category:'Emergency Alerts',sourceModule:'Announcements',relatedRecordId:'ANN-2026-008',status:'Delivered',segments:2,createdAt:'2026-11-13T19:05',deliveredAt:'2026-11-13T19:07',failureReason:'',retryEligible:false,estimatedCost:1.30,recipientType:'Teacher',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0015',recipientId:'PAR-2026-019',recipientName:'Mr. Musa Ndlovu',phoneNumber:'+27834445566',message:'Community outreach week permission forms are now available from the grade office.',category:'Announcements',sourceModule:'Announcements',relatedRecordId:'ANN-2026-012',status:'Failed',segments:1,createdAt:'2026-11-13T07:50',deliveredAt:'',failureReason:'Simulated gateway error',retryEligible:true,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0016',recipientId:'ADMIN-002',recipientName:'School Management Team',phoneNumber:'+27862220008',message:'Storage threshold warning: notification attachment storage has passed the configured limit.',category:'Administrative Messages',sourceModule:'Notifications',relatedRecordId:'NOT-2026-017',status:'Delivered',segments:1,createdAt:'2026-11-12T12:20',deliveredAt:'2026-11-12T12:21',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Administrator',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0017',recipientId:'PAR-2026-072',recipientName:'Mrs. Thandiwe Ngcobo',phoneNumber:'+27836667778',message:'Your enrollment application has been received. No further action is required at this time.',category:'Enrollment Updates',sourceModule:'Classes & Enrollments',relatedRecordId:'ENR-2026-044',status:'Delivered',segments:1,createdAt:'2026-11-10T09:40',deliveredAt:'2026-11-10T09:41',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0018',recipientId:'STU-2026-076',recipientName:'Neo Dlamini',phoneNumber:'+27827778889',message:'Weekly attendance summary is ready for review with your grade head.',category:'Attendance Alerts',sourceModule:'Academic Activities',relatedRecordId:'ATT-2026-120',status:'Pending',segments:1,createdAt:'2026-11-10T07:15',deliveredAt:'',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Student',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0019',recipientId:'PAR-2026-101',recipientName:'Mr. Jacob Mokoena',phoneNumber:'+27832223344',message:'The Grade 12 timetable revision has been published. Please review the updated examination dates.',category:'Examination Notices',sourceModule:'Academic Activities',relatedRecordId:'EXM-2026-025',status:'Delivered',segments:2,createdAt:'2026-11-05T16:00',deliveredAt:'2026-11-05T16:02',failureReason:'',retryEligible:false,estimatedCost:1.30,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0020',recipientId:'TCH-2026-027',recipientName:'Ms. Lerato Mokoena',phoneNumber:'+27828884455',message:'Teacher verification notice could not be delivered. Please update your contact details.',category:'Teacher Notifications',sourceModule:'Teachers & Users',relatedRecordId:'USR-2026-048',status:'Failed',segments:1,createdAt:'2026-11-05T14:35',deliveredAt:'',failureReason:'Insufficient message balance',retryEligible:false,estimatedCost:0.65,recipientType:'Teacher',reviewed:true,retryCount:0},
+{smsId:'SMS-2026-0021',recipientId:'PAR-2026-058',recipientName:'Mrs. Precious Mahlangu',phoneNumber:'+27835556677',message:'A student record update was completed. Please check the parent portal for the latest details.',category:'Student Notifications',sourceModule:'Students',relatedRecordId:'STU-2026-004',status:'Delivered',segments:1,createdAt:'2026-11-02T11:10',deliveredAt:'2026-11-02T11:11',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0022',recipientId:'GRADES-08',recipientName:'Grade 8 Cohort',phoneNumber:'+27860000008',message:'Welcome to the 2026 academic year. The opening assembly starts at 07:45 in the main hall.',category:'Emergency Alerts',sourceModule:'Announcements',relatedRecordId:'ANN-2026-001',status:'Delivered',segments:3,createdAt:'2026-10-28T08:30',deliveredAt:'2026-10-28T08:33',failureReason:'',retryEligible:false,estimatedCost:1.95,recipientType:'Group',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0023',recipientId:'PAR-2026-013',recipientName:'Mr. Bongani Khumalo',phoneNumber:'+27823334455',message:'Scheduled portal maintenance notice. No action is required from parents.',category:'Administrative Messages',sourceModule:'Notifications',relatedRecordId:'SYS-MAINT-2026-11-22',status:'Rejected',segments:1,createdAt:'2026-10-25T15:45',deliveredAt:'',failureReason:'Message rejected',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0024',recipientId:'STU-2026-045',recipientName:'Amahle Dube',phoneNumber:'+27829995566',message:'Attendance records for your class have been submitted successfully.',category:'Attendance Alerts',sourceModule:'Academic Activities',relatedRecordId:'ATT-2026-118',status:'Delivered',segments:1,createdAt:'2026-10-20T07:25',deliveredAt:'2026-10-20T07:26',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Student',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0025',recipientId:'PAR-2026-090',recipientName:'Mrs. Lindiwe Dube',phoneNumber:'+27834446699',message:'Enrollment approval completed for the current academic year.',category:'Enrollment Updates',sourceModule:'Classes & Enrollments',relatedRecordId:'ENR-2026-039',status:'Delivered',segments:1,createdAt:'2026-10-15T10:05',deliveredAt:'2026-10-15T10:06',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Parent',reviewed:false,retryCount:0},
+{smsId:'SMS-2026-0026',recipientId:'ADMIN-001',recipientName:'Principal',phoneNumber:'+27861110001',message:'Security notification: unusual administrator login detected. Please review the alert.',category:'Administrative Messages',sourceModule:'Notifications',relatedRecordId:'NOT-2026-018',status:'Delivered',segments:1,createdAt:'2026-10-10T06:50',deliveredAt:'2026-10-10T06:51',failureReason:'',retryEligible:false,estimatedCost:0.65,recipientType:'Administrator',reviewed:false,retryCount:0}
+];
+function deepCopy(v){return JSON.parse(JSON.stringify(v));}
+function normalizeRecord(r){const x=Object.assign({},r);x.announcementId=x.sourceModule==='Announcements'?x.relatedRecordId:'';x.notificationId=x.sourceModule==='Notifications'?x.relatedRecordId:'';return x;}
+function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.records))return {records:d.records.map(normalizeRecord)};}}catch(e){}return {records:deepCopy(SMS_SEED).map(normalizeRecord)};}
+let data=loadData();
+const UI={view:'overview',search:'',status:'all',category:'all',source:'all',date:'all',recipientType:'all',page:1,size:8,usagePeriod:'week',selectedId:null,drawerId:null,confirmFn:null};
+function $(id){return document.getElementById(id);}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
+function showToast(msg,icon){$('toastMsg').textContent=msg;$('toastIcon').className='ti ti-'+(icon||'circle-check');$('toast').classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>$('toast').classList.remove('show'),3200);}
+function openOverlay(id){$(id).classList.add('open');}
+function closeOverlay(id){$(id).classList.remove('open');if(id==='detailOverlay')UI.drawerId=null;}
+function confirmAction(title,msg,fn){$('confirmTitle').textContent=title;$('confirmMessage').textContent=msg;UI.confirmFn=fn;openOverlay('confirmOverlay');}
+function byId(id){return data.records.find(r=>r.smsId===id);}
+function isFailure(r){return r.status==='Failed'||r.status==='Rejected';}
+function deliveredCount(){return data.records.filter(r=>r.status==='Delivered').length;}
+function pendingCount(){return data.records.filter(r=>r.status==='Pending').length;}
+function failedCount(){return data.records.filter(r=>isFailure(r)).length;}
+function attentionCount(){return pendingCount()+failedCount();}
+function totalSegments(){return data.records.reduce((n,r)=>n+(Number(r.segments)||0),0);}
+function totalCost(){return data.records.reduce((n,r)=>n+(Number(r.estimatedCost)||0),0);}
+function money(v){return 'R'+Number(v||0).toFixed(2);}
+function maskPhone(v){const s=String(v||'');if(s.length<=8)return s.slice(0,2)+'••••'+s.slice(-3);return s.slice(0,5)+'•••'+s.slice(-4);}
+function formatDateTime(v){if(!v)return '—';const d=new Date(v);if(isNaN(d))return '—';return d.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',','');}
+function formatDate(v){if(!v)return '—';const d=new Date(String(v).length===10?v+'T00:00:00':v);if(isNaN(d))return '—';return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(',','');}
+function todayISO(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function daysAgo(v){const a=new Date(String(v).slice(0,10)+'T00:00:00'),b=new Date(todayISO()+'T00:00:00');return Math.floor((b-a)/86400000);}
+function statusPill(s){const icon=s==='Delivered'?'circle-check':s==='Pending'?'clock':s==='Failed'?'alert-circle':'ban';return '<span class="status-pill '+esc(String(s).toLowerCase())+'"><i class="ti ti-'+icon+'"></i>'+esc(s)+'</span>';}
+function categoryIcon(c){const map={'Announcements':'megaphone','Enrollment Updates':'file-check','Student Notifications':'school','Teacher Notifications':'users-group','Attendance Alerts':'calendar-check','Examination Notices':'book','Emergency Alerts':'alert-triangle','Administrative Messages':'settings'};return map[c]||'message-circle';}
+function sourceIcon(s){const map={'Announcements':'megaphone','Notifications':'bell','Students':'school','Teachers & Users':'users-group','Classes & Enrollments':'building-store','Academic Activities':'book'};return map[s]||'message-circle';}
+function relatedUrl(s){const map={'Announcements':'announcements.html','Notifications':'notifications.html','Students':'admin-students.html','Teachers & Users':'admin-teachers.html','Classes & Enrollments':'admin-classes.html'};return map[s]||'';}
+function preview(text){const s=String(text||'');return s.length>82?s.slice(0,82)+'…':s;}
+function matchesPeriod(r,period){if(period==='today')return String(r.createdAt).slice(0,10)===todayISO();if(period==='week'){const d=daysAgo(r.createdAt);return d>=0&&d<=7;}if(period==='month'){const d=daysAgo(r.createdAt);return d>=0&&d<=30;}if(period==='academic')return String(r.createdAt).slice(0,4)==='2026';return true;}
+function renderStats(){const total=data.records.length,delivered=deliveredCount(),pending=pendingCount(),failed=failedCount();$('statTotal').textContent=total;$('statDelivered').textContent=delivered;$('statPending').textContent=pending;$('statFailed').textContent=failed;$('statDeliveryRate').textContent=(total?Math.round(delivered/total*100):0)+'%';$('statUsage').textContent=money(totalCost());$('headerSmsCount').textContent=total;$('quickTotal').textContent=total;$('quickDelivered').textContent=delivered;$('quickPending').textContent=pending;$('quickFailed').textContent=failed;$('quickUsageCost').textContent=money(totalCost());$('navNotifCount').textContent=attentionCount();$('topbarNotifCount').textContent=attentionCount();$('tabOverviewCount').textContent=total;$('tabAllCount').textContent=total;$('tabDeliveredCount').textContent=delivered;$('tabPendingCount').textContent=pending;$('tabFailedCount').textContent=failed;$('tabDetailsCount').textContent=UI.selectedId?1:0;}
+function renderUsage(){const rows=data.records.filter(r=>matchesPeriod(r,UI.usagePeriod));const delivered=rows.filter(r=>r.status==='Delivered').length;const failed=rows.filter(r=>isFailure(r)).length;const segments=rows.reduce((n,r)=>n+(Number(r.segments)||0),0);const cost=rows.reduce((n,r)=>n+(Number(r.estimatedCost)||0),0);$('usageTotal').textContent=rows.length;$('usageDelivered').textContent=delivered;$('usageFailed').textContent=failed;$('usageSegments').textContent=segments;$('usageCost').textContent=money(cost);$('usageTimeLabel').textContent=(UI.usagePeriod==='academic'?'This academic year (2026)':UI.usagePeriod==='month'?'Last 30 days':UI.usagePeriod==='week'?'Last 7 days':'Today')+': '+rows.length+' simulated SMS records.';$('usageNote').textContent='Assumption: '+money(COST_PER_SEGMENT)+' per message segment. This estimate is not provider billing and no SMS messages are sent.';const statusCounts=[{key:'delivered',label:'Delivered',count:delivered},{key:'pending',label:'Pending',count:rows.filter(r=>r.status==='Pending').length},{key:'failed',label:'Failed',count:rows.filter(r=>r.status==='Failed').length},{key:'rejected',label:'Rejected',count:rows.filter(r=>r.status==='Rejected').length}];const smax=Math.max(1,...statusCounts.map(x=>x.count));$('statusBreakdown').innerHTML=statusCounts.map(x=>'<div class="breakdown-row"><div class="breakdown-head"><span>'+x.label+'</span><strong>'+x.count+'</strong></div><div class="breakdown-track"><div class="breakdown-fill '+x.key+'" style="width:'+Math.round(x.count/smax*100)+'%"></div></div></div>').join('');const catCounts=CATEGORIES.map(c=>({label:c,count:rows.filter(r=>r.category===c).length})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count);$('categoryAnalysisCount').textContent=rows.length+' messages';$('categoryBreakdown').innerHTML=catCounts.length?catCounts.map(x=>'<div class="breakdown-row"><div class="breakdown-head"><span>'+esc(x.label)+'</span><strong>'+x.count+' · '+Math.round(x.count/rows.length*100)+'%</strong></div><div class="breakdown-track"><div class="breakdown-fill" style="width:'+Math.round(x.count/rows.length*100)+'%"></div></div></div>').join(''):'<div class="empty-state" style="padding:24px 10px;"><div class="empty-state-icon"><i class="ti ti-chart-bar"></i></div><h3>No data in this period</h3><p>Try a wider time filter.</p></div>';}
+function renderRecent(){const rows=data.records.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,5);$('recentMessages').innerHTML=rows.map(r=>'<div class="recent-item"><div class="recent-main"><div class="recent-title">'+esc(r.smsId)+' · '+esc(r.recipientName)+'</div><div class="recent-meta"><span>'+esc(r.category)+'</span><span>·</span>'+statusPill(r.status)+'<span>'+esc(formatDateTime(r.createdAt))+'</span></div></div><button class="mini-btn" data-recent-id="'+esc(r.smsId)+'"><i class="ti ti-eye"></i>View</button></div>').join('')||'<div class="empty-state"><div class="empty-state-icon"><i class="ti ti-message-circle"></i></div><h3>No SMS records yet</h3><p>Simulated delivery activity will appear here.</p></div>';}
+function renderNotifDropdown(){const rows=data.records.filter(r=>isFailure(r)||r.status==='Pending').sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,4);$('notifDropdown').innerHTML='<div class="notif-dropdown-title">SMS records needing attention</div>'+(rows.map(r=>'<div class="notif-dropdown-item" data-dropdown-id="'+esc(r.smsId)+'"><i class="ti ti-message-circle"></i><div><strong>'+esc(r.smsId)+' · '+esc(r.recipientName)+'</strong>'+esc(r.status)+' · '+esc(r.category)+'</div></div>').join('')||'<div class="notif-dropdown-item">No pending or failed SMS records.</div>');}
+function matchesView(r){if(UI.view==='delivered')return r.status==='Delivered';if(UI.view==='pending')return r.status==='Pending';if(UI.view==='failed')return isFailure(r);return true;}
+function matchesDate(r){if(UI.date==='all')return true;if(UI.date==='academic')return String(r.createdAt).slice(0,4)==='2026';const d=daysAgo(r.createdAt);if(UI.date==='today')return d===0;if(UI.date==='week')return d>=0&&d<=7;if(UI.date==='month')return d>=0&&d<=30;return true;}
+function getFiltered(){const q=UI.search.trim().toLowerCase();return data.records.filter(r=>{if(!matchesView(r))return false;if(q&&!(r.smsId+' '+r.recipientName+' '+r.phoneNumber+' '+maskPhone(r.phoneNumber)+' '+r.message).toLowerCase().includes(q))return false;if(UI.status!=='all'&&r.status!==UI.status)return false;if(UI.category!=='all'&&r.category!==UI.category)return false;if(UI.source!=='all'&&r.sourceModule!==UI.source)return false;if(!matchesDate(r))return false;if(UI.recipientType!=='all'&&r.recipientType!==UI.recipientType)return false;return true;}).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));}
+function standardHead(){return '<tr><th>Message ID</th><th>Recipient</th><th>Phone</th><th>Category</th><th>Message preview</th><th>Date & time</th><th>Status</th><th>Segments</th><th style="text-align:right;">Actions</th></tr>';}
+function failedHead(){return '<tr><th>Message ID</th><th>Recipient</th><th>Phone</th><th>Failure date</th><th>Failure reason</th><th>Category</th><th>Retry eligibility</th><th style="text-align:right;">Actions</th></tr>';}
+function rowActions(r){let out='<button class="act-btn" data-action="view" title="View details"><i class="ti ti-eye"></i></button>';if(isFailure(r)&&!r.reviewed)out+='<button class="act-btn amber" data-action="review" title="Mark for review"><i class="ti ti-bookmark"></i></button>';if(isFailure(r)&&r.retryEligible)out+='<button class="act-btn amber" data-action="retry" title="Simulate retry"><i class="ti ti-refresh"></i></button>';return '<div class="action-btns">'+out+'</div>';}
+function retryPill(r){if(r.retryCount>0)return '<span class="action-pill reviewed"><i class="ti ti-refresh"></i>Retry queued</span>';if(r.reviewed)return '<span class="action-pill reviewed"><i class="ti ti-bookmark"></i>Marked for review</span>';if(r.retryEligible)return '<span class="action-pill eligible"><i class="ti ti-refresh"></i>Eligible</span>';return '<span class="action-pill ineligible"><i class="ti ti-ban"></i>Not eligible</span>';}
+function standardRow(r){return '<tr data-id="'+esc(r.smsId)+'"><td><div class="id-cell">'+esc(r.smsId)+'</div></td><td><div class="recipient-cell">'+esc(r.recipientName)+'</div><div class="recipient-sub">'+esc(r.recipientType)+' · '+esc(r.recipientId)+'</div></td><td class="muted-cell">'+esc(maskPhone(r.phoneNumber))+'</td><td><span class="category-pill"><i class="ti ti-'+categoryIcon(r.category)+'"></i>'+esc(r.category)+'</span></td><td><div class="preview-cell" title="'+esc(r.message)+'">'+esc(preview(r.message))+'</div></td><td class="muted-cell">'+esc(formatDateTime(r.createdAt))+'</td><td>'+statusPill(r.status)+'</td><td class="muted-cell">'+Number(r.segments)+'</td><td>'+rowActions(r)+'</td></tr>';}
+function failedRow(r){return '<tr data-id="'+esc(r.smsId)+'"><td><div class="id-cell">'+esc(r.smsId)+'</div></td><td><div class="recipient-cell">'+esc(r.recipientName)+'</div><div class="recipient-sub">'+esc(r.recipientId)+'</div></td><td class="muted-cell">'+esc(maskPhone(r.phoneNumber))+'</td><td class="muted-cell">'+esc(formatDateTime(r.failedAt||r.createdAt))+'</td><td class="muted-cell">'+esc(r.failureReason||'—')+'</td><td><span class="category-pill">'+esc(r.category)+'</span></td><td>'+retryPill(r)+'</td><td>'+rowActions(r)+'</td></tr>';}
+function pagerHTML(pages){let out='<button class="page-btn" data-page="'+(UI.page-1)+'" '+(UI.page===1?'disabled':'')+'><i class="ti ti-chevron-left"></i></button>';for(let p=1;p<=pages;p++)out+='<button class="page-btn '+(p===UI.page?'active':'')+'" data-page="'+p+'">'+p+'</button>';out+='<button class="page-btn" data-page="'+(UI.page+1)+'" '+(UI.page===pages?'disabled':'')+'><i class="ti ti-chevron-right"></i></button>';return out;}
+function renderTable(){const rows=getFiltered(),pages=Math.max(1,Math.ceil(rows.length/UI.size));if(UI.page>pages)UI.page=pages;const start=(UI.page-1)*UI.size,slice=rows.slice(start,start+UI.size);$('smsTableHead').innerHTML=UI.view==='failed'?failedHead():standardHead();$('smsTableBody').innerHTML=slice.length?slice.map(r=>UI.view==='failed'?failedRow(r):standardRow(r)).join(''):'<tr><td colspan="'+(UI.view==='failed'?8:9)+'"><div class="empty-state"><div class="empty-state-icon"><i class="ti ti-message-circle-off"></i></div><h3>No SMS records found</h3><p>Try another search term or clear the active filters.</p></div></td></tr>';$('smsResultCount').textContent=rows.length+' messages';$('smsPageInfo').textContent=rows.length?'Showing '+(start+1)+'–'+(start+slice.length)+' of '+rows.length+' messages':'Showing 0 of 0 messages';$('smsPagination').innerHTML=pagerHTML(pages);}
+function syncFilterInputs(){$('smsSearch').value=UI.search;$('statusFilter').value=UI.status;$('categoryFilter').value=UI.category;$('sourceFilter').value=UI.source;$('dateFilter').value=UI.date;$('recipientTypeFilter').value=UI.recipientType;}
+function timelineHTML(r){const finalLabel=r.status==='Delivered'?'Delivered (simulated)':r.status==='Pending'?'Awaiting simulated delivery':r.status==='Failed'?'Delivery failed (simulated)':'Message rejected (simulated)';const finalClass=r.status==='Delivered'?'done':r.status==='Pending'?'current':'failed';const finalTime=r.deliveredAt||r.createdAt;const step=(label,time,state,desc,icon)=>'<div class="timeline-step '+state+'"><div class="timeline-dot"><i class="ti ti-'+icon+'"></i></div><div><div class="timeline-label">'+label+'</div><div class="timeline-time">'+esc(time)+'</div><div class="timeline-desc">'+desc+'</div></div></div>';return step('Message created',formatDateTime(r.createdAt),'done','Record created in this prototype.','file-plus')+step('Message queued',formatDateTime(r.createdAt),'done','Placed in a simulated local queue.','list')+step('Submitted to gateway (simulated)',formatDateTime(r.createdAt),r.status==='Pending'?'current':'done','No real SMS gateway is connected.','send')+step(finalLabel,finalTime,finalClass,r.failureReason?esc(r.failureReason):r.status==='Delivered'?'Simulated delivery recorded.':'Pending in local mock data.',r.status==='Delivered'?'circle-check':r.status==='Pending'?'clock':'alert-circle');}
+function detailInfoHTML(r){return '<div class="detail-info-grid"><div class="info-block"><div class="info-label">Message ID</div><div class="info-val">'+esc(r.smsId)+'</div></div><div class="info-block"><div class="info-label">Recipient</div><div class="info-val">'+esc(r.recipientName)+'</div></div><div class="info-block"><div class="info-label">Recipient ID</div><div class="info-val">'+esc(r.recipientId)+'</div></div><div class="info-block"><div class="info-label">Phone number</div><div class="info-val">'+esc(maskPhone(r.phoneNumber))+'</div></div><div class="info-block"><div class="info-label">Category</div><div class="info-val">'+esc(r.category)+'</div></div><div class="info-block"><div class="info-label">Status</div><div class="info-val">'+statusPill(r.status)+'</div></div><div class="info-block"><div class="info-label">Date submitted</div><div class="info-val">'+esc(formatDateTime(r.createdAt))+'</div></div><div class="info-block"><div class="info-label">Delivery timestamp</div><div class="info-val">'+esc(formatDateTime(r.deliveredAt))+'</div></div><div class="info-block"><div class="info-label">Message segments</div><div class="info-val">'+Number(r.segments)+'</div></div><div class="info-block"><div class="info-label">Estimated cost</div><div class="info-val">'+money(r.estimatedCost)+'</div></div><div class="info-block"><div class="info-label">Source module</div><div class="info-val">'+esc(r.sourceModule)+'</div></div><div class="info-block"><div class="info-label">Related record</div><div class="info-val">'+esc(r.relatedRecordId)+'</div></div><div class="info-block"><div class="info-label">Announcement ID</div><div class="info-val">'+esc(r.announcementId||'—')+'</div></div><div class="info-block"><div class="info-label">Notification ID</div><div class="info-val">'+esc(r.notificationId||'—')+'</div></div><div class="info-block wide"><div class="info-label">Failure reason</div><div class="info-val">'+esc(r.failureReason||'Not applicable')+'</div></div><div class="info-block wide"><div class="info-label">Retry status</div><div class="info-val">'+(r.retryCount?'Simulated retry queued ('+r.retryCount+')':'No retry recorded')+'</div></div></div>';}
+function detailContentHTML(r){return '<div class="detail-card"><div class="overview-card-head"><div class="overview-card-title">Full message content</div><span class="mini-badge">Simulated record</span></div><div class="detail-message">'+esc(r.message)+'</div></div><div class="detail-card"><div class="overview-card-head"><div class="overview-card-title">Record details</div>'+retryPill(r)+'</div>'+detailInfoHTML(r)+'</div>';}
+function renderDetailsPanel(){const r=UI.selectedId?byId(UI.selectedId):null;if(!r){$('detailsPanelContent').innerHTML='<div class="table-card"><div class="empty-state"><div class="empty-state-icon"><i class="ti ti-list-details"></i></div><h3>No message selected</h3><p>Open any SMS record from the log tables to inspect its full details here.</p><button class="btn-navy" onclick="setView(\'all\')"><i class="ti ti-files"></i>Browse SMS Logs</button></div></div>';return;}$('detailsPanelContent').innerHTML='<section><div class="section-head"><div><h2 class="section-title">Message Details · '+esc(r.smsId)+'</h2><p class="section-subtitle">Complete simulated delivery record and status timeline.</p></div><button class="btn-outline" onclick="openDetails(\''+esc(r.smsId)+'\')"><i class="ti ti-maximize"></i>Open in drawer</button></div><div class="detail-layout"><div>'+detailContentHTML(r)+'</div><div class="detail-card"><div class="overview-card-head"><div class="overview-card-title">Status timeline</div><span class="mini-badge">Simulated</span></div><div class="timeline">'+timelineHTML(r)+'</div></div></div></section>';}
+function render(){renderStats();renderUsage();renderRecent();renderNotifDropdown();renderTable();renderDetailsPanel();}
+function setView(view){UI.view=view;UI.page=1;$('overviewPanel').classList.toggle('active',view==='overview');$('listPanel').classList.toggle('active',view!=='overview'&&view!=='details');$('detailsPanel').classList.toggle('active',view==='details');document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const labels={all:'All SMS Logs',delivered:'Delivered Messages',pending:'Pending Messages',failed:'Failed Messages'};$('listSectionTitle').textContent=labels[view]||'All SMS Logs';$('listSectionSubtitle').textContent=view==='failed'?'Inspect failure reasons, review flags and simulated retry eligibility.':'Search, filter and monitor simulated SMS delivery records.';UI.status='all';syncFilterInputs();renderTable();renderStats();$('sidebar').classList.remove('mobile-open');}
+function resetFilters(){UI.search='';UI.status='all';UI.category='all';UI.source='all';UI.date='all';UI.recipientType='all';UI.page=1;syncFilterInputs();renderTable();}
+function openDetails(id){const r=byId(id);if(!r)return;UI.drawerId=id;UI.selectedId=id;$('detailTitle').textContent=r.smsId+' · '+r.recipientName;$('detailMeta').innerHTML=statusPill(r.status)+'<span>'+esc(r.category)+'</span><span>'+esc(maskPhone(r.phoneNumber))+'</span>';$('detailBody').innerHTML=detailContentHTML(r)+'<div><div class="drawer-section-title">Status timeline</div><div class="timeline">'+timelineHTML(r)+'</div></div>';let actions='<button class="btn-outline" data-detail-action="close">Close</button>';if(isFailure(r)&&!r.reviewed)actions+='<button class="btn-outline" data-detail-action="review"><i class="ti ti-bookmark"></i>Mark for review</button>';if(isFailure(r)&&r.retryEligible)actions+='<button class="btn-amber" data-detail-action="retry"><i class="ti ti-refresh"></i>Simulate retry</button>';actions+='<button class="btn-outline" data-detail-action="related"><i class="ti ti-arrow-right"></i>View Related Record</button><button class="btn-outline" data-detail-action="export"><i class="ti ti-download"></i>Export Record</button>';$('detailActions').innerHTML=actions;openOverlay('detailOverlay');renderDetailsPanel();renderStats();}
+function markForReview(id){const r=byId(id);if(!r)return;r.reviewed=true;saveData();render();if(UI.drawerId===id)openDetails(id);showToast('SMS record marked for review','bookmark');}
+function simulateRetry(id){const r=byId(id);if(!r||!isFailure(r)||!r.retryEligible){showToast('This message is not eligible for retry','info-circle');return;}confirmAction('Simulate SMS retry?','This will only update local prototype data for '+r.smsId+'. No real SMS message will be sent.',()=>{r.status='Pending';r.failureReason='';r.deliveredAt='';r.retryEligible=false;r.retryCount=(Number(r.retryCount)||0)+1;r.reviewed=true;saveData();render();if(UI.drawerId===id)openDetails(id);showToast('Simulated retry queued for '+r.smsId,'refresh');});}
+function viewRelated(id){const r=byId(id);if(!r)return;const url=relatedUrl(r.sourceModule);if(url){window.location.href=url;return;}showToast('Related record view is a placeholder for '+r.sourceModule,'info-circle');}
+function smsAction(action,id){if(action==='view')openDetails(id);else if(action==='review')markForReview(id);else if(action==='retry')simulateRetry(id);}
+function csvEscape(v){const s=String(v==null?'':v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function buildCSV(scope){let rows=data.records;if(scope==='delivered')rows=rows.filter(r=>r.status==='Delivered');else if(scope==='pending')rows=rows.filter(r=>r.status==='Pending');else if(scope==='failed')rows=rows.filter(isFailure);else if(scope==='message'&&UI.selectedId){const r=byId(UI.selectedId);rows=r?[r]:[];}const header=['smsId','recipientId','recipientName','maskedPhoneNumber','category','dateSubmitted','deliveryStatus','messageSegments','sourceModule'];const lines=[header.join(',')];rows.forEach(r=>lines.push([r.smsId,r.recipientId,r.recipientName,maskPhone(r.phoneNumber),r.category,r.createdAt,r.status,Number(r.segments),r.sourceModule].map(csvEscape).join(',')));return lines.join('\r\n');}
+function exportCSV(scope){const csv=buildCSV(scope);const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ubuntify-sms-logs-'+scope+'-'+todayISO()+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1000);const labels={all:'All SMS records',delivered:'Delivered messages',pending:'Pending messages',failed:'Failed messages',message:'Selected SMS record'};showToast((labels[scope]||'SMS records')+' CSV export prepared','download');$('exportMenu').classList.remove('open');}
+function openExportMenu(){$('exportMenu').classList.toggle('open');}
+function viewUsage(){setView('overview');$('usageSection').scrollIntoView({behavior:'smooth',block:'start'});}
+function navClick(name){const labels={dashboard:'Dashboard',students:'Students',teachers:'Teachers & Users',classes:'Classes & Enrollments',announcements:'Announcements',notifications:'Notifications',sms:'SMS Logs',reports:'Reports & Exports',settings:'School Settings',audit:'Audit Log',profile:'Profile',help:'Help & Support',logout:'Logout'};if(name==='sms'){setView('overview');return;}const urls={dashboard:'admin-dashboard.html',students:'admin-students.html',teachers:'admin-teachers.html',classes:'admin-classes.html',announcements:'announcements.html',notifications:'notifications.html'};if(urls[name]){window.location.href=urls[name];return;}if(name==='logout'){showToast('Logout is disabled in this standalone prototype.','info-circle');$('sidebar').classList.remove('mobile-open');return;}showToast((labels[name]||'This page')+' is a placeholder for a page not yet designed in this prototype phase.');$('sidebar').classList.remove('mobile-open');}
+function profileAction(action){$('profileDropdown').classList.remove('open');const labels={profile:'My profile',settings:'School settings',password:'Change password',logout:'Logout'};showToast((labels[action]||'This action')+' is a placeholder in this prototype.');}
+function populateStaticSelects(){$('categoryFilter').innerHTML='<option value="all">All categories</option>'+CATEGORIES.map(c=>'<option>'+esc(c)+'</option>').join('');$('sourceFilter').innerHTML='<option value="all">All sources</option>'+SOURCE_MODULES.map(s=>'<option>'+esc(s)+'</option>').join('');$('recipientTypeFilter').innerHTML='<option value="all">All recipient types</option>'+RECIPIENT_TYPES.map(s=>'<option>'+esc(s)+'</option>').join('');}
+function init(){populateStaticSelects();$('currentDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});render();$('exportBtn').addEventListener('click',e=>{e.stopPropagation();openExportMenu();});document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>exportCSV(b.dataset.export)));$('quickExport').addEventListener('click',e=>{e.stopPropagation();openExportMenu();});$('quickUsage').addEventListener('click',viewUsage);$('usagePeriod').addEventListener('change',e=>{UI.usagePeriod=e.target.value;renderUsage();});$('sidebarToggle').addEventListener('click',()=>{const c=$('sidebar').classList.toggle('collapsed');$('main').classList.toggle('collapsed',c);$('sidebarToggle').classList.toggle('collapsed',c);$('sidebarToggleIcon').className='ti ti-'+(c?'chevron-right':'chevron-left');});$('mobileMenuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('mobile-open'));document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeOverlay(b.dataset.close)));document.querySelectorAll('.overlay,.drawer-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOverlay(o.id);}));$('smsTableBody').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b){smsAction(b.dataset.action,b.closest('[data-id]').dataset.id);return;}const row=e.target.closest('[data-id]');if(row)openDetails(row.dataset.id);});$('detailActions').addEventListener('click',e=>{const b=e.target.closest('[data-detail-action]');if(!b||!UI.drawerId)return;const id=UI.drawerId;if(b.dataset.detailAction==='close')closeOverlay('detailOverlay');else if(b.dataset.detailAction==='review')markForReview(id);else if(b.dataset.detailAction==='retry')simulateRetry(id);else if(b.dataset.detailAction==='related')viewRelated(id);else if(b.dataset.detailAction==='export')exportCSV('message');});$('recentMessages').addEventListener('click',e=>{const b=e.target.closest('[data-recent-id]');if(b)openDetails(b.dataset.recentId);});$('notifDropdown').addEventListener('click',e=>{const b=e.target.closest('[data-dropdown-id]');if(b){$('notifDropdown').classList.remove('open');openDetails(b.dataset.dropdownId);}});$('globalSearch').addEventListener('input',e=>{UI.search=e.target.value;UI.page=1;setView('all');});$('smsSearch').addEventListener('input',e=>{UI.search=e.target.value;UI.page=1;renderTable();});$('statusFilter').addEventListener('change',e=>{UI.status=e.target.value;UI.page=1;renderTable();});$('categoryFilter').addEventListener('change',e=>{UI.category=e.target.value;UI.page=1;renderTable();});$('sourceFilter').addEventListener('change',e=>{UI.source=e.target.value;UI.page=1;renderTable();});$('dateFilter').addEventListener('change',e=>{UI.date=e.target.value;UI.page=1;renderTable();});$('recipientTypeFilter').addEventListener('change',e=>{UI.recipientType=e.target.value;UI.page=1;renderTable();});$('clearSmsFilters').addEventListener('click',resetFilters);$('smsPagination').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b||b.disabled)return;UI.page=Number(b.dataset.page);renderTable();});$('confirmAction').addEventListener('click',()=>{closeOverlay('confirmOverlay');const fn=UI.confirmFn;UI.confirmFn=null;if(fn)fn();});$('notifBtn').addEventListener('click',e=>{e.stopPropagation();$('notifDropdown').classList.toggle('open');$('profileDropdown').classList.remove('open');});$('userMenuBtn').addEventListener('click',e=>{e.stopPropagation();$('profileDropdown').classList.toggle('open');$('notifDropdown').classList.remove('open');});document.addEventListener('click',e=>{if(!e.target.closest('#notifBtn'))$('notifDropdown').classList.remove('open');if(!e.target.closest('#userMenuBtn'))$('profileDropdown').classList.remove('open');if(!e.target.closest('.export-wrap'))$('exportMenu').classList.remove('open');});$('resetDemoBtn').addEventListener('click',()=>confirmAction('Reset demo data?','Restore the original SMS log records and clear local changes?',()=>{localStorage.removeItem(STORAGE_KEY);data=loadData();UI.selectedId=null;render();showToast('Demo data restored','refresh');}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open,.drawer-overlay.open').forEach(o=>closeOverlay(o.id));$('notifDropdown').classList.remove('open');$('profileDropdown').classList.remove('open');$('exportMenu').classList.remove('open');}if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)&&$('globalSearch').offsetParent){e.preventDefault();$('globalSearch').focus();}});}
+init();
+</script>
+<script src="shared-logout.js"></script>
+</body>
+</html>

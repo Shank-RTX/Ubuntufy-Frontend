@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ubuntufy - Connecting Schools and Parents</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#855300",
+                    "on-background": "#1a1c1e",
+                    "on-tertiary-fixed": "#002109",
+                    "inverse-surface": "#2f3033",
+                    "secondary-container": "#fea619",
+                    "primary": "#022448",
+                    "on-tertiary-container": "#38b95d",
+                    "surface-container-highest": "#e3e2e6",
+                    "surface-container-high": "#e9e7eb",
+                    "on-tertiary-fixed-variant": "#005320",
+                    "background": "#faf9fc",
+                    "primary-fixed": "#d5e3ff",
+                    "on-surface": "#1a1c1e",
+                    "outline-variant": "#c4c6cf",
+                    "on-primary-fixed-variant": "#2d486d",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#8aa4cf",
+                    "surface-container": "#eeedf1",
+                    "primary-container": "#1e3a5f",
+                    "surface-tint": "#455f87",
+                    "secondary-fixed": "#ffddb8",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#002a0d",
+                    "tertiary-fixed-dim": "#62df7d",
+                    "tertiary-fixed": "#7ffc97",
+                    "on-surface-variant": "#43474e",
+                    "surface-variant": "#e3e2e6",
+                    "on-secondary-container": "#684000",
+                    "outline": "#74777f",
+                    "on-primary-fixed": "#001c3b",
+                    "inverse-on-surface": "#f1f0f4",
+                    "surface": "#faf9fc",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#004319",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "surface-container-low": "#f4f3f7",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#2a1700",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dad9dd",
+                    "primary-fixed-dim": "#adc8f5",
+                    "inverse-primary": "#adc8f5",
+                    "surface-bright": "#faf9fc",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "tap-target-min": "48px",
+                    "gutter-mobile": "12px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "h1": ["Atkinson Hyperlegible Next"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "h1-mobile": ["Atkinson Hyperlegible Next"],
+                    "button": ["Atkinson Hyperlegible Next"],
+                    "h2": ["Atkinson Hyperlegible Next"],
+                    "label-caps": ["Atkinson Hyperlegible Next"]
+            },
+            "fontSize": {
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "h1-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "button": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "h2": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Top Navigation Anchor -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant/10 flex items-center justify-between px-lg h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="menu">menu</span>
+<span class="font-h1 text-h1 font-bold text-primary">ubuntufy</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-button text-button text-primary hover:text-secondary-container transition-colors" href="#">Our Mission</a>
+<a class="font-button text-button text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="font-button text-button text-on-surface-variant hover:text-primary transition-colors" href="#">Impact</a>
+<a class="font-button text-button text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling South African educator in a bright, modern school environment. The lighting is soft and natural, emphasizing a sense of trust and warmth. The background shows a clean, out-of-focus classroom with vibrant educational posters, maintaining a high-contrast and professional aesthetic aligned with the primary deep blue and warm gold brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9ft8mbLkqlQLTvPzm2BGDWyBR-TXg_F7CqM_zZts1GytttbqVqCURHzWhL_dJrT29wCH3S8LLlvqMeZZXtP7uyymum56HoBR3kILV7K62UM-u5GOp5gQaX7y2z4m7qaOPOi9y8nYRSUnHZ8U-NiHa-6KcxNIw0Rb_6ylsn2RlH7E75C9mDlms4OW4K6UPI9_LmV1WiBxRIIsJeFUB2c0Vcp3PCXRzDCJCpbOLOX44BMxImodvSV3VNqQqXPVn_5Oq0AH2WFjV0EY"/>
+</div>
+</div>
+</header>
+<main>
+<!-- Editorial Hero Section -->
+<section class="relative min-h-[870px] flex flex-col items-center justify-center text-center px-6 py-20 bg-surface-container-lowest overflow-hidden">
+<div class="absolute inset-0 opacity-5 pointer-events-none">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary-container rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary-fixed rounded-full blur-[120px]"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps mb-8 tracking-widest">
+<span class="material-symbols-outlined text-[16px]" data-icon="diversity_3">diversity_3</span>
+                    UBUNTU: I AM BECAUSE WE ARE
+                </div>
+<h1 class="font-h1 text-4xl md:text-6xl text-primary leading-tight mb-8">
+                    Connecting Schools and Parents <br class="hidden md:block"/>
+<span class="text-secondary">Through Simple Communication</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+                    Bridging the gap between the classroom and the home. Ubuntufy empowers communities with real-time insights and effortless collaboration for every student's success.
+                </p>
+<!-- Login Routing Group -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-3xl">
+<button class="group bg-primary text-on-primary p-6 rounded-xl shadow-sm hover:shadow-md active:scale-95 transition-all flex flex-col items-center gap-4 border border-primary/10">
+<span class="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform" data-icon="school">school</span>
+<span class="font-button text-button">Parent Login</span>
+</button>
+<button class="group bg-secondary-container text-on-secondary-container p-6 rounded-xl shadow-sm hover:shadow-md active:scale-95 transition-all flex flex-col items-center gap-4 border border-secondary/10">
+<span class="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform" data-icon="person_book">person_book</span>
+<span class="font-button text-button">Teacher Login</span>
+</button>
+<button class="group bg-surface-container-high text-on-surface p-6 rounded-xl shadow-sm hover:shadow-md active:scale-95 transition-all flex flex-col items-center gap-4 border border-outline-variant/30">
+<span class="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-button text-button">Admin Portal</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid Section -->
+<section class="py-24 px-6 md:px-24 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-xl">
+<h2 class="font-h2 text-h2 text-primary mb-4">Functional Clarity for Educational Success</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Our tools are designed to reduce cognitive load, ensuring that educators can focus on teaching while parents stay informed effortlessly.</p>
+</div>
+<div class="hidden md:block">
+<span class="font-label-caps text-label-caps text-outline tracking-widest">FEATURES / 2024</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Attendance -->
+<div class="md:col-span-7 group bg-white border border-outline-variant/10 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+<div class="h-64 overflow-hidden">
+<img alt="Attendance Feature" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A wide-angle, bright photo of a South African classroom with diverse students actively engaged in a lesson. The sun shines warmly through large windows, creating a hopeful and productive atmosphere. The visual style is clean and corporate-modern, using soft whites and deep blue accents to convey professional educational management and attendance tracking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl_4nSvO-9HR5kz-5AEg5bUwmdIINW64urYBe1x2iZqh71b5bDLDgND5NbcuS03C54xfgfwqeZaUR7xYXlDKrO96NffkxalXJu7x87iK_6d8ZQINU2aO9Jcuy0WwHahyA_zoB8elLKvXoCthigtFO-lPoRw_BtXR8E9zUpI5M9qEmfp4nsA6U82CpGZocoLgp4B3RtjWhfvOokVVMspomS9Hsk5PT6p_WwxrQfMB-KL2aP_nxSitKANTdKoyV3UOGu6e3C5fP55Gw"/>
+</div>
+<div class="p-8">
+<div class="flex items-center justify-between mb-4">
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full text-xs font-bold tracking-wider">ATTENDANCE</span>
+<span class="material-symbols-outlined text-primary" data-icon="fact_check">fact_check</span>
+</div>
+<h3 class="font-h2 text-h2 text-primary mb-2">Real-time Presence Tracking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Instant notifications to parents when students arrive or depart, fostering safety and peace of mind within the school community.</p>
+</div>
+</div>
+<!-- SMS Communication -->
+<div class="md:col-span-5 flex flex-col gap-8">
+<div class="flex-1 group bg-secondary-fixed text-on-secondary-fixed p-8 rounded-xl flex flex-col justify-between hover:shadow-xl transition-all border border-secondary/10">
+<div>
+<span class="material-symbols-outlined text-4xl mb-6" data-icon="sms">sms</span>
+<h3 class="font-h2 text-h2 mb-4">Direct SMS Outreach</h3>
+<p class="font-body-md text-body-md opacity-90">Low-bandwidth optimized messaging that reaches parents even without a smartphone or data plan. Inclusive by design.</p>
+</div>
+<div class="mt-8 flex justify-end">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="flex-1 group bg-primary-container text-on-primary-container p-8 rounded-xl flex flex-col justify-between hover:shadow-xl transition-all">
+<div>
+<span class="material-symbols-outlined text-4xl mb-6" data-icon="edit_square">edit_square</span>
+<h3 class="font-h2 text-h2 mb-4">Marks &amp; Performance</h3>
+<p class="font-body-md text-body-md opacity-90">Visualized academic journeys that help parents understand where their children excel and where they need support.</p>
+</div>
+<div class="mt-8 flex justify-end">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</div>
+<!-- Notes -->
+<div class="md:col-span-12 group bg-white border border-outline-variant/10 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row">
+<div class="md:w-1/2 p-12 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-secondary mb-4">COLLABORATION</span>
+<h3 class="font-h1 text-h1 text-primary mb-6">Digital Notes &amp; Observations</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">Teachers can leave contextual notes about student behavior and milestones, creating a rich narrative of growth that goes beyond just numbers.</p>
+<button class="w-fit bg-primary text-on-primary px-8 py-4 rounded-full font-button text-button hover:bg-primary-container transition-colors">See the Interface</button>
+</div>
+<div class="md:w-1/2 bg-surface-container-low h-80 md:h-auto overflow-hidden">
+<img alt="Notes Feature" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A close-up, high-detail shot of a digital tablet showing a clean, modern user interface for student notes. The design is uncluttered and humanist, featuring warm gold accents and crisp typography. The background shows a wooden desk with soft focus on a pair of glasses and a notebook, creating a studious and professional yet accessible atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANjNIOTgT7GFUHiwkv2Fepi_N3-IxxFsKq49PYcaVONTUMo7QXAcLOaYSGRUBnQUpl7iqkQ15N5Z57wPNfP7FazW9r5qXCwbm4ySonzleKLSDA_cGbBWFEImlHmm_Sj9Ha-ed9aTdjCXsuJVkmQLYXb97LzSpgKQiQU6fgjgVTJuPYK7JjlG_wnOf2J6C5WfBNq_zRQppM_7SPpAykNwYEKkdiUX_5c2C_tqpvhZcDj-_1_9YMM2nGkx5t04kAw6hkBsNyAP-cCxk"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Storytelling / Benefits Section -->
+<section class="py-24 px-6 md:px-24 bg-primary text-on-primary relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-[1px] border-on-primary rounded-full scale-150"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-[1px] border-on-primary rounded-full scale-125"></div>
+</div>
+<div class="max-w-4xl mx-auto relative z-10 text-center">
+<h2 class="font-h1 text-4xl md:text-5xl mb-12">Built on the Philosophy of Ubuntu</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 text-left">
+<div class="space-y-6">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="handshake">handshake</span>
+</div>
+<h4 class="font-h2 text-h2 text-secondary-fixed">Human-Centric Trust</h4>
+<p class="font-body-md text-body-md opacity-80">We believe that technology should never replace the human touch. Our platform is designed to strengthen the bonds between teachers, parents, and students through transparency and mutual respect.</p>
+</div>
+<div class="space-y-6">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed" data-icon="diversity_1">diversity_1</span>
+</div>
+<h4 class="font-h2 text-h2 text-tertiary-fixed">Community Accountability</h4>
+<p class="font-body-md text-body-md opacity-80">Education is a collective effort. By providing shared visibility into a student's journey, we ensure that the entire 'village' is empowered to raise the child effectively and with love.</p>
+</div>
+</div>
+<div class="mt-20 p-8 md:p-12 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl">
+<span class="material-symbols-outlined text-secondary-container text-5xl mb-6" data-icon="format_quote">format_quote</span>
+<p class="font-h2 text-h2 mb-8 italic">"Ubuntufy has changed the way our school communicates. Parents feel heard, and our teachers spend less time on admin and more time on the students."</p>
+<div class="flex items-center justify-center gap-4">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed overflow-hidden">
+<img alt="Principal Profile" class="w-full h-full object-cover" data-alt="A portrait of a confident and warm African woman who is a school principal. She is standing in front of a colorful school mural. The lighting is golden-hour soft, highlighting her professional yet approachable demeanor. The image style is high-contrast and follows the warm gold and deep blue brand palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvYRgkNDhJycYL7fuwoVZeCCzl1V8M-wk2fDoL5VW7Jk-2KI6MxrHTaOT9nJLYydWaH-G7p6g2K2Id-ee-s7c57-Y-cll3qE3WSloHlBz7vjyrHF6YQFWKUUfSU3alvvSgKhugNbSQyYFDCCxSyOfwD6lYMCbxkPvBDVOARV3EeOpmPGMKc2uKPlNLjpdASGZyd1eFRWYErcoEIrfTljnPeT5hyrlW9FbUZLe8d6lrybTuorg7FEbgAQV9JzopA-DzYIp4uTxZUhA"/>
+</div>
+<div class="text-left">
+<p class="font-button text-button">Sipho Kumalo</p>
+<p class="font-body-md text-body-md opacity-60">Principal, Vuleka School</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-24 px-6 text-center">
+<h2 class="font-h1 text-4xl text-primary mb-6">Ready to empower your school community?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">Join hundreds of schools across South Africa in creating a more connected future for our children.</p>
+<div class="flex flex-col md:flex-row justify-center gap-4">
+<button class="bg-primary text-on-primary px-10 py-5 rounded-full font-button text-button shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">Request a Demo</button>
+<button class="bg-surface border-2 border-primary text-primary px-10 py-5 rounded-full font-button text-button hover:bg-primary/5 transition-colors">Learn More</button>
+</div>
+</section>
+</main>
+<!-- Structured Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10 pt-20 pb-10 px-6 md:px-24">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+<div class="col-span-1 md:col-span-1">
+<span class="font-h1 text-h1 font-bold text-primary block mb-6">ubuntufy</span>
+<p class="font-body-md text-body-md text-on-surface-variant">Simple, effective, and human-centered school communication for the South African community.</p>
+</div>
+<div>
+<h5 class="font-button text-button text-primary mb-6">Navigation</h5>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#">Our Mission</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Feature Guide</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Impact Stories</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Pricing Plan</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-button text-button text-primary mb-6">Support</h5>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Teacher Resources</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Parent Guide</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-button text-button text-primary mb-6">Contact</h5>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary" data-icon="mail">mail</span> info@ubuntufy.co.za</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary" data-icon="call">call</span> +27 11 000 0000</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary" data-icon="location_on">location_on</span> Johannesburg, SA</li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-label-caps text-label-caps text-outline">© 2024 UBUNTUFY. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="share">share</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="public">public</span></a>
+</div>
+</div>
+</footer>
+</body></html>

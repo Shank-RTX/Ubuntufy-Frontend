@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubuntufy – Parent App</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --navy:#022448; --navy-mid:#1e3a5f; --navy-light:#adc8f5; --navy-pale:#e6f1fb;
+  --amber:#fea619; --amber-text:#633806; --amber-pale:#faeeda;
+  --green:#3b6d11; --green-pale:#eaf3de; --green-dark:#27500a;
+  --red:#a32d2d; --red-pale:#fcebeb;
+  --blue:#185fa5; --blue-pale:#e6f1fb; --blue-dark:#0c447c;
+  --teal:#0f6e56; --teal-pale:#e1f5ee;
+  --purple-pale:#eeedfe; --purple:#534ab7;
+  --coral-pale:#faece7; --coral:#993c1d;
+  --gray-pale:#f1efe8; --gray:#5f5e5a;
+  --surface:#f4f3f7; --white:#ffffff;
+  --border:rgba(0,0,0,0.1); --text:#1a1c1e; --text-muted:#43474e; --text-faint:#74777f;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+}
+html { scroll-behavior:smooth; scroll-snap-type:y mandatory; font-family:'Inter',sans-serif; }
+body { overflow-y:scroll; height:100vh; background:var(--surface); padding-bottom:64px; color:var(--text); -webkit-font-smoothing:antialiased; }
+
+.screen { height:100vh; scroll-snap-align:start; display:flex; flex-direction:column; overflow:hidden; }
+.screen-body { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:12px; background:var(--surface); }
+
+/* Topbar */
+.topbar { background:var(--navy); padding:14px 18px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.topbar-brand { font-size:20px; font-weight:700; color:#fff; letter-spacing:-0.02em; }
+.topbar-brand span { color:var(--amber); }
+.topbar-right { display:flex; align-items:center; gap:10px; }
+.topbar-icon { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; color:#fff; font-size:17px; cursor:pointer; }
+.avatar-chip { width:34px; height:34px; border-radius:50%; background:var(--amber); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--amber-text); }
+.screen-header { background:var(--navy); padding:18px 18px 14px; flex-shrink:0; }
+.screen-header h2 { font-size:20px; font-weight:700; color:#fff; }
+.screen-header p { font-size:12px; color:var(--navy-light); margin-top:2px; }
+
+/* Cards */
+.card { background:var(--white); border:0.5px solid var(--border); border-radius:var(--r-md); padding:14px; }
+.card-title { font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; display:flex; align-items:center; gap:6px; margin-bottom:12px; }
+.card-title i { font-size:15px; }
+
+/* Hero */
+.hero-card { background:linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); border-radius:var(--r-md); padding:16px; display:flex; align-items:flex-start; gap:12px; }
+.hero-avatar { width:54px; height:54px; border-radius:13px; background:var(--navy-light); display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:700; color:var(--navy); flex-shrink:0; }
+.hero-info { flex:1; }
+.hero-name { font-size:17px; font-weight:700; color:#fff; margin-bottom:1px; }
+.hero-sub { font-size:11px; color:var(--navy-light); margin-bottom:8px; }
+.hero-badge { display:inline-flex; align-items:center; gap:3px; background:var(--amber); color:var(--amber-text); font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; }
+.perf-section { margin-top:12px; }
+.perf-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+.perf-label { font-size:10px; font-weight:600; color:var(--navy-light); text-transform:uppercase; letter-spacing:0.05em; }
+.perf-val { font-size:13px; font-weight:700; color:#fff; }
+.perf-bar { height:6px; background:rgba(255,255,255,0.15); border-radius:6px; overflow:hidden; }
+.perf-fill { height:100%; background:var(--amber); border-radius:6px; transition:width 0.8s ease; }
+.perf-trend { font-size:10px; color:#62df7d; margin-top:4px; display:flex; align-items:center; gap:3px; }
+
+/* Stats row */
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.stat-tile { background:var(--white); border:0.5px solid var(--border); border-radius:var(--r-sm); padding:11px 8px; text-align:center; }
+.stat-icon { font-size:20px; margin-bottom:3px; }
+.stat-val { font-size:19px; font-weight:700; line-height:1; }
+.stat-val.green{color:var(--green);} .stat-val.blue{color:var(--blue);} .stat-val.amber{color:#854f0b;}
+.stat-label { font-size:10px; color:var(--text-faint); margin-top:2px; font-weight:500; }
+
+/* Mark rows */
+.mark-item { display:flex; align-items:center; gap:10px; padding:9px 4px; border-radius:var(--r-sm); cursor:pointer; transition:background 0.15s; }
+.mark-item:hover { background:var(--surface); }
+.mark-item+.mark-item { border-top:0.5px solid var(--border); }
+.mark-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+.mark-icon.blue{background:var(--blue-pale);color:var(--blue);}
+.mark-icon.amber{background:var(--amber-pale);color:#854f0b;}
+.mark-icon.teal{background:var(--teal-pale);color:var(--teal);}
+.mark-icon.purple{background:var(--purple-pale);color:var(--purple);}
+.mark-icon.coral{background:var(--coral-pale);color:var(--coral);}
+.mark-icon.green{background:var(--green-pale);color:var(--green);}
+.mark-icon.gray{background:var(--gray-pale);color:var(--gray);}
+.mark-info { flex:1; }
+.mark-subj { font-size:13px; font-weight:500; color:var(--text); }
+.mark-type { font-size:11px; color:var(--text-faint); }
+.mark-badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:20px; }
+.badge-green{background:var(--green-pale);color:var(--green-dark);}
+.badge-blue{background:var(--blue-pale);color:var(--blue-dark);}
+.badge-amber{background:var(--amber-pale);color:var(--amber-text);}
+.badge-red{background:var(--red-pale);color:var(--red);}
+
+.view-btn { display:block; width:100%; margin-top:12px; padding:9px; border-radius:var(--r-sm); border:1.5px solid var(--navy); background:transparent; color:var(--navy); font-size:13px; font-weight:600; cursor:pointer; transition:all 0.15s; font-family:inherit; }
+.view-btn:hover { background:var(--navy); color:#fff; }
+
+/* Note */
+.note-box { border-left:3px solid var(--amber); background:var(--amber-pale); border-radius:0 var(--r-sm) var(--r-sm) 0; padding:11px 13px; }
+.note-text { font-size:13px; color:#412402; line-height:1.6; font-style:italic; margin-bottom:7px; }
+.note-meta { display:flex; justify-content:space-between; align-items:center; }
+.note-author { font-size:11px; font-weight:600; color:#854f0b; display:flex; align-items:center; gap:3px; }
+.note-time   { font-size:10px; color:#ba7517; display:flex; align-items:center; gap:3px; }
+
+/* Donut */
+.donut-wrap { display:flex; flex-direction:column; align-items:center; padding:6px 0 2px; }
+.donut-ring { position:relative; width:110px; height:110px; margin-bottom:10px; }
+.donut-ring svg { transform:rotate(-90deg); }
+.donut-pct { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; color:var(--text); }
+.donut-row { display:flex; gap:24px; justify-content:center; }
+.donut-stat { text-align:center; }
+.donut-stat-label { font-size:11px; color:var(--text-faint); display:flex; align-items:center; justify-content:center; gap:3px; margin-bottom:2px; }
+.donut-stat-val { font-size:15px; font-weight:700; }
+.donut-stat-val.green{color:var(--green);} .donut-stat-val.red{color:var(--red);}
+
+/* Term bars */
+.term-bar-wrap { display:flex; flex-direction:column; gap:9px; }
+.term-row { display:flex; align-items:center; gap:8px; }
+.term-label { font-size:11px; color:var(--text-muted); width:48px; flex-shrink:0; }
+.term-bar-bg { flex:1; height:8px; background:var(--surface); border-radius:6px; overflow:hidden; }
+.term-bar-fill { height:100%; border-radius:6px; transition:width 0.8s ease; }
+.term-val { font-size:11px; font-weight:600; color:var(--text-muted); width:32px; text-align:right; }
+
+/* Grade rows */
+.grade-row { display:flex; align-items:center; gap:10px; padding:10px 4px; }
+.grade-row+.grade-row { border-top:0.5px solid var(--border); }
+.grade-icon { width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+.grade-icon.blue{background:var(--blue-pale);color:var(--blue);}
+.grade-icon.amber{background:var(--amber-pale);color:#854f0b;}
+.grade-icon.teal{background:var(--teal-pale);color:var(--teal);}
+.grade-icon.purple{background:var(--purple-pale);color:var(--purple);}
+.grade-icon.coral{background:var(--coral-pale);color:var(--coral);}
+.grade-icon.green{background:var(--green-pale);color:var(--green);}
+.grade-icon.gray{background:var(--gray-pale);color:var(--gray);}
+.grade-info { flex:1; }
+.grade-subj { font-size:13px; font-weight:500; color:var(--text); }
+.grade-detail { font-size:11px; color:var(--text-faint); }
+.grade-pill { font-size:12px; font-weight:700; padding:3px 9px; border-radius:20px; }
+.pill-green{background:var(--green-pale);color:var(--green-dark);}
+.pill-blue{background:var(--blue-pale);color:var(--blue-dark);}
+.pill-amber{background:var(--amber-pale);color:var(--amber-text);}
+.pill-red{background:var(--red-pale);color:var(--red);}
+
+/* Announce */
+.announce-card { background:var(--navy); border-radius:var(--r-md); padding:14px 16px; }
+.announce-card-title { font-size:11px; font-weight:600; color:var(--navy-light); text-transform:uppercase; letter-spacing:0.06em; display:flex; align-items:center; gap:5px; margin-bottom:10px; }
+.announce-card-title i { color:var(--amber); font-size:15px; }
+.announce-item { background:rgba(255,255,255,0.08); border-radius:var(--r-sm); padding:11px 13px; margin-bottom:8px; }
+.announce-item:last-child { margin-bottom:0; }
+.announce-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:2px 7px; border-radius:20px; display:inline-block; margin-bottom:5px; }
+.tag-event{background:var(--amber);color:var(--amber-text);}
+.tag-alert{background:var(--red-pale);color:var(--red);}
+.tag-notice{background:var(--blue-pale);color:var(--blue-dark);}
+.announce-name { font-size:13px; font-weight:600; color:#fff; margin-bottom:2px; }
+.announce-detail { font-size:11px; color:var(--navy-light); margin-bottom:6px; line-height:1.5; }
+.announce-link { font-size:11px; font-weight:600; color:var(--amber); text-decoration:none; display:inline-flex; align-items:center; gap:3px; }
+
+/* Edit overlay */
+.edit-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:200; align-items:flex-end; }
+.edit-overlay.open { display:flex; }
+.edit-sheet { background:#fff; border-radius:var(--r-lg) var(--r-lg) 0 0; width:100%; max-height:88vh; overflow-y:auto; padding:20px 18px 32px; }
+.edit-handle { width:36px; height:4px; background:#ddd; border-radius:4px; margin:0 auto 16px; }
+.edit-sheet h3 { font-size:16px; font-weight:700; color:var(--navy); margin-bottom:16px; }
+.edit-group { margin-bottom:14px; }
+.edit-group label { font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:5px; }
+.edit-group input, .edit-group textarea, .edit-group select {
+  width:100%; padding:9px 11px; border:1px solid #ddd; border-radius:var(--r-sm);
+  font-size:14px; font-family:inherit; color:var(--text); background:#fff;
+  outline:none; transition:border 0.15s;
+}
+.edit-group input:focus, .edit-group textarea:focus, .edit-group select:focus { border-color:var(--navy); }
+.edit-group textarea { height:70px; resize:vertical; }
+.edit-2col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.edit-section-label { font-size:12px; font-weight:700; color:var(--navy); margin:16px 0 8px; border-bottom:1px solid #eee; padding-bottom:6px; }
+.edit-actions { display:flex; gap:10px; margin-top:18px; }
+.btn-save { flex:1; padding:11px; background:var(--navy); color:#fff; border:none; border-radius:var(--r-sm); font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
+.btn-cancel { padding:11px 16px; background:transparent; color:var(--text-muted); border:1px solid #ddd; border-radius:var(--r-sm); font-size:14px; cursor:pointer; font-family:inherit; }
+.edit-mark-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.edit-mark-row .subj-label { font-size:13px; color:var(--text); width:130px; flex-shrink:0; }
+.edit-mark-row input[type=number] { width:70px; }
+.edit-mark-row input[type=text] { flex:1; }
+
+/* Nav */
+.navbar { position:fixed; bottom:0; left:0; right:0; height:62px; background:var(--white); border-top:0.5px solid var(--border); display:flex; justify-content:space-around; align-items:center; z-index:100; }
+.nav-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 4px; font-size:10px; font-weight:600; color:var(--text-faint); text-decoration:none; border-radius:var(--r-sm); transition:all 0.15s; cursor:pointer; position:relative; }
+.nav-item i { font-size:21px; }
+.nav-item.active { color:var(--navy); }
+.nav-pip { display:none; width:4px; height:4px; border-radius:50%; background:var(--amber); position:absolute; top:5px; }
+.nav-item.active .nav-pip { display:flex; }
+
+/* Edit FAB */
+.fab { position:fixed; bottom:72px; right:16px; width:48px; height:48px; border-radius:50%; background:var(--amber); color:var(--amber-text); border:none; font-size:22px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:100; box-shadow:0 3px 10px rgba(0,0,0,0.2); transition:transform 0.15s; }
+.fab:hover { transform:scale(1.08); }
+</style>
+</head>
+<body>
+
+<!-- ══════ HOME ══════ -->
+<section class="screen" id="overview-screen">
+  <div class="topbar">
+    <div class="topbar-brand">ubuntu<span>fy</span></div>
+    <div class="topbar-right">
+      <div class="topbar-icon"><i class="ti ti-bell"></i></div>
+      <div class="avatar-chip" id="nav-initials">TM</div>
+    </div>
+  </div>
+  <div class="screen-body">
+    <div class="hero-card">
+      <div class="hero-avatar" id="home-avatar">TM</div>
+      <div class="hero-info">
+        <div class="hero-name" id="home-name">Thabo Mokoena</div>
+        <div class="hero-sub" id="home-sub">Grade 10-C · Westville High</div>
+        <div class="hero-badge"><i class="ti ti-circle-check" style="font-size:11px"></i> Active student</div>
+        <div class="perf-section">
+          <div class="perf-row">
+            <span class="perf-label">Overall performance</span>
+            <span class="perf-val" id="home-perf-val">84%</span>
+          </div>
+          <div class="perf-bar"><div class="perf-fill" id="home-perf-bar" style="width:84%"></div></div>
+          <div class="perf-trend"><i class="ti ti-trending-up" style="font-size:12px"></i> <span id="home-trend">Consistent growth this term</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-tile">
+        <div class="stat-icon" style="color:var(--green)"><i class="ti ti-calendar-check"></i></div>
+        <div class="stat-val green" id="stat-attend">95%</div>
+        <div class="stat-label">Attendance</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-icon" style="color:var(--blue)"><i class="ti ti-chart-bar"></i></div>
+        <div class="stat-val blue" id="stat-top">92%</div>
+        <div class="stat-label">Top mark</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-icon" style="color:#854f0b"><i class="ti ti-books"></i></div>
+        <div class="stat-val amber" id="stat-subjects">7</div>
+        <div class="stat-label">Subjects</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-star" style="color:var(--blue)"></i> Recent marks</div>
+      <div id="home-marks-list"></div>
+      <button class="view-btn" onclick="document.getElementById('marks-screen').scrollIntoView({behavior:'smooth'})">View all grades →</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-message-circle" style="color:#854f0b"></i> Teacher note</div>
+      <div class="note-box">
+        <p class="note-text" id="note-text">"Thabo has shown exceptional leadership during the Science group project."</p>
+        <div class="note-meta">
+          <span class="note-author"><i class="ti ti-user" style="font-size:12px"></i> <span id="note-author">Mr. Dlamini, Biology</span></span>
+          <span class="note-time"><i class="ti ti-clock" style="font-size:11px"></i> <span id="note-time">2 hrs ago</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ MARKS ══════ -->
+<section class="screen" id="marks-screen">
+  <div class="screen-header">
+    <h2>Marks</h2>
+    <p id="marks-header-sub">Term 3 results · All subjects</p>
+  </div>
+  <div class="screen-body">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-school" style="color:var(--navy)"></i> Subject results</div>
+      <div id="marks-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-trending-up" style="color:var(--green)"></i> Term average</div>
+      <div style="text-align:center;padding:8px 0 4px;">
+        <div style="font-size:42px;font-weight:700;color:var(--navy);line-height:1;" id="avg-display">84%</div>
+        <div style="font-size:12px;color:var(--text-faint);margin-top:4px;" id="avg-sub">Above class average of 76%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ATTENDANCE ══════ -->
+<section class="screen" id="attendance-screen">
+  <div class="screen-header">
+    <h2>Attendance</h2>
+    <p id="attend-header-sub">2024 Academic year</p>
+  </div>
+  <div class="screen-body">
+    <div class="card">
+      <div class="card-title" style="justify-content:center;margin-bottom:6px;"><i class="ti ti-calendar-check" style="color:var(--green)"></i> This year</div>
+      <div class="donut-wrap">
+        <div class="donut-ring">
+          <svg id="donut-svg" width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="44" fill="none" stroke="#e3e2e6" stroke-width="10"/>
+            <circle id="donut-arc" cx="55" cy="55" r="44" fill="none" stroke="#3b6d11" stroke-width="10"
+              stroke-dasharray="276.46" stroke-dashoffset="13.82" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-pct" id="donut-pct">95%</div>
+        </div>
+        <div class="donut-row">
+          <div class="donut-stat">
+            <div class="donut-stat-label"><i class="ti ti-check" style="font-size:11px;color:var(--green)"></i> Present</div>
+            <div class="donut-stat-val green" id="days-present">172</div>
+          </div>
+          <div class="donut-stat">
+            <div class="donut-stat-label"><i class="ti ti-x" style="font-size:11px;color:var(--red)"></i> Absent</div>
+            <div class="donut-stat-val red" id="days-absent">8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-history" style="color:var(--navy)"></i> Term history</div>
+      <div class="term-bar-wrap" id="term-bars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ANNOUNCEMENTS ══════ -->
+<section class="screen" id="announcements-screen">
+  <div class="screen-header">
+    <h2>Announcements</h2>
+    <p>School notices &amp; updates</p>
+  </div>
+  <div class="screen-body">
+    <div class="announce-card">
+      <div class="announce-card-title"><i class="ti ti-speakerphone"></i> Latest from school</div>
+      <div id="announce-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAB edit button -->
+<button class="fab" id="fab-btn" title="Edit data"><i class="ti ti-edit"></i></button>
+
+<!-- ══════ EDIT SHEET ══════ -->
+<div class="edit-overlay" id="edit-overlay">
+  <div class="edit-sheet">
+    <div class="edit-handle"></div>
+    <h3>Edit student data</h3>
+
+    <div class="edit-section-label">Student info</div>
+    <div class="edit-group"><label>Full name</label><input id="e-name" type="text"></div>
+    <div class="edit-2col">
+      <div class="edit-group"><label>Grade & class</label><input id="e-grade" type="text"></div>
+      <div class="edit-group"><label>School</label><input id="e-school" type="text"></div>
+    </div>
+    <div class="edit-group"><label>Trend note</label><input id="e-trend" type="text"></div>
+
+    <div class="edit-section-label">Attendance</div>
+    <div class="edit-2col">
+      <div class="edit-group"><label>Days present</label><input id="e-present" type="number" min="0"></div>
+      <div class="edit-group"><label>Total school days</label><input id="e-total" type="number" min="1"></div>
+    </div>
+    <div class="edit-2col">
+      <div class="edit-group"><label>Term 1 %</label><input id="e-t1" type="number" min="0" max="100"></div>
+      <div class="edit-group"><label>Term 2 %</label><input id="e-t2" type="number" min="0" max="100"></div>
+    </div>
+    <div class="edit-2col">
+      <div class="edit-group"><label>Term 3 %</label><input id="e-t3" type="number" min="0" max="100"></div>
+      <div class="edit-group"><label>Term 4 %</label><input id="e-t4" type="number" min="0" max="100" placeholder="0 = pending"></div>
+    </div>
+
+    <div class="edit-section-label">Marks (score out of 100)</div>
+    <div id="marks-inputs"></div>
+
+    <div class="edit-section-label">Teacher note</div>
+    <div class="edit-group"><label>Note text</label><textarea id="e-note"></textarea></div>
+    <div class="edit-2col">
+      <div class="edit-group"><label>Teacher name</label><input id="e-author" type="text"></div>
+      <div class="edit-group"><label>Time ago</label><input id="e-time" type="text"></div>
+    </div>
+
+    <div class="edit-actions">
+      <button class="btn-cancel" id="btn-cancel">Cancel</button>
+      <button class="btn-save" id="btn-save">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom nav -->
+<nav class="navbar">
+  <a class="nav-item active" href="#overview-screen"><div class="nav-pip"></div><i class="ti ti-layout-dashboard"></i>Home</a>
+  <a class="nav-item" href="#marks-screen"><i class="ti ti-star"></i>Marks</a>
+  <a class="nav-item" href="#attendance-screen"><i class="ti ti-calendar-check"></i>Attendance</a>
+  <a class="nav-item" href="#announcements-screen"><i class="ti ti-speakerphone"></i>News</a>
+</nav>
+
+<script>
+// ════════════════════════════════════════════
+//  DATA — change anything here to update the app
+// ════════════════════════════════════════════
+let DATA = {
+  student: {
+    name: "Thabo Mokoena",
+    grade: "Grade 10-C",
+    school: "Westville High",
+    trend: "Consistent growth this term"
+  },
+  attendance: {
+    present: 172,
+    total: 180,
+    terms: [98, 91, 94, 0]  // 0 = pending
+  },
+  subjects: [
+    { name:"Mathematics",     task:"Calculus Quiz",  mark:88, icon:"ti-math",            colour:"blue"   },
+    { name:"English HL",      task:"Essay Review",   mark:75, icon:"ti-book",             colour:"amber"  },
+    { name:"Physical Science",task:"Lab Practical",  mark:92, icon:"ti-flask",            colour:"teal"   },
+    { name:"History",         task:"Essay",          mark:82, icon:"ti-world",            colour:"purple" },
+    { name:"Geography",       task:"Test",           mark:71, icon:"ti-ruler",            colour:"coral"  },
+    { name:"Business Studies",task:"Assignment",     mark:89, icon:"ti-currency-dollar",  colour:"green"  },
+    { name:"Life Orientation",task:"Portfolio",      mark:68, icon:"ti-palette",          colour:"gray"   }
+  ],
+  note: {
+    text: "Thabo has shown exceptional leadership during the Science group project. His grasp of complex biological concepts is improving weekly.",
+    author: "Mr. Dlamini, Biology",
+    time: "2 hrs ago"
+  },
+  announcements: [
+    { tag:"event",  title:"Parent-Teacher Conference", detail:"Friday, 24th October · 08:00–16:00", link:"Book your slot" },
+    { tag:"notice", title:"Term 3 Exam Timetable",     detail:"Exams begin 14 October. Timetable available on the school portal.", link:"Download timetable" },
+    { tag:"alert",  title:"School Fee Reminder",       detail:"Term 3 fees due by 30 September. Contact admin for payment plans.", link:"Contact admin" },
+    { tag:"event",  title:"Science Expo – Grade 10",   detail:"8 September · Thabo's group is presenting. Parents welcome.", link:"" }
+  ]
+};
+
+// ════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════
+function badgeClass(m) {
+  if (m >= 80) return "badge-green";
+  if (m >= 70) return "badge-blue";
+  if (m >= 60) return "badge-amber";
+  return "badge-red";
+}
+function pillClass(m) {
+  if (m >= 80) return "pill-green";
+  if (m >= 70) return "pill-blue";
+  if (m >= 60) return "pill-amber";
+  return "pill-red";
+}
+function barColour(p) { return p >= 90 ? "var(--green)" : p >= 75 ? "var(--amber)" : "var(--red)"; }
+function initials(name) { return name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(); }
+function avg(arr) { return Math.round(arr.reduce((a,b)=>a+b,0)/arr.length); }
+function topMark(arr) { return Math.max(...arr.map(s=>s.mark)); }
+
+// ════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════
+function render() {
+  const d = DATA;
+  const inits = initials(d.student.name);
+  const attendPct = Math.round(d.attendance.present / d.attendance.total * 100);
+  const absent = d.attendance.total - d.attendance.present;
+  const average = avg(d.subjects.map(s=>s.mark));
+  const top = topMark(d.subjects);
+
+  // ─ Hero / home
+  document.getElementById("home-avatar").textContent = inits;
+  document.getElementById("nav-initials").textContent = inits;
+  document.getElementById("home-name").textContent = d.student.name;
+  document.getElementById("home-sub").textContent = `${d.student.grade} · ${d.student.school}`;
+  document.getElementById("home-trend").textContent = d.student.trend;
+  document.getElementById("home-perf-val").textContent = average + "%";
+  document.getElementById("home-perf-bar").style.width = average + "%";
+
+  // ─ Stats
+  document.getElementById("stat-attend").textContent = attendPct + "%";
+  document.getElementById("stat-top").textContent = top + "%";
+  document.getElementById("stat-subjects").textContent = d.subjects.length;
+
+  // ─ Home marks (top 3)
+  const homeList = document.getElementById("home-marks-list");
+  homeList.innerHTML = d.subjects.slice(0,3).map(s => `
+    <div class="mark-item">
+      <div class="mark-icon ${s.colour}"><i class="ti ${s.icon}"></i></div>
+      <div class="mark-info"><div class="mark-subj">${s.name}</div><div class="mark-type">${s.task}</div></div>
+      <span class="mark-badge ${badgeClass(s.mark)}">${s.mark}%</span>
+    </div>`).join("");
+
+  // ─ Marks screen
+  document.getElementById("marks-list").innerHTML = d.subjects.map(s => `
+    <div class="grade-row">
+      <div class="grade-icon ${s.colour}"><i class="ti ${s.icon}"></i></div>
+      <div class="grade-info"><div class="grade-subj">${s.name}</div><div class="grade-detail">${s.task}</div></div>
+      <span class="grade-pill ${pillClass(s.mark)}">${s.mark}%</span>
+    </div>`).join("");
+
+  document.getElementById("avg-display").textContent = average + "%";
+  document.getElementById("avg-sub").textContent = `Based on ${d.subjects.length} subjects`;
+
+  // ─ Attendance donut
+  const circ = 2 * Math.PI * 44; // 276.46
+  const offset = circ * (1 - attendPct/100);
+  const arc = document.getElementById("donut-arc");
+  arc.setAttribute("stroke-dasharray", circ.toFixed(2));
+  arc.setAttribute("stroke-dashoffset", offset.toFixed(2));
+  arc.setAttribute("stroke", attendPct >= 90 ? "#3b6d11" : attendPct >= 75 ? "#fea619" : "#a32d2d");
+  document.getElementById("donut-pct").textContent = attendPct + "%";
+  document.getElementById("days-present").textContent = d.attendance.present;
+  document.getElementById("days-absent").textContent = absent;
+
+  // ─ Term bars
+  const termLabels = ["Term 1","Term 2","Term 3","Term 4"];
+  document.getElementById("term-bars").innerHTML = d.attendance.terms.map((t,i) => {
+    const pending = t === 0;
+    return `<div class="term-row">
+      <span class="term-label">${termLabels[i]}</span>
+      <div class="term-bar-bg"><div class="term-bar-fill" style="width:${pending?8:t}%;background:${pending?'#ddd':barColour(t)};opacity:${pending?0.4:1}"></div></div>
+      <span class="term-val" style="${pending?'color:var(--text-faint)':''}">${pending?"—":t+"%"}</span>
+    </div>`;
+  }).join("");
+
+  // ─ Note
+  document.getElementById("note-text").textContent = `"${d.note.text}"`;
+  document.getElementById("note-author").textContent = d.note.author;
+  document.getElementById("note-time").textContent = d.note.time;
+
+  // ─ Announcements
+  const tagIcons = { event:"ti-calendar", notice:"ti-file-description", alert:"ti-alert-triangle" };
+  document.getElementById("announce-list").innerHTML = d.announcements.map(a => `
+    <div class="announce-item">
+      <span class="announce-tag tag-${a.tag}">${a.tag}</span>
+      <div class="announce-name">${a.title}</div>
+      <div class="announce-detail"><i class="ti ${tagIcons[a.tag]||'ti-info-circle'}" style="font-size:11px;vertical-align:-1px;margin-right:3px"></i>${a.detail}</div>
+      ${a.link ? `<a class="announce-link" href="#">${a.link} <i class="ti ti-arrow-right" style="font-size:11px"></i></a>` : ""}
+    </div>`).join("");
+}
+
+// ════════════════════════════════════════════
+//  EDIT SHEET
+// ════════════════════════════════════════════
+function openEdit() {
+  const d = DATA;
+  document.getElementById("e-name").value    = d.student.name;
+  document.getElementById("e-grade").value   = d.student.grade;
+  document.getElementById("e-school").value  = d.student.school;
+  document.getElementById("e-trend").value   = d.student.trend;
+  document.getElementById("e-present").value = d.attendance.present;
+  document.getElementById("e-total").value   = d.attendance.total;
+  document.getElementById("e-t1").value = d.attendance.terms[0];
+  document.getElementById("e-t2").value = d.attendance.terms[1];
+  document.getElementById("e-t3").value = d.attendance.terms[2];
+  document.getElementById("e-t4").value = d.attendance.terms[3];
+  document.getElementById("e-note").value   = d.note.text;
+  document.getElementById("e-author").value = d.note.author;
+  document.getElementById("e-time").value   = d.note.time;
+
+  // Build mark inputs
+  const mi = document.getElementById("marks-inputs");
+  mi.innerHTML = d.subjects.map((s,i) => `
+    <div class="edit-mark-row">
+      <span class="subj-label">${s.name}</span>
+      <input type="number" id="em-mark-${i}" value="${s.mark}" min="0" max="100" style="width:65px">
+      <input type="text" id="em-task-${i}" value="${s.task}" placeholder="Task name">
+    </div>`).join("");
+
+  document.getElementById("edit-overlay").classList.add("open");
+}
+
+function saveEdit() {
+  DATA.student.name   = document.getElementById("e-name").value.trim() || DATA.student.name;
+  DATA.student.grade  = document.getElementById("e-grade").value.trim();
+  DATA.student.school = document.getElementById("e-school").value.trim();
+  DATA.student.trend  = document.getElementById("e-trend").value.trim();
+  DATA.attendance.present = parseInt(document.getElementById("e-present").value) || 0;
+  DATA.attendance.total   = parseInt(document.getElementById("e-total").value) || 180;
+  DATA.attendance.terms = [
+    parseInt(document.getElementById("e-t1").value)||0,
+    parseInt(document.getElementById("e-t2").value)||0,
+    parseInt(document.getElementById("e-t3").value)||0,
+    parseInt(document.getElementById("e-t4").value)||0
+  ];
+  DATA.note.text   = document.getElementById("e-note").value.trim();
+  DATA.note.author = document.getElementById("e-author").value.trim();
+  DATA.note.time   = document.getElementById("e-time").value.trim();
+
+  DATA.subjects.forEach((s,i) => {
+    const mv = parseInt(document.getElementById(`em-mark-${i}`).value);
+    const tv = document.getElementById(`em-task-${i}`).value.trim();
+    if (!isNaN(mv)) s.mark = Math.max(0, Math.min(100, mv));
+    if (tv) s.task = tv;
+  });
+
+  document.getElementById("edit-overlay").classList.remove("open");
+  render();
+}
+
+document.getElementById("fab-btn").onclick = openEdit;
+document.getElementById("btn-save").onclick = saveEdit;
+document.getElementById("btn-cancel").onclick = () => document.getElementById("edit-overlay").classList.remove("open");
+document.getElementById("edit-overlay").addEventListener("click", e => { if(e.target===e.currentTarget) document.getElementById("edit-overlay").classList.remove("open"); });
+
+// ════════════════════════════════════════════
+//  NAV active state
+// ════════════════════════════════════════════
+const screens = document.querySelectorAll(".screen");
+const navItems = document.querySelectorAll(".nav-item");
+const ids = ["overview-screen","marks-screen","attendance-screen","announcements-screen"];
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting && e.intersectionRatio > 0.5) {
+    navItems.forEach((n,i) => n.classList.toggle("active", ids[i]===e.target.id));
+  }});
+}, { threshold:0.5 });
+screens.forEach(s => obs.observe(s));
+
+// ── Initial render
+render();
+</script>
+</body>
+</html>
