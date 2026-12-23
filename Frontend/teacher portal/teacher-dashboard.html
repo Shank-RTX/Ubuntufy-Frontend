@@ -1,37 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ubuntufy – Teacher Dashboard</title>
+<title>Ubuntufy — Teacher Dashboard</title>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'desktop') return;
+  function checkViewport() {
+    if (window.innerWidth <= 768) {
+      window.location.replace('teacher-portal-mobile.html?auto=1' + window.location.hash);
+    }
+  }
+  checkViewport();
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(checkViewport, 120);
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-<style>
+<style data-stitch-css-vh="876c776d3541e61b===
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --navy:#022448;--navy-mid:#1e3a5f;--navy-light:#adc8f5;--navy-pale:#e6f1fb;
-  --amber:#fea619;--amber-dark:#854f0b;--amber-pale:#faeeda;--amber-text:#633806;
-  --green:#3b6d11;--green-pale:#eaf3de;--green-dark:#27500a;
-  --red:#a32d2d;--red-pale:#fcebeb;
-  --blue:#185fa5;--blue-pale:#e6f1fb;--blue-dark:#0c447c;
-  --purple:#5b3fa0;--purple-pale:#f0ecfa;
-  --teal:#0f6e56;--teal-pale:#e1f5ee;
-  --surface:#f4f3f7;--white:#fff;
-  --border:rgba(0,0,0,0.09);--border-subtle:rgba(0,0,0,0.05);
-  --text:#1a1c1e;--muted:#43474e;--faint:#74777f;
-  --r:8px;--r-md:12px;--r-lg:16px;--r-full:9999px;
+  --navy:#adc8f5;--navy-mid:#d5e3ff;--navy-light:#8aa4cf;--navy-pale:rgba(173,200,245,0.14);
+  --amber:#fea619;--amber-dark:#ffb95f;--amber-pale:rgba(254,166,25,0.16);--amber-text:#2a1700;
+  --green:#7ffc97;--green-pale:#004319;--green-dark:#7ffc97;
+  --red:#ffdad6;--red-pale:#93000a;
+  --blue:#adc8f5;--blue-pale:rgba(173,200,245,0.14);--blue-dark:#d5e3ff;
+  --purple:#d0bcff;--purple-pale:rgba(208,188,255,0.15);
+  --teal:#6ff7d9;--teal-pale:rgba(111,247,217,0.14);
+  --surface:#001c3b;--surface-lowest:#00152d;--surface-low:#022448;--surface-mid:#1e3a5f;--white:#022448;
+  --border:#2d486d;--border-subtle:rgba(138,164,207,0.18);
+  --text:#f1f0f4;--muted:#c4c6cf;--faint:#8aa4cf;
+  --r:10px;--r-md:14px;--r-lg:20px;--r-full:9999px;
   --sidebar-w:240px;--sidebar-collapsed:64px;
   --tr:0.22s cubic-bezier(.4,0,.2,1);
-  --shadow-sm:0 1px 3px rgba(0,0,0,0.06);
-  --shadow-md:0 4px 14px rgba(0,0,0,0.08);
-  --shadow-lg:0 10px 30px rgba(2,36,72,0.14);
+  --shadow-sm:0 2px 8px rgba(0,12,28,0.28);
+  --shadow-md:0 6px 20px rgba(0,12,28,0.38);
+  --shadow-lg:0 14px 36px rgba(0,12,28,0.52);
 }
 
 body{
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  background:var(--surface);
+  font-family:&#39;Atkinson Hyperlegible Next&#39;,-apple-system,BlinkMacSystemFont,&#39;Segoe UI&#39;,Roboto,sans-serif;
+  background:linear-gradient(135deg,#001c3b 0%,#022448 52%,#1e3a5f 100%);
   color:var(--text);
   display:flex;
   height:100vh;
@@ -45,8 +60,8 @@ button,input,select,textarea{font-family:inherit;}
 ══════════════════════════════════════════════════════════ */
 .sidebar{
   width:var(--sidebar-w);
-  background:var(--white);
-  border-right:0.5px solid var(--border);
+  background:var(--surface-lowest);
+  border-right:1px solid var(--border);
   display:flex;
   flex-direction:column;
   position:fixed;
@@ -71,7 +86,7 @@ button,input,select,textarea{font-family:inherit;}
 .brand-icon{
   width:34px;
   height:34px;
-  background:var(--navy);
+  background:var(--amber);
   border-radius:var(--r);
   display:flex;
   align-items:center;
@@ -79,7 +94,7 @@ button,input,select,textarea{font-family:inherit;}
   flex-shrink:0;
   box-shadow:0 2px 6px rgba(2,36,72,0.25);
 }
-.brand-icon span{font-size:16px;font-weight:700;color:#fff;}
+.brand-icon span{font-size:16px;font-weight:700;color:var(--amber-text);}
 .brand-text{
   overflow:hidden;
   transition:opacity var(--tr),width var(--tr);
@@ -89,7 +104,7 @@ button,input,select,textarea{font-family:inherit;}
 .brand-name{
   font-size:19px;
   font-weight:700;
-  color:var(--navy);
+  color:var(--text);
   letter-spacing:-0.02em;
   display:flex;
   align-items:center;
@@ -101,7 +116,8 @@ button,input,select,textarea{font-family:inherit;}
   font-weight:700;
   padding:2px 6px;
   background:var(--amber-pale);
-  color:var(--amber-text);
+  color:var(--amber-dark);
+  border:1px solid rgba(254,166,25,0.35);
   border-radius:4px;
   text-transform:uppercase;
   letter-spacing:0.04em;
@@ -173,16 +189,16 @@ button,input,select,textarea{font-family:inherit;}
   transition:opacity var(--tr);
 }
 .sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none;}
-.nav-link:hover{background:var(--surface);color:var(--text);}
+.nav-link:hover{background:var(--surface-mid);color:var(--text);}
 .nav-link:hover i{color:var(--navy);}
 .nav-link.active{
-  background:var(--navy-pale);
+  background:var(--surface-mid);
   color:var(--navy);
   font-weight:600;
 }
 .nav-link.active i{color:var(--navy);}
 .nav-link.active::after{
-  content:'';
+  content:&#39;&#39;;
   position:absolute;
   right:0;
   top:18%;
@@ -202,14 +218,15 @@ button,input,select,textarea{font-family:inherit;}
 }
 .sidebar.collapsed .nav-pill-badge{opacity:0;}
 .nav-pill-badge.alert{background:var(--red-pale);color:var(--red);}
-.nav-pill-badge.amber{background:var(--amber-pale);color:var(--amber-text);}
+.nav-pill-badge.amber{background:var(--amber-pale);color:var(--amber-dark);}
 
 .sidebar.collapsed .nav-link::before{
   content:attr(data-label);
   position:absolute;
   left:calc(var(--sidebar-collapsed) + 6px);
-  background:var(--navy);
-  color:#fff;
+  background:var(--surface-lowest);
+  color:var(--text);
+  border:1px solid var(--border);
   padding:6px 12px;
   border-radius:var(--r);
   font-size:12px;
@@ -225,12 +242,12 @@ button,input,select,textarea{font-family:inherit;}
 
 .sidebar-bottom{
   padding:12px 10px;
-  border-top:0.5px solid var(--border);
+  border-top:1px solid var(--border);
   display:flex;
   flex-direction:column;
   gap:8px;
   flex-shrink:0;
-  background:var(--white);
+  background:var(--surface-lowest);
 }
 .start-btn{
   display:flex;
@@ -238,8 +255,8 @@ button,input,select,textarea{font-family:inherit;}
   justify-content:center;
   gap:8px;
   padding:10px 12px;
-  background:var(--navy);
-  color:#fff;
+  background:var(--amber);
+  color:var(--amber-text);
   border:none;
   border-radius:var(--r-md);
   font-size:13px;
@@ -254,14 +271,15 @@ button,input,select,textarea{font-family:inherit;}
 .start-btn i{font-size:17px;flex-shrink:0;}
 .start-btn .sb-text{transition:opacity var(--tr);}
 .sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden;}
-.start-btn:hover{background:var(--navy-mid);transform:translateY(-1px);}
+.start-btn:hover{background:var(--amber-dark);transform:translateY(-1px);}
 
 .school-meta-pill{
   display:flex;
   align-items:center;
   gap:8px;
   padding:8px 10px;
-  background:var(--surface);
+  background:var(--surface-low);
+  border:1px solid var(--border);
   border-radius:var(--r);
   font-size:11px;
   color:var(--muted);
@@ -280,8 +298,8 @@ button,input,select,textarea{font-family:inherit;}
   width:28px;
   height:28px;
   border-radius:50%;
-  background:var(--white);
-  border:0.5px solid var(--border);
+  background:var(--surface-low);
+  border:1px solid var(--border);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -292,7 +310,7 @@ button,input,select,textarea{font-family:inherit;}
   box-shadow:0 1px 4px rgba(0,0,0,0.12);
 }
 .sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px);}
-.sidebar-toggle:hover{background:var(--surface);color:var(--navy);}
+.sidebar-toggle:hover{background:var(--surface-mid);color:var(--text);}
 
 /* ══════════════════════════════════════════════════════════
    CANONICAL UNIFIED TOP HEADER
@@ -310,8 +328,8 @@ button,input,select,textarea{font-family:inherit;}
 .main.collapsed{margin-left:var(--sidebar-collapsed);}
 
 .topbar{
-  background:var(--white);
-  border-bottom:0.5px solid var(--border);
+  background:var(--surface-lowest);
+  border-bottom:1px solid var(--border);
   padding:0 28px;
   height:60px;
   min-height:60px;
@@ -362,17 +380,17 @@ button,input,select,textarea{font-family:inherit;}
 .search-bar input{
   width:100%;
   padding:8px 36px 8px 36px;
-  border:0.5px solid var(--border);
+  border:1px solid var(--border);
   border-radius:20px;
   font-size:13px;
-  background:var(--surface);
+  background:var(--surface-low);
   color:var(--text);
   outline:none;
   transition:all 0.15s;
 }
 .search-bar input:focus{
   border-color:var(--navy);
-  background:var(--white);
+  background:var(--surface-mid);
   box-shadow:0 0 0 3px rgba(2,36,72,0.06);
 }
 .search-bar input::placeholder{color:var(--faint);}
@@ -384,7 +402,7 @@ button,input,select,textarea{font-family:inherit;}
   font-size:10px;
   font-weight:600;
   color:var(--faint);
-  background:var(--white);
+  background:var(--surface-lowest);
   border:0.5px solid var(--border);
   border-radius:4px;
   padding:1px 5px;
@@ -413,24 +431,24 @@ button,input,select,textarea{font-family:inherit;}
   width:34px;
   height:34px;
   border-radius:50%;
-  border:0.5px solid var(--border);
+  border:1px solid var(--border);
   display:flex;
   align-items:center;
   justify-content:center;
   color:var(--muted);
   font-size:17px;
   cursor:pointer;
-  background:var(--white);
+  background:var(--surface-low);
   position:relative;
   transition:all 0.12s;
 }
-.topbar-icon:hover{background:var(--surface);color:var(--navy);}
+.topbar-icon:hover{background:var(--surface-mid);color:var(--text);}
 .notif-badge-pill{
   position:absolute;
   top:-2px;
   right:-2px;
-  background:var(--red);
-  color:#fff;
+  background:var(--amber);
+  color:var(--amber-text);
   font-size:9px;
   font-weight:700;
   min-width:16px;
@@ -447,26 +465,26 @@ button,input,select,textarea{font-family:inherit;}
   align-items:center;
   gap:10px;
   padding:4px 6px 4px 12px;
-  border:0.5px solid var(--border);
+  border:1px solid var(--border);
   border-radius:22px;
   cursor:pointer;
-  background:var(--white);
+  background:var(--surface-low);
   transition:all 0.12s;
 }
-.topbar-user:hover{background:var(--surface);border-color:rgba(0,0,0,0.18);}
+.topbar-user:hover{background:var(--surface-mid);border-color:var(--navy);}
 .user-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.2;}
 .user-role{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.04em;}
 .user-avatar{
   width:32px;
   height:32px;
   border-radius:50%;
-  background:var(--navy);
+  background:var(--amber);
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:12px;
   font-weight:700;
-  color:#fff;
+  color:var(--amber-text);
   box-shadow:0 2px 4px rgba(2,36,72,0.2);
 }
 .user-chevron{font-size:14px;color:var(--faint);transition:transform 0.15s;}
@@ -499,12 +517,834 @@ button,input,select,textarea{font-family:inherit;}
 .notif-list{max-height:320px;overflow-y:auto;}
 .notif-item{display:flex;gap:11px;padding:12px 16px;border-bottom:0.5px solid var(--border-subtle);cursor:pointer;}
 .notif-item:hover{background:var(--surface);}
-.notif-item.unread{background:#fbfcff;}
+.notif-item.unread{background:rgba(173,200,245,0.08);}
 .notif-item-icon{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
 .notif-item-title{font-size:12px;font-weight:600;color:var(--text);line-height:1.4;}
 .notif-item-time{font-size:10.5px;color:var(--faint);margin-top:3px;}
 
-.pdrop-header{padding:16px;border-bottom:0.5px solid var(--border);background:var(--surface);}
+.pdrop-header{padding:16px;border-bottom:1px solid var(--border);background:var(--surface-lowest);}
+.pdrop-name{font-size:13px;font-weight:700;color:var(--navy);}
+.pdrop-email{font-size:11px;color:var(--faint);margin-top:3px;}
+.pdrop-school{font-size:11px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:5px;}
+.pdrop-menu{padding:6px;}
+.pdrop-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:var(--r);font-size:12px;color:var(--muted);cursor:pointer;text-decoration:none;}
+.pdrop-item:hover{background:var(--surface);color:var(--navy);}
+.pdrop-item.logout:hover{background:var(--red-pale);color:var(--red);}
+.pdrop-divider{height:0.5px;background:var(--border);margin:5px 0;}
+
+/* ══════════════════════════════════════════════════════════
+   CONTENT VIEWS &amp; SHARED STYLES
+══════════════════════════════════════════════════════════ */
+.page-view{display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden;}
+.page-view.active{display:flex;}
+
+.content-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding:26px 28px 40px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  min-height:0;
+}
+.content-scroll::-webkit-scrollbar{width:6px;}
+.content-scroll::-webkit-scrollbar-thumb{background:#c8cad2;border-radius:10px;}
+
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--faint);margin-bottom:8px;}
+.breadcrumb a{color:var(--blue);text-decoration:none;font-weight:600;}
+.breadcrumb i{font-size:13px;}
+.page-title{font-size:26px;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-0.02em;}
+.page-subtitle{font-size:13px;color:var(--faint);margin-top:5px;max-width:740px;line-height:1.5;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+
+.date-chip,.count-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 14px;
+  border:0.5px solid var(--border);
+  border-radius:var(--r-md);
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  background:var(--white);
+  box-shadow:var(--shadow-sm);
+}
+.date-chip i,.count-chip i{font-size:16px;color:var(--navy);}
+
+.btn-navy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px 16px;
+  background:var(--amber);
+  color:var(--amber-text);
+  border:none;
+  border-radius:var(--r-md);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.15s;
+  box-shadow:0 2px 6px rgba(2,36,72,0.18);
+}
+.btn-navy:hover{background:var(--amber-dark);transform:translateY(-1px);}
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px 16px;
+  background:var(--surface-lowest);
+  color:var(--navy);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-md);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.btn-outline:hover{background:var(--surface-mid);border-color:var(--navy);}
+
+/* Operational Status Strip */
+.pulse-bar{
+  background:var(--surface-lowest);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:14px 20px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  color:var(--text);
+  box-shadow:0 4px 14px rgba(2,36,72,0.15);
+}
+.pulse-item{display:flex;align-items:center;gap:12px;border-right:0.5px solid rgba(255,255,255,0.15);padding-right:12px;}
+.pulse-item:last-child{border-right:none;}
+.pulse-icon{width:36px;height:36px;border-radius:var(--r);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--amber);flex-shrink:0;}
+.pulse-info{display:flex;flex-direction:column;}
+.pulse-label{font-size:11px;color:var(--navy-light);text-transform:uppercase;letter-spacing:0.04em;}
+.pulse-val{font-size:15px;font-weight:700;color:var(--text);}
+.pulse-val small{font-size:11px;font-weight:500;opacity:0.8;}
+
+/* Stat Card Grid (6 Cards on Dashboard, 5 on sub-views) */
+.stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;}
+.stat-grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.stat-card{
+  background:var(--white);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:18px 16px;
+  position:relative;
+  transition:all 0.15s;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  cursor:pointer;
+}
+.stat-card:hover{border-color:rgba(0,0,0,0.18);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.stat-card.priority{border:1.5px solid var(--amber);background:rgba(254,166,25,0.08);}
+
+.stat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:6px;}
+.stat-icon-wrap{width:42px;height:42px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.stat-icon-wrap.blue{background:var(--blue-pale);color:var(--blue);}
+.stat-icon-wrap.green{background:var(--green-pale);color:var(--green);}
+.stat-icon-wrap.purple{background:var(--purple-pale);color:var(--purple);}
+.stat-icon-wrap.teal{background:var(--teal-pale);color:var(--teal);}
+.stat-icon-wrap.amber{background:var(--amber-pale);color:var(--amber-dark);}
+.stat-icon-wrap.red{background:var(--red-pale);color:var(--red);}
+
+.mini-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--surface);color:var(--muted);white-space:nowrap;}
+.mini-badge.amber{background:var(--amber);color:var(--amber-text);}
+.mini-badge.red{background:var(--red-pale);color:var(--red);}
+.stat-lbl{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+.stat-lbl.amber{color:var(--amber-dark);}
+.stat-value{font-size:27px;font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-0.02em;}
+.stat-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+.stat-sub{font-size:11px;margin-top:10px;padding-top:8px;border-top:0.5px solid var(--border-subtle);display:flex;align-items:center;gap:4px;font-weight:500;color:var(--faint);}
+.stat-sub i{font-size:13px;}
+.stat-sub.green{color:var(--green);}
+.stat-sub.amber{color:var(--amber-dark);}
+.stat-sub.red{color:var(--red);}
+.stat-sub.blue{color:var(--blue);}
+
+/* Overview Charts */
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.section-title{font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-0.01em;}
+.section-subtitle{font-size:12px;color:var(--faint);margin-top:2px;}
+.charts-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;}
+.overview-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.card-head-title{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;}
+.card-head-title i{font-size:18px;color:var(--navy-mid);}
+.card-badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--navy-pale);color:var(--navy);}
+
+.gender-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+.donut{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:conic-gradient(#c2185b 0 51%,var(--navy) 51% 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  position:relative;
+}
+.donut::after{content:&#39;&#39;;position:absolute;width:104px;height:104px;border-radius:50%;background:var(--surface-low);}
+.donut-inner{position:relative;z-index:1;text-align:center;}
+.donut-inner strong{display:block;font-size:24px;color:var(--navy);line-height:1;}
+.donut-inner span{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.gender-stats{flex:1;display:flex;flex-direction:column;gap:12px;min-width:150px;}
+.gender-box{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r);background:var(--surface);}
+.gender-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.gender-icon.female{background:#fce4ec;color:#c2185b;}
+.gender-icon.male{background:var(--navy-pale);color:var(--navy);}
+.gender-data{display:flex;flex-direction:column;}
+.gender-num{font-size:17px;font-weight:700;color:var(--navy);}
+.gender-lbl{font-size:11px;color:var(--muted);}
+.gender-pct{font-size:10.5px;color:var(--faint);}
+
+.chart-filters{display:flex;gap:6px;flex-wrap:wrap;}
+.chart-filter{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;}
+.chart-filter:hover{border-color:var(--navy);color:var(--navy);}
+.chart-filter.active{background:var(--amber);color:var(--amber-text);border-color:var(--amber);}
+.grade-bars{display:flex;flex-direction:column;gap:12px;}
+.grade-row{display:grid;grid-template-columns:72px 1fr 62px;align-items:center;gap:10px;}
+.grade-row-label{font-size:11.5px;font-weight:600;color:var(--muted);}
+.grade-track{height:9px;border-radius:6px;background:var(--surface);overflow:hidden;}
+.grade-fill{height:100%;border-radius:6px;background:var(--navy);transition:width 0.3s ease;}
+.grade-fill.alt{background:var(--blue);}
+.grade-value{text-align:right;font-size:11.5px;font-weight:700;color:var(--navy);}
+
+/* Tables &amp; Filter Bars */
+.table-card{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;}
+.table-filter-bar{padding:15px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.filter-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill{padding:6px 13px;border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--muted);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;}
+.pill:hover{border-color:var(--navy);color:var(--navy);}
+.pill.active{background:var(--amber);color:var(--amber-text);border-color:var(--amber);}
+.pill .count{font-size:10px;padding:1px 6px;border-radius:10px;background:rgba(255,255,255,0.1);}
+.pill.active .count{background:rgba(0,0,0,0.16);}
+.table-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+.table-search{position:relative;}
+.table-search i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);}
+.table-search input{padding:7px 12px 7px 30px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;outline:none;width:200px;background:var(--white);color:var(--text);}
+.table-search input:focus{border-color:var(--navy);}
+.select-sm{padding:7px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;color:var(--text);background:var(--white);outline:none;cursor:pointer;}
+
+.responsive-table-wrap{overflow-x:auto;width:100%;}
+table{width:100%;border-collapse:collapse;text-align:left;}
+thead tr{background:var(--surface-lowest);border-bottom:1px solid var(--border);}
+th{padding:11px 18px;font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;}
+tbody tr{border-bottom:0.5px solid var(--border);transition:background 0.12s;cursor:pointer;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--surface-mid);}
+td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
+
+.student-cell{display:flex;align-items:center;gap:10px;}
+.stu-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--navy-pale);color:var(--navy);}
+.stu-name{font-size:12.5px;font-weight:600;color:var(--navy);}
+.stu-id{font-size:10.5px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:1px;}
+.id-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);font-weight:600;background:var(--surface);padding:3px 8px;border-radius:var(--r);}
+.grade-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--r);background:var(--navy-pale);color:var(--navy);}
+
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.status-pill.pending{background:var(--amber-pale);color:var(--amber-dark);}
+.status-pill.approved,.status-pill.active{background:var(--green-pale);color:var(--green-dark);}
+.status-pill.incomplete,.status-pill.inactive{background:var(--red-pale);color:var(--red);}
+.status-pill i{font-size:13px;}
+
+.act-btn{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+.act-btn:hover{background:var(--navy-pale);color:var(--navy);}
+
+.table-footer{padding:11px 18px;border-top:1px solid var(--border);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;}
+.page-info{color:var(--faint);}
+.page-btns{display:flex;gap:4px;flex-wrap:wrap;}
+.page-btn{min-width:28px;height:28px;padding:0 7px;border-radius:var(--r);border:0.5px solid var(--border);background:var(--white);font-size:11px;font-weight:600;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;}
+.page-btn:hover:not(:disabled){background:var(--navy-pale);color:var(--navy);border-color:var(--navy);}
+.page-btn.active{background:var(--amber);color:var(--amber-text);border-color:var(--amber);}
+.page-btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+.bottom-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;}
+.activity-list{display:flex;flex-direction:column;gap:9px;}
+.activity-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);cursor:pointer;transition:all 0.12s;}
+.activity-item:hover{border-color:rgba(0,0,0,0.18);}
+.activity-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.activity-icon.blue{background:var(--navy-pale);color:var(--navy);}
+.activity-icon.green{background:var(--green-pale);color:var(--green-dark);}
+.activity-icon.purple{background:var(--purple-pale);color:var(--purple);}
+.activity-icon.amber{background:var(--amber-pale);color:var(--amber-dark);}
+.activity-icon.red{background:var(--red-pale);color:var(--red);}
+.activity-body{flex:1;min-width:0;}
+.activity-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.activity-title{font-size:12.5px;font-weight:600;color:var(--text);}
+.activity-time{font-size:10.5px;color:var(--faint);white-space:nowrap;}
+.activity-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+
+/* Slide-out Drawer */
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(2,36,72,0.38);z-index:300;justify-content:flex-end;}
+.drawer-overlay.open{display:flex;}
+.drawer{width:480px;max-width:94vw;background:var(--white);height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,0.16);overflow:hidden;transform:translateX(100%);transition:transform 0.26s cubic-bezier(.4,0,.2,1);}
+.drawer-overlay.open .drawer{transform:translateX(0);}
+.drawer-hero{background:var(--surface-lowest);border-bottom:1px solid var(--border);padding:24px;color:var(--text);position:relative;flex-shrink:0;}
+.drawer-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+.drawer-close:hover{background:rgba(255,255,255,0.3);}
+.drawer-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;border:3px solid rgba(255,255,255,0.35);margin-bottom:12px;}
+.drawer-name{font-size:19px;font-weight:700;}
+.drawer-meta-row{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--navy-light);flex-wrap:wrap;}
+.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:0.5px solid var(--border);background:var(--white);flex-shrink:0;overflow-x:auto;}
+.tab{padding:12px 12px;font-size:12px;font-weight:600;color:var(--muted);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.tab:hover{color:var(--navy);}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy);}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+.tab-panel{display:none;flex-direction:column;gap:18px;}
+.tab-panel.active{display:flex;}
+.drawer-section-title{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.07em;padding-bottom:6px;border-bottom:0.5px solid var(--border);margin-bottom:10px;}
+.drawer-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.info-block{display:flex;flex-direction:column;}
+.info-label{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.info-val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;}
+.drawer-actions{padding:16px 24px;border-top:0.5px solid var(--border);background:var(--white);display:flex;gap:10px;flex-shrink:0;}
+
+/* Modal Overlay */
+.overlay{display:none;position:fixed;inset:0;background:rgba(2,36,72,0.42);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.sheet{background:var(--white);border-radius:var(--r-lg);width:520px;max-width:100%;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg);}
+.sheet.wide{width:760px;}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:0.5px solid var(--border);}
+.sheet-title{font-size:17px;font-weight:700;color:var(--navy);}
+.sheet-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--surface);color:var(--muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.field{margin-bottom:14px;display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+.field select,.field input,.field textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;color:var(--text);background:var(--white);outline:none;}
+.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--navy);}
+.sheet-actions{display:flex;gap:10px;margin-top:20px;padding-top:14px;border-top:0.5px solid var(--border);}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface-lowest);color:var(--text);border:1px solid var(--amber);padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+
+.footer{padding:12px 28px;border-top:1px solid var(--border);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap;}
+.footer-left{display:flex;align-items:center;gap:18px;font-size:11px;color:var(--faint);}
+.footer-left span{display:flex;align-items:center;gap:5px;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;}
+.footer-right{font-size:11px;color:var(--faint);}
+
+@media(max-width:1440px){.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.stat-grid-5{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:1100px){.charts-grid,.bottom-grid{grid-template-columns:1fr;}.pulse-bar{grid-template-columns:1fr 1fr;gap:14px;}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:var(--shadow-lg);}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .sidebar-toggle{display:none;}
+  .mobile-menu-btn{display:flex;}
+  .main{margin-left:0;}
+  .topbar{padding:0 14px;gap:10px;}
+  .search-bar{display:none;}
+  .user-name,.user-role,.user-chevron{display:none;}
+}
+">
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#adc8f5;--navy-mid:#d5e3ff;--navy-light:#8aa4cf;--navy-pale:rgba(173,200,245,0.14);
+  --amber:#fea619;--amber-dark:#ffb95f;--amber-pale:rgba(254,166,25,0.16);--amber-text:#2a1700;
+  --green:#7ffc97;--green-pale:#004319;--green-dark:#7ffc97;
+  --red:#ffdad6;--red-pale:#93000a;
+  --blue:#adc8f5;--blue-pale:rgba(173,200,245,0.14);--blue-dark:#d5e3ff;
+  --purple:#d0bcff;--purple-pale:rgba(208,188,255,0.15);
+  --teal:#6ff7d9;--teal-pale:rgba(111,247,217,0.14);
+  --surface:#001c3b;--surface-lowest:#00152d;--surface-low:#022448;--surface-mid:#1e3a5f;--white:#022448;
+  --border:#2d486d;--border-subtle:rgba(138,164,207,0.18);
+  --text:#f1f0f4;--muted:#c4c6cf;--faint:#8aa4cf;
+  --r:10px;--r-md:14px;--r-lg:20px;--r-full:9999px;
+  --sidebar-w:240px;--sidebar-collapsed:64px;
+  --tr:0.22s cubic-bezier(.4,0,.2,1);
+  --shadow-sm:0 2px 8px rgba(0,12,28,0.28);
+  --shadow-md:0 6px 20px rgba(0,12,28,0.38);
+  --shadow-lg:0 14px 36px rgba(0,12,28,0.52);
+}
+
+body{
+  font-family:'Atkinson Hyperlegible Next',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:linear-gradient(135deg,#001c3b 0%,#022448 52%,#1e3a5f 100%);
+  color:var(--text);
+  display:flex;
+  height:1024px;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;}
+
+/* ══════════════════════════════════════════════════════════
+   CANONICAL UNIFIED SIDEBAR NAVIGATION
+══════════════════════════════════════════════════════════ */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--surface-lowest);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  z-index:50;
+  transition:width var(--tr),transform var(--tr);
+  overflow:hidden;
+}
+.sidebar.collapsed{width:var(--sidebar-collapsed);}
+
+.sidebar-brand{
+  padding:0 16px;
+  border-bottom:0.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+  height:60px;
+}
+.brand-icon{
+  width:34px;
+  height:34px;
+  background:var(--amber);
+  border-radius:var(--r);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 2px 6px rgba(2,36,72,0.25);
+}
+.brand-icon span{font-size:16px;font-weight:700;color:var(--amber-text);}
+.brand-text{
+  overflow:hidden;
+  transition:opacity var(--tr),width var(--tr);
+  white-space:nowrap;
+}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none;}
+.brand-name{
+  font-size:19px;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing:-0.02em;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.brand-name em{color:var(--amber);font-style:normal;}
+.portal-badge{
+  font-size:9px;
+  font-weight:700;
+  padding:2px 6px;
+  background:var(--amber-pale);
+  color:var(--amber-dark);
+  border:1px solid rgba(254,166,25,0.35);
+  border-radius:4px;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+.brand-sub{
+  font-size:11px;
+  color:var(--faint);
+  font-weight:500;
+  margin-top:1px;
+}
+
+.sidebar-nav{
+  flex:1;
+  padding:12px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+.sidebar-nav::-webkit-scrollbar{width:4px;}
+.sidebar-nav::-webkit-scrollbar-thumb{background:#d5d7de;border-radius:10px;}
+
+.nav-section-title{
+  font-size:10px;
+  font-weight:700;
+  color:var(--faint);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  padding:12px 10px 4px;
+  white-space:nowrap;
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-section-title{
+  opacity:0;
+  height:0;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+}
+
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 10px;
+  border-radius:var(--r);
+  font-size:13px;
+  font-weight:500;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all 0.12s;
+  white-space:nowrap;
+  position:relative;
+  border:none;
+  background:transparent;
+  width:100%;
+  text-align:left;
+}
+.nav-link i{
+  font-size:18px;
+  flex-shrink:0;
+  color:var(--faint);
+  transition:color 0.12s;
+}
+.nav-link .nl{
+  flex:1;
+  text-align:left;
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none;}
+.nav-link:hover{background:var(--surface-mid);color:var(--text);}
+.nav-link:hover i{color:var(--navy);}
+.nav-link.active{
+  background:var(--surface-mid);
+  color:var(--navy);
+  font-weight:600;
+}
+.nav-link.active i{color:var(--navy);}
+.nav-link.active::after{
+  content:'';
+  position:absolute;
+  right:0;
+  top:18%;
+  bottom:18%;
+  width:3px;
+  background:var(--navy);
+  border-radius:3px 0 0 3px;
+}
+.nav-pill-badge{
+  font-size:10px;
+  font-weight:700;
+  padding:2px 6px;
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--muted);
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-pill-badge{opacity:0;}
+.nav-pill-badge.alert{background:var(--red-pale);color:var(--red);}
+.nav-pill-badge.amber{background:var(--amber-pale);color:var(--amber-dark);}
+
+.sidebar.collapsed .nav-link::before{
+  content:attr(data-label);
+  position:absolute;
+  left:calc(var(--sidebar-collapsed) + 6px);
+  background:var(--surface-lowest);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:6px 12px;
+  border-radius:var(--r);
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.15s;
+  z-index:200;
+  box-shadow:var(--shadow-md);
+}
+.sidebar.collapsed .nav-link:hover::before{opacity:1;}
+
+.sidebar-bottom{
+  padding:12px 10px;
+  border-top:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex-shrink:0;
+  background:var(--surface-lowest);
+}
+.start-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 12px;
+  background:var(--amber);
+  color:var(--amber-text);
+  border:none;
+  border-radius:var(--r-md);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:hidden;
+  transition:all var(--tr);
+  width:100%;
+  box-shadow:0 2px 6px rgba(2,36,72,0.18);
+}
+.start-btn i{font-size:17px;flex-shrink:0;}
+.start-btn .sb-text{transition:opacity var(--tr);}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden;}
+.start-btn:hover{background:var(--amber-dark);transform:translateY(-1px);}
+
+.school-meta-pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  background:var(--surface-low);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+}
+.school-meta-pill i{font-size:15px;color:var(--navy);flex-shrink:0;}
+.school-meta-text{overflow:hidden;text-overflow:ellipsis;}
+.sidebar.collapsed .school-meta-pill{display:none;}
+
+.sidebar-toggle{
+  position:fixed;
+  top:16px;
+  left:calc(var(--sidebar-w) - 14px);
+  z-index:60;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--surface-low);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:left var(--tr);
+  color:var(--muted);
+  font-size:16px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.12);
+}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px);}
+.sidebar-toggle:hover{background:var(--surface-mid);color:var(--text);}
+
+/* ══════════════════════════════════════════════════════════
+   CANONICAL UNIFIED TOP HEADER
+══════════════════════════════════════════════════════════ */
+.main{
+  margin-left:var(--sidebar-w);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  max-height:1024px;
+  overflow:hidden;
+  transition:margin-left var(--tr);
+}
+.main.collapsed{margin-left:var(--sidebar-collapsed);}
+
+.topbar{
+  background:var(--surface-lowest);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;
+  height:60px;
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-shrink:0;
+  z-index:40;
+  position:relative;
+}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.mobile-menu-btn{
+  display:none;
+  width:34px;
+  height:34px;
+  border-radius:var(--r);
+  border:0.5px solid var(--border);
+  background:var(--surface);
+  color:var(--navy);
+  font-size:19px;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+}
+.topbar-title-wrap{display:flex;flex-direction:column;}
+.topbar-title{
+  font-size:16px;
+  font-weight:700;
+  color:var(--navy);
+  letter-spacing:-0.01em;
+}
+.topbar-sub{font-size:11px;color:var(--faint);}
+
+.search-bar{
+  flex:1;
+  max-width:440px;
+  position:relative;
+  margin-left:12px;
+}
+.search-bar i{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--faint);
+  font-size:16px;
+}
+.search-bar input{
+  width:100%;
+  padding:8px 36px 8px 36px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:13px;
+  background:var(--surface-low);
+  color:var(--text);
+  outline:none;
+  transition:all 0.15s;
+}
+.search-bar input:focus{
+  border-color:var(--navy);
+  background:var(--surface-mid);
+  box-shadow:0 0 0 3px rgba(2,36,72,0.06);
+}
+.search-bar input::placeholder{color:var(--faint);}
+.search-shortcut{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:10px;
+  font-weight:600;
+  color:var(--faint);
+  background:var(--surface-lowest);
+  border:0.5px solid var(--border);
+  border-radius:4px;
+  padding:1px 5px;
+}
+
+.topbar-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.topbar-chip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:600;
+  background:var(--navy-pale);
+  color:var(--navy);
+}
+.topbar-chip i{font-size:14px;}
+
+.topbar-icon{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-size:17px;
+  cursor:pointer;
+  background:var(--surface-low);
+  position:relative;
+  transition:all 0.12s;
+}
+.topbar-icon:hover{background:var(--surface-mid);color:var(--text);}
+.notif-badge-pill{
+  position:absolute;
+  top:-2px;
+  right:-2px;
+  background:var(--amber);
+  color:var(--amber-text);
+  font-size:9px;
+  font-weight:700;
+  min-width:16px;
+  height:16px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 3px;
+}
+
+.topbar-user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 6px 4px 12px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  cursor:pointer;
+  background:var(--surface-low);
+  transition:all 0.12s;
+}
+.topbar-user:hover{background:var(--surface-mid);border-color:var(--navy);}
+.user-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.2;}
+.user-role{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.04em;}
+.user-avatar{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--amber);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+  color:var(--amber-text);
+  box-shadow:0 2px 4px rgba(2,36,72,0.2);
+}
+.user-chevron{font-size:14px;color:var(--faint);transition:transform 0.15s;}
+
+/* Dropdowns */
+.notif-dropdown,.profile-dropdown{
+  display:none;
+  position:absolute;
+  top:65px;
+  background:var(--white);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);
+  z-index:90;
+  overflow:hidden;
+}
+.notif-dropdown.open,.profile-dropdown.open{display:block;}
+.notif-dropdown{right:160px;width:360px;}
+.profile-dropdown{right:28px;width:260px;}
+
+.notif-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 16px;
+  border-bottom:0.5px solid var(--border);
+}
+.notif-title{font-size:12px;font-weight:700;color:var(--navy);}
+.notif-mark-read{font-size:11px;color:var(--blue);font-weight:600;cursor:pointer;}
+.notif-list{max-height:320px;overflow-y:auto;}
+.notif-item{display:flex;gap:11px;padding:12px 16px;border-bottom:0.5px solid var(--border-subtle);cursor:pointer;}
+.notif-item:hover{background:var(--surface);}
+.notif-item.unread{background:rgba(173,200,245,0.08);}
+.notif-item-icon{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.notif-item-title{font-size:12px;font-weight:600;color:var(--text);line-height:1.4;}
+.notif-item-time{font-size:10.5px;color:var(--faint);margin-top:3px;}
+
+.pdrop-header{padding:16px;border-bottom:1px solid var(--border);background:var(--surface-lowest);}
 .pdrop-name{font-size:13px;font-weight:700;color:var(--navy);}
 .pdrop-email{font-size:11px;color:var(--faint);margin-top:3px;}
 .pdrop-school{font-size:11px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:5px;}
@@ -561,8 +1401,8 @@ button,input,select,textarea{font-family:inherit;}
   justify-content:center;
   gap:7px;
   padding:9px 16px;
-  background:var(--navy);
-  color:#fff;
+  background:var(--amber);
+  color:var(--amber-text);
   border:none;
   border-radius:var(--r-md);
   font-size:13px;
@@ -571,14 +1411,14 @@ button,input,select,textarea{font-family:inherit;}
   transition:all 0.15s;
   box-shadow:0 2px 6px rgba(2,36,72,0.18);
 }
-.btn-navy:hover{background:var(--navy-mid);transform:translateY(-1px);}
+.btn-navy:hover{background:var(--amber-dark);transform:translateY(-1px);}
 .btn-outline{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:7px;
   padding:9px 16px;
-  background:var(--white);
+  background:var(--surface-lowest);
   color:var(--navy);
   border:0.5px solid var(--border);
   border-radius:var(--r-md);
@@ -587,17 +1427,18 @@ button,input,select,textarea{font-family:inherit;}
   cursor:pointer;
   transition:all 0.15s;
 }
-.btn-outline:hover{background:var(--surface);border-color:rgba(0,0,0,0.18);}
+.btn-outline:hover{background:var(--surface-mid);border-color:var(--navy);}
 
 /* Operational Status Strip */
 .pulse-bar{
-  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+  background:var(--surface-lowest);
+  border:1px solid var(--border);
   border-radius:var(--r-lg);
   padding:14px 20px;
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:16px;
-  color:#fff;
+  color:var(--text);
   box-shadow:0 4px 14px rgba(2,36,72,0.15);
 }
 .pulse-item{display:flex;align-items:center;gap:12px;border-right:0.5px solid rgba(255,255,255,0.15);padding-right:12px;}
@@ -605,7 +1446,7 @@ button,input,select,textarea{font-family:inherit;}
 .pulse-icon{width:36px;height:36px;border-radius:var(--r);background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--amber);flex-shrink:0;}
 .pulse-info{display:flex;flex-direction:column;}
 .pulse-label{font-size:11px;color:var(--navy-light);text-transform:uppercase;letter-spacing:0.04em;}
-.pulse-val{font-size:15px;font-weight:700;color:#fff;}
+.pulse-val{font-size:15px;font-weight:700;color:var(--text);}
 .pulse-val small{font-size:11px;font-weight:500;opacity:0.8;}
 
 /* Stat Card Grid (6 Cards on Dashboard, 5 on sub-views) */
@@ -626,7 +1467,7 @@ button,input,select,textarea{font-family:inherit;}
   cursor:pointer;
 }
 .stat-card:hover{border-color:rgba(0,0,0,0.18);transform:translateY(-2px);box-shadow:var(--shadow-md);}
-.stat-card.priority{border:1.5px solid var(--amber);background:#fffdf7;}
+.stat-card.priority{border:1.5px solid var(--amber);background:rgba(254,166,25,0.08);}
 
 .stat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:6px;}
 .stat-icon-wrap{width:42px;height:42px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
@@ -639,7 +1480,7 @@ button,input,select,textarea{font-family:inherit;}
 
 .mini-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--surface);color:var(--muted);white-space:nowrap;}
 .mini-badge.amber{background:var(--amber);color:var(--amber-text);}
-.mini-badge.red{background:var(--red);color:#fff;}
+.mini-badge.red{background:var(--red-pale);color:var(--red);}
 .stat-lbl{font-size:11px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
 .stat-lbl.amber{color:var(--amber-dark);}
 .stat-value{font-size:27px;font-weight:700;color:var(--navy);line-height:1.1;letter-spacing:-0.02em;}
@@ -674,7 +1515,7 @@ button,input,select,textarea{font-family:inherit;}
   flex-shrink:0;
   position:relative;
 }
-.donut::after{content:'';position:absolute;width:104px;height:104px;border-radius:50%;background:var(--white);}
+.donut::after{content:'';position:absolute;width:104px;height:104px;border-radius:50%;background:var(--surface-low);}
 .donut-inner{position:relative;z-index:1;text-align:center;}
 .donut-inner strong{display:block;font-size:24px;color:var(--navy);line-height:1;}
 .donut-inner span{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
@@ -691,7 +1532,7 @@ button,input,select,textarea{font-family:inherit;}
 .chart-filters{display:flex;gap:6px;flex-wrap:wrap;}
 .chart-filter{padding:5px 11px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;}
 .chart-filter:hover{border-color:var(--navy);color:var(--navy);}
-.chart-filter.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.chart-filter.active{background:var(--amber);color:var(--amber-text);border-color:var(--amber);}
 .grade-bars{display:flex;flex-direction:column;gap:12px;}
 .grade-row{display:grid;grid-template-columns:72px 1fr 62px;align-items:center;gap:10px;}
 .grade-row-label{font-size:11.5px;font-weight:600;color:var(--muted);}
@@ -706,9 +1547,9 @@ button,input,select,textarea{font-family:inherit;}
 .filter-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .pill{padding:6px 13px;border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--muted);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;}
 .pill:hover{border-color:var(--navy);color:var(--navy);}
-.pill.active{background:var(--navy);color:#fff;border-color:var(--navy);}
-.pill .count{font-size:10px;padding:1px 6px;border-radius:10px;background:rgba(0,0,0,0.06);}
-.pill.active .count{background:rgba(255,255,255,0.25);}
+.pill.active{background:var(--amber);color:var(--amber-text);border-color:var(--amber);}
+.pill .count{font-size:10px;padding:1px 6px;border-radius:10px;background:rgba(255,255,255,0.1);}
+.pill.active .count{background:rgba(0,0,0,0.16);}
 .table-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
 .table-search{position:relative;}
 .table-search i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);}
@@ -718,11 +1559,11 @@ button,input,select,textarea{font-family:inherit;}
 
 .responsive-table-wrap{overflow-x:auto;width:100%;}
 table{width:100%;border-collapse:collapse;text-align:left;}
-thead tr{background:var(--surface);border-bottom:0.5px solid var(--border);}
+thead tr{background:var(--surface-lowest);border-bottom:1px solid var(--border);}
 th{padding:11px 18px;font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;}
 tbody tr{border-bottom:0.5px solid var(--border);transition:background 0.12s;cursor:pointer;}
 tbody tr:last-child{border-bottom:none;}
-tbody tr:hover{background:#fafafc;}
+tbody tr:hover{background:var(--surface-mid);}
 td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
 .student-cell{display:flex;align-items:center;gap:10px;}
@@ -733,7 +1574,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 .grade-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--r);background:var(--navy-pale);color:var(--navy);}
 
 .status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
-.status-pill.pending{background:var(--amber-pale);color:var(--amber-text);}
+.status-pill.pending{background:var(--amber-pale);color:var(--amber-dark);}
 .status-pill.approved,.status-pill.active{background:var(--green-pale);color:var(--green-dark);}
 .status-pill.incomplete,.status-pill.inactive{background:var(--red-pale);color:var(--red);}
 .status-pill i{font-size:13px;}
@@ -741,12 +1582,12 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 .act-btn{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
 .act-btn:hover{background:var(--navy-pale);color:var(--navy);}
 
-.table-footer{padding:11px 18px;border-top:0.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;}
+.table-footer{padding:11px 18px;border-top:1px solid var(--border);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;}
 .page-info{color:var(--faint);}
 .page-btns{display:flex;gap:4px;flex-wrap:wrap;}
 .page-btn{min-width:28px;height:28px;padding:0 7px;border-radius:var(--r);border:0.5px solid var(--border);background:var(--white);font-size:11px;font-weight:600;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;}
 .page-btn:hover:not(:disabled){background:var(--navy-pale);color:var(--navy);border-color:var(--navy);}
-.page-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.page-btn.active{background:var(--amber);color:var(--amber-text);border-color:var(--amber);}
 .page-btn:disabled{opacity:0.4;cursor:not-allowed;}
 
 .bottom-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;}
@@ -770,7 +1611,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 .drawer-overlay.open{display:flex;}
 .drawer{width:480px;max-width:94vw;background:var(--white);height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,0.16);overflow:hidden;transform:translateX(100%);transition:transform 0.26s cubic-bezier(.4,0,.2,1);}
 .drawer-overlay.open .drawer{transform:translateX(0);}
-.drawer-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:24px;color:#fff;position:relative;flex-shrink:0;}
+.drawer-hero{background:var(--surface-lowest);border-bottom:1px solid var(--border);padding:24px;color:var(--text);position:relative;flex-shrink:0;}
 .drawer-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
 .drawer-close:hover{background:rgba(255,255,255,0.3);}
 .drawer-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;border:3px solid rgba(255,255,255,0.35);margin-bottom:12px;}
@@ -793,7 +1634,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 /* Modal Overlay */
 .overlay{display:none;position:fixed;inset:0;background:rgba(2,36,72,0.42);z-index:400;align-items:center;justify-content:center;padding:20px;}
 .overlay.open{display:flex;}
-.sheet{background:var(--white);border-radius:var(--r-lg);width:520px;max-width:100%;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg);}
+.sheet{background:var(--white);border-radius:var(--r-lg);width:520px;max-width:100%;max-height:921px;overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg);}
 .sheet.wide{width:760px;}
 .sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:0.5px solid var(--border);}
 .sheet-title{font-size:17px;font-weight:700;color:var(--navy);}
@@ -805,10 +1646,10 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 .sheet-actions{display:flex;gap:10px;margin-top:20px;padding-top:14px;border-top:0.5px solid var(--border);}
 
 /* Toast */
-.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);pointer-events:none;}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface-lowest);color:var(--text);border:1px solid var(--amber);padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);pointer-events:none;}
 .toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
 
-.footer{padding:12px 28px;border-top:0.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap;}
+.footer{padding:12px 28px;border-top:1px solid var(--border);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap;}
 .footer-left{display:flex;align-items:center;gap:18px;font-size:11px;color:var(--faint);}
 .footer-left span{display:flex;align-items:center;gap:5px;}
 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;}
@@ -842,17 +1683,17 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .mark-chip{font-size:15px;font-weight:700;}
   .att-toggle{display:inline-flex;gap:3px;padding:3px;background:var(--surface);border-radius:var(--r-full);}
   .att-toggle button{border:none;background:transparent;color:var(--faint);font-size:11px;font-weight:700;padding:4px 9px;border-radius:var(--r-full);cursor:pointer;white-space:nowrap;}
-  .att-toggle button.present.active{background:var(--green);color:#fff;}
+  .att-toggle button.present.active{background:var(--green-pale);color:var(--green);}
   .att-toggle button.late.active{background:var(--amber);color:var(--amber-text);}
-  .att-toggle button.absent.active{background:var(--red);color:#fff;}
+  .att-toggle button.absent.active{background:var(--red-pale);color:var(--red);}
   .note-item{padding:13px 15px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);cursor:pointer;transition:all .12s;}
   .note-item:hover{border-color:rgba(0,0,0,.2);transform:translateY(-1px);}
   .notice-item{display:flex;gap:12px;padding:14px 16px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);cursor:pointer;}
-  .notice-item.unread{border-left:3px solid var(--amber);background:#fffdf7;}
+  .notice-item.unread{border-left:3px solid var(--amber);background:rgba(254,166,25,0.08);}
   .notice-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--navy-pale);color:var(--navy);}
   .tch-msg-item{display:grid;grid-template-columns:minmax(190px,0.9fr) minmax(230px,1.5fr) auto;gap:16px;align-items:center;padding:15px 17px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);transition:all .12s;}
   .tch-msg-item:hover{border-color:rgba(0,0,0,.2);box-shadow:var(--shadow-sm);}
-  .tch-msg-item.unread{border-left:3px solid var(--blue);background:#f8fbff;}
+  .tch-msg-item.unread{border-left:3px solid var(--navy);background:rgba(173,200,245,0.08);}
   .tch-msg-person{display:flex;align-items:center;gap:11px;min-width:0;}
   .tch-msg-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:var(--navy-pale);color:var(--navy);}
   .tch-msg-avatar.group{background:var(--amber-pale);color:var(--amber-text);}
@@ -865,7 +1706,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .tch-msg-side{display:flex;align-items:center;gap:8px;justify-content:flex-end;}
   @media(max-width:1000px){.tch-msg-item{grid-template-columns:1fr auto;}.tch-msg-preview{grid-column:1 / -1;grid-row:2;}.tch-msg-side{grid-column:2;grid-row:1;}}
   @media(max-width:620px){.tch-msg-item{grid-template-columns:1fr;gap:10px;}.tch-msg-side{grid-column:1;grid-row:3;justify-content:flex-start;}.tch-msg-preview{grid-column:1;grid-row:2;}}
-  .session-card{border:0.5px solid var(--border);border-radius:var(--r-lg);padding:18px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;display:flex;flex-direction:column;gap:10px;}
+  .session-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;background:var(--surface-lowest);color:var(--text);display:flex;flex-direction:column;gap:10px;}
   .session-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-light);}
   .session-name{font-size:16px;font-weight:700;}
   .session-time{font-size:12px;color:var(--navy-light);display:flex;align-items:center;gap:6px;}
@@ -901,7 +1742,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .prog-trend{font-size:10.5px;display:flex;align-items:center;gap:3px;margin-top:4px;color:var(--faint);}
   .prog-trend.up{color:var(--green);}
   .prog-trend.down{color:var(--red);}
-  .att-action-bar{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--r-lg);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(2,36,72,0.18);}
+  .att-action-bar{background:var(--surface-lowest);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(2,36,72,0.18);}
   .att-bulk-side{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
   .att-bulk-label{font-size:11px;font-weight:700;color:var(--navy-light);text-transform:uppercase;letter-spacing:0.06em;}
   .bulk-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--r);font-size:11px;font-weight:700;cursor:pointer;border:none;transition:all 0.15s;text-transform:uppercase;letter-spacing:0.03em;}
@@ -925,10 +1766,10 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .att-prog-pct{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;min-width:34px;text-align:right;}
   .att-roster{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
   .att-roster table{width:100%;border-collapse:collapse;}
-  .att-roster thead tr{background:var(--surface);border-bottom:0.5px solid var(--border);}
+  .att-roster thead tr{background:var(--surface-lowest);border-bottom:0.5px solid var(--border);}
   .att-row{border-bottom:0.5px solid var(--border);transition:background 0.12s;}
   .att-row:last-child{border-bottom:none;}
-  .att-row:hover{background:#fbfbfe;}
+  .att-row:hover{background:var(--surface-mid);}
   .att-row.row-present{border-left:3px solid var(--green);}
   .att-row.row-late{border-left:3px solid var(--amber);}
   .att-row.row-absent{border-left:3px solid var(--red);}
@@ -938,16 +1779,16 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .seg-ctrl{display:inline-flex;background:var(--surface);border-radius:var(--r-md);padding:3px;gap:2px;border:0.5px solid var(--border);}
   .seg-btn{padding:7px 15px;border-radius:var(--r);font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);user-select:none;text-transform:uppercase;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:4px;background:transparent;border:none;}
   .seg-btn:hover{background:rgba(0,0,0,0.05);color:var(--text);}
-  .seg-btn.sel-present{background:var(--green);color:#fff;}
+  .seg-btn.sel-present{background:var(--green-pale);color:var(--green);}
   .seg-btn.sel-late{background:var(--amber);color:var(--amber-text);}
-  .seg-btn.sel-absent{background:var(--red);color:#fff;}
+  .seg-btn.sel-absent{background:var(--red-pale);color:var(--red);}
   .seg-btn i{font-size:13px;}
   .last-record{font-size:10.5px;font-weight:600;padding:4px 10px;border-radius:var(--r-full);white-space:nowrap;}
   .last-record.present{background:var(--green-pale);color:var(--green-dark);}
   .last-record.late{background:var(--amber-pale);color:var(--amber-text);}
   .last-record.absent{background:var(--red-pale);color:var(--red);}
   .last-record.none{background:var(--surface);color:var(--faint);}
-  .att-footer-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:0.5px solid var(--border);padding:13px 28px;background:var(--white);flex-shrink:0;flex-wrap:wrap;}
+  .att-footer-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding:13px 28px;background:var(--surface-lowest);flex-shrink:0;flex-wrap:wrap;}
   .att-footer-left{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--faint);}
   .att-back-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;}
   .att-back-btn:hover{color:var(--navy);}
@@ -955,7 +1796,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .att-footer-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .att-draft-btn{padding:9px 18px;border-radius:var(--r);border:1.5px solid var(--navy);background:transparent;color:var(--navy);font-size:12.5px;font-weight:600;cursor:pointer;}
   .att-draft-btn:hover{background:var(--navy-pale);}
-  .att-submit-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:var(--r);border:none;background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(2,36,72,0.2);}
+  .att-submit-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:var(--r);border:none;background:var(--amber);color:var(--amber-text);font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(2,36,72,0.2);}
   .att-submit-btn:hover{background:var(--navy-mid);}
   .score-box{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border-radius:var(--r-md);}
   .score-big{font-size:25px;font-weight:700;color:var(--faint);line-height:1;}
@@ -967,14 +1808,14 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .sms-banner-title{font-size:12.5px;font-weight:700;color:var(--blue-dark);}
   .sms-banner-sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;}
   .toggle-wrap{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;}
-  .toggle{width:38px;height:21px;border-radius:var(--r-full);background:#c9cdd4;position:relative;flex-shrink:0;transition:background 0.18s;}
+  .toggle{width:38px;height:21px;border-radius:var(--r-full);background:var(--surface-mid);border:1px solid var(--border);position:relative;flex-shrink:0;transition:background 0.18s;}
   .toggle::after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform 0.18s;box-shadow:0 1px 3px rgba(0,0,0,0.2);}
   .toggle.on{background:var(--green);}
   .toggle.on::after{transform:translateX(17px);}
   .toggle-label{font-size:11.5px;font-weight:600;color:var(--muted);}
   .btn-ghost{padding:9px 16px;border:0.5px solid var(--border);border-radius:var(--r-md);background:var(--white);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;}
   .btn-ghost:hover{background:var(--surface);}
-  .btn-submit{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border:none;border-radius:var(--r-md);background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;}
+  .btn-submit{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border:none;border-radius:var(--r-md);background:var(--amber);color:var(--amber-text);font-size:12.5px;font-weight:700;cursor:pointer;}
   .btn-submit:hover{background:var(--navy-mid);}
   .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
   .guide-tile{background:var(--white);border:0.5px solid var(--border);border-radius:var(--r-md);padding:14px;box-shadow:var(--shadow-sm);}
@@ -1000,7 +1841,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .aud-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);background:var(--purple-pale);color:var(--purple);}
   .aud-grade-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
   .aud-grade-chip{padding:5px 10px;border-radius:var(--r-full);border:1px solid var(--border);background:var(--white);color:var(--muted);font-size:10.5px;font-weight:700;cursor:pointer;}
-  .aud-grade-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .aud-grade-chip.active{background:var(--amber);border-color:var(--amber);color:var(--amber-text);}
   .aud-class-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;}
   .aud-class-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r);background:var(--surface);cursor:pointer;}
   .aud-class-item:hover{background:var(--navy-pale);}
@@ -1010,7 +1851,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .aud-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:0.5px solid var(--border);}
   .aud-foot-count{font-size:11px;font-weight:700;color:var(--navy);}
   .aud-foot-sel{padding:5px 11px;border:0.5px solid var(--border);border-radius:var(--r);background:var(--white);color:var(--blue);font-size:10.5px;font-weight:700;cursor:pointer;}
-  .reach-card{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--r-lg);padding:15px;color:#fff;margin-top:14px;}
+  .reach-card{background:var(--surface-lowest);border:1px solid var(--border);border-radius:var(--r-lg);padding:15px;color:var(--text);margin-top:14px;}
   .reach-head{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;}
   .reach-head i{font-size:17px;color:var(--amber);}
   .reach-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
@@ -1020,7 +1861,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .reach-bar{height:6px;border-radius:var(--r-full);background:rgba(255,255,255,0.18);margin-top:13px;overflow:hidden;}
   .reach-bar span{display:block;height:100%;background:var(--amber);border-radius:var(--r-full);}
   .reach-quote{font-size:11px;color:var(--navy-light);line-height:1.5;margin-top:10px;font-style:italic;}
-  .ann-send-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:0.5px solid var(--border);background:var(--white);padding:12px 28px;flex-shrink:0;flex-wrap:wrap;}
+  .ann-send-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--border);background:var(--surface-lowest);padding:12px 28px;flex-shrink:0;flex-wrap:wrap;}
   .ann-send-preview{display:flex;align-items:center;gap:12px;flex:1;min-width:260px;flex-wrap:wrap;}
   .ann-preview-box{max-width:360px;padding:8px 12px;background:var(--surface);border-radius:var(--r);font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .ann-preview-box strong{color:var(--navy);}
@@ -1034,15 +1875,15 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .grade-chip-row{display:flex;gap:7px;flex-wrap:wrap;}
   .grade-chip{padding:6px 12px;border:1px solid var(--border);border-radius:var(--r-full);background:var(--white);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;}
   .grade-chip:hover{border-color:var(--navy);color:var(--navy);}
-  .grade-chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .grade-chip.active{background:var(--amber);border-color:var(--amber);color:var(--amber-text);}
   .stu-mini-pagination{display:flex;gap:4px;flex-wrap:wrap;align-items:center;}
   .stu-mini-btn{min-width:28px;height:28px;padding:0 7px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);color:var(--muted);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;}
   .stu-mini-btn:hover:not(:disabled){border-color:var(--navy);color:var(--navy);}
-  .stu-mini-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .stu-mini-btn.active{background:var(--amber);border-color:var(--amber);color:var(--amber-text);}
   .stu-mini-btn:disabled{opacity:.4;cursor:not-allowed;}
   .stu-page-btn{min-width:28px;height:28px;padding:0 7px;border:0.5px solid var(--border);border-radius:var(--r);background:var(--white);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
   .stu-page-btn:hover:not(:disabled){background:var(--navy-pale);color:var(--navy);}
-  .stu-page-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .stu-page-btn.active{background:var(--amber);color:var(--amber-text);border-color:var(--amber);}
   .stu-page-btn:disabled{opacity:0.4;cursor:not-allowed;}
   .stu-att-wrap{display:flex;flex-direction:column;gap:4px;min-width:76px;}
   .stu-att-fill{height:100%;border-radius:var(--r-full);}
@@ -1074,7 +1915,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
     .pr-grid,.hp-grid,.hp-faq-grid{grid-template-columns:1fr;}
   }
   .pr-hero{display:flex;align-items:center;gap:18px;}
-  .pr-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;box-shadow:var(--shadow-md);}
+  .pr-avatar{width:72px;height:72px;border-radius:50%;background:var(--amber);color:var(--amber-text);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;box-shadow:var(--shadow-md);}
   .pr-name{font-size:20px;font-weight:700;color:var(--navy);}
   .pr-sub{font-size:12px;color:var(--muted);margin-top:4px;}
   .pr-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
@@ -1109,7 +1950,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   .hp-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px;}
   .hp-status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
   .target-preview{margin-top:6px;padding:8px 10px;border-radius:var(--r);background:var(--navy-pale);color:var(--navy);font-size:11px;line-height:1.5;}
-  .scope-note{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:var(--r);background:var(--amber-pale);color:var(--amber-text);font-size:11.5px;line-height:1.5;margin-bottom:14px;}
+  .scope-note{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:var(--r);background:var(--amber-pale);color:var(--amber-dark);font-size:11.5px;line-height:1.5;margin-bottom:14px;}
   .scope-note i{font-size:16px;flex-shrink:0;margin-top:1px;}
 </style>
 
@@ -1125,24 +1966,24 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   </div>
   <nav class="sidebar-nav">
     <div class="nav-section-title">Main</div>
-    <button class="nav-link active" data-label="Dashboard" data-view="dashboard" onclick="switchMainView('dashboard', this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span class="nl">Dashboard</span></button>
-    <button class="nav-link" data-label="My Classes" data-view="classes" onclick="switchMainView('classes', this)"><i class="ti ti-school" aria-hidden="true"></i><span class="nl">My Classes</span><span class="nav-pill-badge">5</span></button>
-    <button class="nav-link" data-label="Students" data-view="students" onclick="switchMainView('students', this)"><i class="ti ti-users" aria-hidden="true"></i><span class="nl">Students</span><span class="nav-pill-badge">142</span></button>
-    <button class="nav-link" data-label="Attendance" data-view="attendance" onclick="switchMainView('attendance', this)"><i class="ti ti-calendar-check" aria-hidden="true"></i><span class="nl">Attendance</span><span class="nav-pill-badge amber">2 Due</span></button>
-    <button class="nav-link" data-label="Marks" data-view="marks" onclick="switchMainView('marks', this)"><i class="ti ti-star" aria-hidden="true"></i><span class="nl">Marks</span></button>
+    <button class="nav-link active" data-label="Dashboard" data-view="dashboard" onclick="switchMainView(&#39;dashboard&#39;, this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i><span class="nl">Dashboard</span></button>
+    <button class="nav-link" data-label="My Classes" data-view="classes" onclick="switchMainView(&#39;classes&#39;, this)"><i class="ti ti-school" aria-hidden="true"></i><span class="nl">My Classes</span><span class="nav-pill-badge">5</span></button>
+    <button class="nav-link" data-label="Students" data-view="students" onclick="switchMainView(&#39;students&#39;, this)"><i class="ti ti-users" aria-hidden="true"></i><span class="nl">Students</span><span class="nav-pill-badge">142</span></button>
+    <button class="nav-link" data-label="Attendance" data-view="attendance" onclick="switchMainView(&#39;attendance&#39;, this)"><i class="ti ti-calendar-check" aria-hidden="true"></i><span class="nl">Attendance</span><span class="nav-pill-badge amber">2 Due</span></button>
+    <button class="nav-link" data-label="Marks" data-view="marks" onclick="switchMainView(&#39;marks&#39;, this)"><i class="ti ti-star" aria-hidden="true"></i><span class="nl">Marks</span></button>
 
     <div class="nav-section-title">Teaching</div>
-    <button class="nav-link" data-label="Class Notes" data-view="notes" onclick="switchMainView('notes', this)"><i class="ti ti-notes" aria-hidden="true"></i><span class="nl">Class Notes</span></button>
-    <button class="nav-link" data-label="Messages" data-view="messages" onclick="switchMainView('messages', this)"><i class="ti ti-message" aria-hidden="true"></i><span class="nl">Messages</span><span class="nav-pill-badge amber" id="sb-msg-badge">2</span></button>
-    <button class="nav-link" data-label="Announcements" data-view="announcements" onclick="switchMainView('announcements', this)"><i class="ti ti-speakerphone" aria-hidden="true"></i><span class="nl">Announcements</span></button>
+    <button class="nav-link" data-label="Class Notes" data-view="notes" onclick="switchMainView(&#39;notes&#39;, this)"><i class="ti ti-notes" aria-hidden="true"></i><span class="nl">Class Notes</span></button>
+    <button class="nav-link" data-label="Messages" data-view="messages" onclick="switchMainView(&#39;messages&#39;, this)"><i class="ti ti-message" aria-hidden="true"></i><span class="nl">Messages</span><span class="nav-pill-badge amber" id="sb-msg-badge">2</span></button>
+    <button class="nav-link" data-label="Announcements" data-view="announcements" onclick="switchMainView(&#39;announcements&#39;, this)"><i class="ti ti-speakerphone" aria-hidden="true"></i><span class="nl">Announcements</span></button>
 
     <div class="nav-section-title">Account</div>
-    <button class="nav-link" data-label="My Profile" data-view="profile" onclick="switchMainView('profile', this)"><i class="ti ti-user" aria-hidden="true"></i><span class="nl">My Profile</span></button>
-    <button class="nav-link" data-label="Help & Support" data-view="help" onclick="switchMainView('help', this)"><i class="ti ti-help-circle" aria-hidden="true"></i><span class="nl">Help &amp; Support</span></button>
+    <button class="nav-link" data-label="My Profile" data-view="profile" onclick="switchMainView(&#39;profile&#39;, this)"><i class="ti ti-user" aria-hidden="true"></i><span class="nl">My Profile</span></button>
+    <button class="nav-link" data-label="Help &amp; Support" data-view="help" onclick="switchMainView(&#39;help&#39;, this)"><i class="ti ti-help-circle" aria-hidden="true"></i><span class="nl">Help &amp; Support</span></button>
     <button class="nav-link" data-label="Logout" data-view="logout" onclick="handleLogout()"><i class="ti ti-logout" aria-hidden="true"></i><span class="nl">Logout</span></button>
   </nav>
   <div class="sidebar-bottom">
-    <button class="start-btn" onclick="switchMainView('attendance')"><i class="ti ti-player-play" aria-hidden="true"></i><span class="sb-text">Start Class</span></button>
+    <button class="start-btn" onclick="switchMainView(&#39;attendance&#39;)"><i class="ti ti-player-play" aria-hidden="true"></i><span class="sb-text">Start Class</span></button>
     <div class="school-meta-pill"><i class="ti ti-building" aria-hidden="true"></i><span class="school-meta-text">EMIS: 700231904 · Term 4</span></div>
   </div>
 </aside>
@@ -1164,8 +2005,8 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
     <div class="topbar-right">
       <div class="topbar-chip"><i class="ti ti-calendar" aria-hidden="true"></i><span>Term 4 · Week 6</span></div>
       <button class="btn-navy" style="padding:6px 12px;font-size:12px;" onclick="openSMSModal()"><i class="ti ti-send" aria-hidden="true"></i> Message Parents</button>
-      <div class="topbar-icon" id="notif-toggle-btn" title="Notifications" onclick="toggleNotifDropdown(event)"><i class="ti ti-bell" aria-hidden="true"></i><span class="notif-badge-pill" id="tb-notif-count">5</span></div>
-      <div class="topbar-icon" title="Help" onclick="switchMainView('help')"><i class="ti ti-help-circle" aria-hidden="true"></i></div>
+      <div class="topbar-icon" id="notif-toggle-btn" title="Notifications" onclick="toggleNotifDropdown(event)"><i class="ti ti-bell" aria-hidden="true"></i><span class="notif-badge-pill" id="tb-notif-count">3</span></div>
+      <div class="topbar-icon" title="Help" onclick="switchMainView(&#39;help&#39;)"><i class="ti ti-help-circle" aria-hidden="true"></i></div>
       <div class="topbar-user" id="profile-toggle-btn" onclick="toggleProfileDropdown(event)">
         <div><div class="user-name">Dr. Sipho Moyo</div><div class="user-role">Senior Educator</div></div>
         <div class="user-avatar">SM</div>
@@ -1173,11 +2014,11 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
       </div>
     </div>
     <div class="notif-dropdown" id="notif-dropdown">
-      <div class="notif-head"><span class="notif-title">Notifications (5 unread)</span><span class="notif-mark-read" onclick="markAllNotificationsRead()">Mark all read</span></div>
+      <div class="notif-head"><span class="notif-title">Notifications (3 unread)</span><span class="notif-mark-read" onclick="markAllNotificationsRead()">Mark all read</span></div>
       <div class="notif-list" id="notif-list">
-        <div class="notif-item unread" onclick="switchMainView('attendance')"><div class="notif-item-icon" style="background:var(--amber-pale);color:var(--amber-dark);"><i class="ti ti-clipboard-list"></i></div><div><div class="notif-item-title">2 attendance registers still open</div><div class="notif-item-time">8 minutes ago · Attendance</div></div></div>
-        <div class="notif-item unread" onclick="switchMainView('marks')"><div class="notif-item-icon" style="background:var(--blue-pale);color:var(--blue);"><i class="ti ti-star"></i></div><div><div class="notif-item-title">12 learner assessments awaiting capture</div><div class="notif-item-time">1 hour ago · Grade 10B Mathematics</div></div></div>
-        <div class="notif-item unread" onclick="switchMainView('announcements')"><div class="notif-item-icon" style="background:var(--green-pale);color:var(--green);"><i class="ti ti-message"></i></div><div><div class="notif-item-title">Parent reply received on Grade 11C notice</div><div class="notif-item-time">3 hours ago · Announcements</div></div></div>
+        <div class="notif-item unread" onclick="switchMainView(&#39;attendance&#39;)"><div class="notif-item-icon" style="background:var(--amber-pale);color:var(--amber-dark);"><i class="ti ti-clipboard-list"></i></div><div><div class="notif-item-title">2 attendance registers still open</div><div class="notif-item-time">8 minutes ago · Attendance</div></div></div>
+        <div class="notif-item unread" onclick="switchMainView(&#39;marks&#39;)"><div class="notif-item-icon" style="background:var(--blue-pale);color:var(--blue);"><i class="ti ti-star"></i></div><div><div class="notif-item-title">12 learner assessments awaiting capture</div><div class="notif-item-time">1 hour ago · Grade 10B Mathematics</div></div></div>
+        <div class="notif-item unread" onclick="switchMainView(&#39;announcements&#39;)"><div class="notif-item-icon" style="background:var(--green-pale);color:var(--green);"><i class="ti ti-message"></i></div><div><div class="notif-item-title">Parent reply received on Grade 11C notice</div><div class="notif-item-time">3 hours ago · Announcements</div></div></div>
       </div>
     </div>
     <div class="profile-dropdown" id="profile-dropdown">
@@ -1187,8 +2028,8 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
         <div class="pdrop-school"><i class="ti ti-school"></i> Westridge High School · Educator</div>
       </div>
       <div class="pdrop-menu">
-        <div class="pdrop-item" onclick="switchMainView('profile')"><i class="ti ti-user"></i> My Educator Profile</div>
-        <div class="pdrop-item" onclick="switchMainView('classes')"><i class="ti ti-school"></i> My Classes</div>
+        <div class="pdrop-item" onclick="switchMainView(&#39;profile&#39;)"><i class="ti ti-user"></i> My Educator Profile</div>
+        <div class="pdrop-item" onclick="switchMainView(&#39;classes&#39;)"><i class="ti ti-school"></i> My Classes</div>
         <div class="pdrop-divider"></div>
         <a class="pdrop-item" href="../portalselection.html"><i class="ti ti-switch-horizontal"></i> Switch Portal</a>
         <div class="pdrop-item logout" onclick="handleLogout()"><i class="ti ti-logout"></i> Logout</div>
@@ -1200,13 +2041,13 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
     <div class="content-scroll">
       <div class="page-header">
         <div>
-          <div class="page-title" id="d-greeting">Sawubona, Dr. Moyo 👋</div>
+          <div class="page-title" id="d-greeting">Sawubona, Dr. Moyo</div>
           <div class="page-subtitle">Welcome back to your educator workspace. Your classes, learners and academic records are ready.</div>
         </div>
         <div class="header-actions">
           <div class="date-chip"><i class="ti ti-calendar"></i><span id="d-date-str">Tuesday, 17 November 2026</span></div>
           <button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Marks</button>
-          <button class="btn-navy" onclick="switchMainView('attendance')"><i class="ti ti-clipboard-check"></i> Take Attendance</button>
+          <button class="btn-navy" onclick="switchMainView(&#39;attendance&#39;)"><i class="ti ti-clipboard-check"></i> Take Attendance</button>
         </div>
       </div>
       <div class="pulse-bar">
@@ -1216,25 +2057,25 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
         <div class="pulse-item"><div class="pulse-icon"><i class="ti ti-cloud-check"></i></div><div class="pulse-info"><span class="pulse-label">Portal Sync</span><span class="pulse-val">Synced <small>today, 08:30</small></span></div></div>
       </div>
       <div class="stat-grid">
-        <div class="stat-card" onclick="switchMainView('students')"><div><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-users"></i></div><span class="mini-badge">Active</span></div><div class="stat-lbl">Total Students</div><div class="stat-value">142</div><div class="stat-desc">Learners in my classes</div></div><div class="stat-sub green"><i class="ti ti-trending-up"></i><span>+3 from last month</span></div></div>
-        <div class="stat-card" onclick="switchMainView('classes')"><div><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-school"></i></div><span class="mini-badge">5 Classes</span></div><div class="stat-lbl">My Classes</div><div class="stat-value">5</div><div class="stat-desc">Grades 9 to 12 streams</div></div><div class="stat-sub blue"><i class="ti ti-clock"></i><span>Next: Grade 11C @ 11:30</span></div></div>
-        <div class="stat-card priority" onclick="switchMainView('attendance')"><div><div class="stat-card-top"><div class="stat-icon-wrap amber"><i class="ti ti-clipboard-list"></i></div><span class="mini-badge amber">Action Needed</span></div><div class="stat-lbl amber">Attendance Pending</div><div class="stat-value" style="color:var(--amber-dark);">2</div><div class="stat-desc">Registers awaiting submission</div></div><div class="stat-sub amber"><i class="ti ti-alert-triangle"></i><span>Tap to take attendance</span></div></div>
-        <div class="stat-card" onclick="switchMainView('marks')"><div><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="ti ti-star"></i></div><span class="mini-badge">12 Pending</span></div><div class="stat-lbl">Marks To Capture</div><div class="stat-value">12</div><div class="stat-desc">Assessments not yet uploaded</div></div><div class="stat-sub blue"><i class="ti ti-pencil"></i><span>Term 4 cycle</span></div></div>
-        <div class="stat-card" onclick="toggleNotifDropdown(event)"><div><div class="stat-card-top"><div class="stat-icon-wrap red"><i class="ti ti-bell-ringing"></i></div><span class="mini-badge red">5</span></div><div class="stat-lbl">Unread Notifications</div><div class="stat-value" style="color:var(--red);">5</div><div class="stat-desc">Reminders and parent replies</div></div><div class="stat-sub red"><i class="ti ti-clock"></i><span>Latest received 8m ago</span></div></div>
-        <div class="stat-card" onclick="switchMainView('notes')"><div><div class="stat-card-top"><div class="stat-icon-wrap teal"><i class="ti ti-notes"></i></div><span class="mini-badge">Shared</span></div><div class="stat-lbl">Class Notes</div><div class="stat-value">8</div><div class="stat-desc">Resources posted this term</div></div><div class="stat-sub green"><i class="ti ti-check"></i><span>All synced to parents</span></div></div>
+        <div class="stat-card" onclick="switchMainView(&#39;students&#39;)"><div><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-users"></i></div><span class="mini-badge">Active</span></div><div class="stat-lbl">Total Students</div><div class="stat-value">142</div><div class="stat-desc">Learners in my classes</div></div><div class="stat-sub green"><i class="ti ti-trending-up"></i><span>+3 from last month</span></div></div>
+        <div class="stat-card" onclick="switchMainView(&#39;classes&#39;)"><div><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-school"></i></div><span class="mini-badge">5 Classes</span></div><div class="stat-lbl">My Classes</div><div class="stat-value">5</div><div class="stat-desc">Grades 9 to 12 streams</div></div><div class="stat-sub blue"><i class="ti ti-clock"></i><span>Next: Grade 11C @ 11:30</span></div></div>
+        <div class="stat-card priority" onclick="switchMainView(&#39;attendance&#39;)"><div><div class="stat-card-top"><div class="stat-icon-wrap amber"><i class="ti ti-clipboard-list"></i></div><span class="mini-badge amber">Action Needed</span></div><div class="stat-lbl amber">Attendance Pending</div><div class="stat-value" style="color:var(--amber-dark);">2</div><div class="stat-desc">Registers awaiting submission</div></div><div class="stat-sub amber"><i class="ti ti-alert-triangle"></i><span>Tap to take attendance</span></div></div>
+        <div class="stat-card" onclick="switchMainView(&#39;marks&#39;)"><div><div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="ti ti-star"></i></div><span class="mini-badge">12 Pending</span></div><div class="stat-lbl">Marks To Capture</div><div class="stat-value">12</div><div class="stat-desc">Assessments not yet uploaded</div></div><div class="stat-sub blue"><i class="ti ti-pencil"></i><span>Term 4 cycle</span></div></div>
+        <div class="stat-card" onclick="toggleNotifDropdown(event)"><div><div class="stat-card-top"><div class="stat-icon-wrap red"><i class="ti ti-bell-ringing"></i></div><span class="mini-badge red" id="dash-notif-badge">3</span></div><div class="stat-lbl">Unread Notifications</div><div class="stat-value" id="dash-notif-val" style="color:var(--red);">3</div><div class="stat-desc">Reminders and parent replies</div></div><div class="stat-sub red"><i class="ti ti-clock"></i><span>Latest received 8m ago</span></div></div>
+        <div class="stat-card" onclick="switchMainView(&#39;notes&#39;)"><div><div class="stat-card-top"><div class="stat-icon-wrap teal"><i class="ti ti-notes"></i></div><span class="mini-badge">Shared</span></div><div class="stat-lbl">Class Notes</div><div class="stat-value">8</div><div class="stat-desc">Resources posted this term</div></div><div class="stat-sub green"><i class="ti ti-check"></i><span>All synced to parents</span></div></div>
       </div>
       <div>
-        <div class="section-head"><div><div class="section-title">Class Performance &amp; Engagement</div><div class="section-subtitle">Average achievement and attendance across my assigned classes</div></div><button class="btn-outline" style="padding:6px 12px;font-size:12px;" onclick="showToast('Class performance data refreshed.', 'var(--navy)')"><i class="ti ti-refresh"></i> Refresh</button></div>
+        <div class="section-head"><div><div class="section-title">Class Performance &amp; Engagement</div><div class="section-subtitle">Average achievement and attendance across my assigned classes</div></div><button class="btn-outline" style="padding:6px 12px;font-size:12px;" onclick="showToast(&#39;Class performance data refreshed.&#39;, &#39;var(--navy)&#39;)"><i class="ti ti-refresh"></i> Refresh</button></div>
         <div class="charts-grid">
           <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-chart-pie"></i> Attendance Today</span><span class="card-badge">142 Learners</span></div><div class="gender-wrap"><div class="donut" style="background:conic-gradient(var(--green) 0 93%,var(--amber) 93% 97%,var(--red) 97% 100%);"><div class="donut-inner"><strong>93.7%</strong><span>Present</span></div></div><div class="gender-stats"><div class="gender-box"><div class="gender-icon female" style="background:var(--green-pale);color:var(--green);"><i class="ti ti-circle-check"></i></div><div class="gender-data"><span class="gender-num">133</span><span class="gender-lbl">Present</span><span class="gender-pct">93.7% of my learners</span></div></div><div class="gender-box"><div class="gender-icon male" style="background:var(--amber-pale);color:var(--amber-dark);"><i class="ti ti-clock"></i></div><div class="gender-data"><span class="gender-num">6</span><span class="gender-lbl">Late</span><span class="gender-pct">4.2% of my learners</span></div></div><div class="gender-box"><div class="gender-icon male" style="background:var(--red-pale);color:var(--red);"><i class="ti ti-x"></i></div><div class="gender-data"><span class="gender-num">3</span><span class="gender-lbl">Absent</span><span class="gender-pct">2.1% of my learners</span></div></div></div></div></div>
-          <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-chart-bar"></i> Average Mark by Class</span><div class="chart-filters"><button class="chart-filter active" onclick="setClassChartMode('avg', this)">Averages</button><button class="chart-filter" onclick="setClassChartMode('att', this)">Attendance</button></div></div><div class="grade-bars" id="dash-class-bars"></div></div>
+          <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-chart-bar"></i> Average Mark by Class</span><div class="chart-filters"><button class="chart-filter active" onclick="setClassChartMode(&#39;avg&#39;, this)">Averages</button><button class="chart-filter" onclick="setClassChartMode(&#39;att&#39;, this)">Attendance</button></div></div><div class="grade-bars" id="dash-class-bars"></div></div>
         </div>
       </div>
       <div class="bottom-grid">
-        <div><div class="section-head" style="margin-bottom:12px;"><div><span class="section-title">Recent Educator Activity</span><div class="section-subtitle">Registers, marks and communications</div></div><button class="btn-outline" style="padding:5px 10px;font-size:11px;" onclick="switchMainView('students')">View Learners &rarr;</button></div><div class="activity-list" id="dash-activity-list"></div></div>
+        <div><div class="section-head" style="margin-bottom:12px;"><div><span class="section-title">Recent Educator Activity</span><div class="section-subtitle">Registers, marks and communications</div></div><button class="btn-outline" style="padding:5px 10px;font-size:11px;" onclick="switchMainView(&#39;students&#39;)">View Learners →</button></div><div class="activity-list" id="dash-activity-list"></div></div>
         <div style="display:flex;flex-direction:column;gap:14px;">
-          <div class="overview-card" style="padding:18px;"><div class="section-title" style="font-size:15px;margin-bottom:12px;">Quick Actions</div><div style="display:flex;flex-direction:column;gap:8px;"><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView('attendance')"><i class="ti ti-clipboard-check" style="color:var(--amber-dark);"></i> Submit Class Attendance</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView('marks')"><i class="ti ti-star" style="color:var(--purple);"></i> Capture Learner Marks</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView('notes')"><i class="ti ti-file-plus" style="color:var(--teal);"></i> Post Class Notes</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="openSMSModal()"><i class="ti ti-send" style="color:var(--navy);"></i> Message Parents</button></div></div>
-          <div class="session-card"><div class="session-label">Next session</div><div class="session-name">Grade 11C – Physical Science</div><div class="session-time"><i class="ti ti-clock"></i><span>11:30 AM – 12:30 PM (Lab 2)</span></div><div class="session-time"><i class="ti ti-users"></i><span>29 learners enrolled</span></div><button class="session-btn" onclick="switchMainView('attendance')">Take Attendance &rarr;</button></div>
+          <div class="overview-card" style="padding:18px;"><div class="section-title" style="font-size:15px;margin-bottom:12px;">Quick Actions</div><div style="display:flex;flex-direction:column;gap:8px;"><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView(&#39;attendance&#39;)"><i class="ti ti-clipboard-check" style="color:var(--amber-dark);"></i> Submit Class Attendance</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView(&#39;marks&#39;)"><i class="ti ti-star" style="color:var(--purple);"></i> Capture Learner Marks</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="switchMainView(&#39;notes&#39;)"><i class="ti ti-file-plus" style="color:var(--teal);"></i> Post Class Notes</button><button class="btn-outline" style="justify-content:flex-start;padding:11px 14px;" onclick="openSMSModal()"><i class="ti ti-send" style="color:var(--navy);"></i> Message Parents</button></div></div>
+          <div class="session-card"><div class="session-label">Next session</div><div class="session-name">Grade 11C – Physical Science</div><div class="session-time"><i class="ti ti-clock"></i><span>11:30 AM – 12:30 PM (Lab 2)</span></div><div class="session-time"><i class="ti ti-users"></i><span>29 learners enrolled</span></div><button class="session-btn" onclick="switchMainView(&#39;attendance&#39;)">Take Attendance →</button></div>
         </div>
       </div>
     </div>
@@ -1243,7 +2084,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-classes">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>My Classes</span></div><div class="page-title">My Classes</div><div class="page-subtitle">Manage your five assigned class streams, attendance registers and class performance.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-school"></i><strong>5</strong> assigned classes</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Class List</button><button class="btn-navy" onclick="switchMainView('attendance')"><i class="ti ti-clipboard-check"></i> Take Attendance</button></div></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>My Classes</span></div><div class="page-title">My Classes</div><div class="page-subtitle">Manage your five assigned class streams, attendance registers and class performance.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-school"></i><strong>5</strong> assigned classes</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Class List</button><button class="btn-navy" onclick="switchMainView(&#39;attendance&#39;)"><i class="ti ti-clipboard-check"></i> Take Attendance</button></div></div>
       <div class="stat-grid-5">
         <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-school"></i></div><span class="mini-badge">Assigned</span></div><div class="stat-lbl">My Classes</div><div class="stat-value">5</div><div class="stat-desc">Grades 9 through 12</div></div><div class="stat-sub blue"><i class="ti ti-check"></i><span>All timetabled</span></div></div>
         <div class="stat-card"><div><div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-users"></i></div><span class="mini-badge">Total</span></div><div class="stat-lbl">My Learners</div><div class="stat-value">142</div><div class="stat-desc">Across all class streams</div></div><div class="stat-sub green"><i class="ti ti-trending-up"></i><span>+3 this month</span></div></div>
@@ -1256,8 +2097,8 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
         <div class="cx-card"><div class="cx-card-head"><span class="section-title" style="font-size:15px;">Attendance Today</span><span class="card-badge" id="cx-att-badge">0 marked</span></div><div class="stat-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));" id="cx-att-numbers"></div><div class="cx-compound" id="cx-att-compound"></div><div class="cx-legend"><span><i class="cx-dot" style="background:var(--green);"></i> Present</span><span><i class="cx-dot" style="background:var(--amber);"></i> Late</span><span><i class="cx-dot" style="background:var(--red);"></i> Absent</span></div></div>
         <div class="cx-card"><div class="cx-card-head"><span class="section-title" style="font-size:15px;">Class Progress</span><button class="btn-outline" style="padding:5px 10px;font-size:11px;" onclick="quickMarkClass()"><i class="ti ti-star"></i> Quick Mark</button></div><div class="prog-grid" id="cx-progress"></div></div>
       </div>
-      <div class="table-card"><div class="table-filter-bar"><div class="filter-pills" id="class-pills"><button class="pill active" onclick="filterClasses('all', this)">All Classes <span class="count">5</span></button><button class="pill" onclick="filterClasses('In Progress', this)">In Progress <span class="count">1</span></button><button class="pill" onclick="filterClasses('Scheduled', this)">Scheduled <span class="count">2</span></button><button class="pill" onclick="filterClasses('Marks Pending', this)">Marks Pending <span class="count">2</span></button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="class-search" type="text" placeholder="Search class or subject..." oninput="renderClassTable()"></div><select class="select-sm" id="class-grade" onchange="renderClassTable()"><option value="all">All Grades</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></div></div>
-        <div class="responsive-table-wrap"><table><thead><tr><th>Class &amp; Subject</th><th>Grade Stream</th><th>Period &amp; Room</th><th>Learners</th><th>Today's Attendance</th><th>Average Mark</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody id="class-table-body"></tbody></table></div>
+      <div class="table-card"><div class="table-filter-bar"><div class="filter-pills" id="class-pills"><button class="pill active" onclick="filterClasses(&#39;all&#39;, this)">All Classes <span class="count">5</span></button><button class="pill" onclick="filterClasses(&#39;In Progress&#39;, this)">In Progress <span class="count">1</span></button><button class="pill" onclick="filterClasses(&#39;Scheduled&#39;, this)">Scheduled <span class="count">2</span></button><button class="pill" onclick="filterClasses(&#39;Marks Pending&#39;, this)">Marks Pending <span class="count">2</span></button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="class-search" type="text" placeholder="Search class or subject..." oninput="renderClassTable()"></div><select class="select-sm" id="class-grade" onchange="renderClassTable()"><option value="all">All Grades</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></div></div>
+        <div class="responsive-table-wrap"><table><thead><tr><th>Class &amp; Subject</th><th>Grade Stream</th><th>Period &amp; Room</th><th>Learners</th><th>Today&#39;s Attendance</th><th>Average Mark</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody id="class-table-body"></tbody></table></div>
         <div class="table-footer"><span class="page-info" id="class-page-info">Showing 5 classes</span><span class="page-info">Select a class above for its attendance snapshot.</span></div>
       </div>
     </div>
@@ -1266,9 +2107,9 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-students">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Students</span></div><div class="page-title">My Learners</div><div class="page-subtitle">View learner profiles, academic progress and parent contact details for your classes.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-users"></i><strong>142</strong> learners assigned</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export List</button><button class="btn-navy" onclick="switchMainView('marks')"><i class="ti ti-star"></i> Capture Marks</button></div></div>
-      <div class="table-card"><div class="table-filter-bar"><div class="filter-pills" id="student-pills"><button class="pill active" onclick="filterStudents('all', this)">All <span class="count">10</span></button><button class="pill" onclick="filterStudents('present', this)">Present <span class="count">6</span></button><button class="pill" onclick="filterStudents('late', this)">Late <span class="count">2</span></button><button class="pill" onclick="filterStudents('absent', this)">Absent <span class="count">1</span></button><button class="pill" onclick="filterStudents('risk', this)">At Risk <span class="count">1</span></button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="student-search" type="text" placeholder="Name or student ID..." oninput="renderStudentsTable()"></div><select class="select-sm" id="student-grade" onchange="syncStudentGradeChips()"><option value="all">All Grades</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></div></div>
-        <div style="padding:12px 18px;border-bottom:0.5px solid var(--border);"><div class="grade-chip-row" id="student-grade-chips"><button type="button" class="grade-chip active" onclick="setStudentGradeFilter('all', this)">All Grades</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter('Grade 10', this)">Grade 10</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter('Grade 11', this)">Grade 11</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter('Grade 12', this)">Grade 12</button></div></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Students</span></div><div class="page-title">My Learners</div><div class="page-subtitle">View learner profiles, academic progress and parent contact details for your classes.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-users"></i><strong>142</strong> learners assigned</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export List</button><button class="btn-navy" onclick="switchMainView(&#39;marks&#39;)"><i class="ti ti-star"></i> Capture Marks</button></div></div>
+      <div class="table-card"><div class="table-filter-bar"><div class="filter-pills" id="student-pills"><button class="pill active" onclick="filterStudents(&#39;all&#39;, this)">All <span class="count">10</span></button><button class="pill" onclick="filterStudents(&#39;present&#39;, this)">Present <span class="count">6</span></button><button class="pill" onclick="filterStudents(&#39;late&#39;, this)">Late <span class="count">2</span></button><button class="pill" onclick="filterStudents(&#39;absent&#39;, this)">Absent <span class="count">1</span></button><button class="pill" onclick="filterStudents(&#39;risk&#39;, this)">At Risk <span class="count">1</span></button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="student-search" type="text" placeholder="Name or student ID..." oninput="renderStudentsTable()"></div><select class="select-sm" id="student-grade" onchange="syncStudentGradeChips()"><option value="all">All Grades</option><option value="Grade 10">Grade 10</option><option value="Grade 11">Grade 11</option><option value="Grade 12">Grade 12</option></select></div></div>
+        <div style="padding:12px 18px;border-bottom:0.5px solid var(--border);"><div class="grade-chip-row" id="student-grade-chips"><button type="button" class="grade-chip active" onclick="setStudentGradeFilter(&#39;all&#39;, this)">All Grades</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter(&#39;Grade 10&#39;, this)">Grade 10</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter(&#39;Grade 11&#39;, this)">Grade 11</button><button type="button" class="grade-chip" onclick="setStudentGradeFilter(&#39;Grade 12&#39;, this)">Grade 12</button></div></div>
         <div class="responsive-table-wrap"><table><thead><tr><th>Learner</th><th>Student ID</th><th>Grade</th><th>Attendance</th><th>Average Mark</th><th>Last Active</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody id="student-table-body"></tbody></table></div>
         <div class="table-footer"><span class="page-info" id="student-page-info">Showing learners</span><div class="stu-mini-pagination" id="student-pagination"></div></div>
       </div>
@@ -1278,9 +2119,9 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-attendance">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Attendance Register</span></div><div class="page-title">Attendance Register</div><div class="page-subtitle" id="att-date-title">Mark your register present, late or absent, then finalise the class record.</div></div><div class="header-actions"><select class="select-sm" id="att-class-select" onchange="renderAttendance()"><option value="Grade 10B Mathematics">Grade 10B Mathematics</option><option value="Grade 11C Physical Science">Grade 11C Physical Science</option><option value="Grade 9A Mathematics">Grade 9A Mathematics</option><option value="Grade 12A Mathematics">Grade 12A Mathematics</option></select><div class="count-chip"><i class="ti ti-calendar-check"></i><span id="att-session-date">Today · Term 4</span></div></div></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Attendance Register</span></div><div class="page-title">Attendance Register</div><div class="page-subtitle" id="att-date-title">Mark your register present, late or absent, then finalise the class record.</div></div><div class="header-actions"><select class="select-sm" id="att-class-select" onchange="renderAttendance()"><option value="Grade 10B Mathematics">Grade 10B Mathematics</option><option value="Grade 11C Physical Science">Grade 11C Physical Science</option><option value="Grade 9A Mathematics">Grade 9A Mathematics</option><option value="Grade 12A Mathematics">Grade 12A Mathematics</option></select><div class="count-chip"><i class="ti ti-calendar-check"></i><span id="att-session-date">Today · Term 4</span></div></div></div>
       <div class="att-action-bar">
-        <div class="att-bulk-side"><span class="att-bulk-label">Mark all</span><button class="bulk-btn present" onclick="markAllAttendance('present')"><i class="ti ti-circle-check"></i> Present</button><button class="bulk-btn late" onclick="markAllAttendance('late')"><i class="ti ti-clock"></i> Late</button><button class="bulk-btn absent" onclick="markAllAttendance('absent')"><i class="ti ti-x"></i> Absent</button></div>
+        <div class="att-bulk-side"><span class="att-bulk-label">Mark all</span><button class="bulk-btn present" onclick="markAllAttendance(&#39;present&#39;)"><i class="ti ti-circle-check"></i> Present</button><button class="bulk-btn late" onclick="markAllAttendance(&#39;late&#39;)"><i class="ti ti-clock"></i> Late</button><button class="bulk-btn absent" onclick="markAllAttendance(&#39;absent&#39;)"><i class="ti ti-x"></i> Absent</button></div>
         <div class="att-bar-right"><div class="att-autosave"><i class="ti ti-cloud-check"></i><span id="att-autosave-label">Auto-saving draft · all changes saved</span></div><div class="att-roster-search"><i class="ti ti-search"></i><input id="att-search" type="text" placeholder="Find learner..." oninput="renderAttendance()"></div></div>
       </div>
       <div class="att-progress-wrap"><span class="att-prog-label">Completion</span><div class="att-prog-bar"><div class="att-prog-fill" id="att-prog-fill" style="width:0%"></div></div><span class="att-prog-pct" id="att-prog-pct">0%</span></div>
@@ -1293,14 +2134,14 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
       </div>
       <div class="att-roster"><table><thead><tr><th style="width:44px;">#</th><th>Learner</th><th>Student ID</th><th>Grade</th><th style="text-align:center;">Attendance status</th><th style="text-align:right;">Previous record</th></tr></thead><tbody id="att-table-body"></tbody></table></div>
     </div>
-    <div class="att-footer-actions"><div class="att-footer-left"><button class="att-back-btn" onclick="switchMainView('dashboard')"><i class="ti ti-arrow-left"></i> Back to Dashboard</button><span><span class="status-dot"></span> Synced with the school office</span></div><div class="att-footer-right"><button class="att-draft-btn" onclick="saveAttendanceDraft()"><i class="ti ti-device-floppy"></i> Save Draft</button><button class="att-submit-btn" onclick="submitAttendance()"><i class="ti ti-send"></i> Finalise &amp; Submit</button></div></div>
+    <div class="att-footer-actions"><div class="att-footer-left"><button class="att-back-btn" onclick="switchMainView(&#39;dashboard&#39;)"><i class="ti ti-arrow-left"></i> Back to Dashboard</button><span><span class="status-dot"></span> Synced with the school office</span></div><div class="att-footer-right"><button class="att-draft-btn" onclick="saveAttendanceDraft()"><i class="ti ti-device-floppy"></i> Save Draft</button><button class="att-submit-btn" onclick="submitAttendance()"><i class="ti ti-send"></i> Finalise &amp; Submit</button></div></div>
   </div>
 
   <div class="page-view" id="view-marks">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Marks</span></div><div class="page-title">Marks &amp; Assessments</div><div class="page-subtitle">Capture assessment scores and review recently uploaded learner results.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-star"></i><strong>12</strong> awaiting capture</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Marksheet</button></div></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Marks</span></div><div class="page-title">Marks &amp; Assessments</div><div class="page-subtitle">Capture assessment scores and review recently uploaded learner results.</div></div><div class="header-actions"><div class="count-chip"><i class="ti ti-star"></i><strong>12</strong> awaiting capture</div><button class="btn-outline" onclick="openExportModal()"><i class="ti ti-download"></i> Export Marksheet</button></div></div>
       <div class="bottom-grid" style="grid-template-columns:1fr 1.25fr;">
-        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-pencil"></i> Capture New Mark</span><span class="card-badge">Term 4</span></div><form onsubmit="submitMark(event)"><div class="field"><label>Learner</label><select id="mk-student" required><option value="">Select learner...</option></select></div><div class="field"><label>Subject</label><select id="mk-subject"><option>Mathematics</option><option>Physical Science</option><option>English HL</option><option>History</option><option>Geography</option><option>Life Sciences</option></select></div><div class="field"><label>Assessment Type</label><select id="mk-type"><option>Class Test</option><option>Assignment</option><option>Practical</option><option>Exam</option></select></div><div class="field"><label>Academic Term</label><select id="mk-term"><option>Term 1</option><option>Term 2</option><option>Term 3</option><option selected>Term 4</option></select></div><div class="field"><label>Score (%)</label><div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;"><input type="number" id="mk-score" min="0" max="100" required placeholder="0 – 100" oninput="updateMarkPreview()"><div class="score-box"><div><div class="score-big" id="mk-score-big">–</div><div class="score-cap">out of 100</div></div><span class="score-badge" id="mk-score-badge">Enter mark</span></div></div></div><div class="field"><label>Teacher Remarks</label><textarea id="mk-remarks" rows="2" placeholder="Constructive feedback for the learner and guardian..."></textarea></div><div class="sms-banner"><i class="ti ti-message-2"></i><div class="sms-banner-body"><div class="sms-banner-title" id="mk-sms-title">SMS Notification Enabled</div><div class="sms-banner-sub" id="mk-sms-sub">The guardian receives an automated SMS summary on submission.</div></div><div class="toggle-wrap" onclick="toggleMarkSMS()"><div class="toggle on" id="mk-sms-toggle"></div></div></div><div class="sms-preview" id="mk-preview" style="margin-top:10px;">Enter a score to preview the performance level.</div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="clearMarkForm()">Clear</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-check"></i> Save Mark</button></div></form></div>
+        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-pencil"></i> Capture New Mark</span><span class="card-badge">Term 4</span></div><form onsubmit="submitMark(event)"><div class="field"><label>Learner</label><select id="mk-student" required><option value>Select learner...</option></select></div><div class="field"><label>Subject</label><select id="mk-subject"><option>Mathematics</option><option>Physical Science</option><option>English HL</option><option>History</option><option>Geography</option><option>Life Sciences</option></select></div><div class="field"><label>Assessment Type</label><select id="mk-type"><option>Class Test</option><option>Assignment</option><option>Practical</option><option>Exam</option></select></div><div class="field"><label>Academic Term</label><select id="mk-term"><option>Term 1</option><option>Term 2</option><option>Term 3</option><option selected>Term 4</option></select></div><div class="field"><label>Score (%)</label><div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;"><input type="number" id="mk-score" min="0" max="100" required placeholder="0 – 100" oninput="updateMarkPreview()"><div class="score-box"><div><div class="score-big" id="mk-score-big">–</div><div class="score-cap">out of 100</div></div><span class="score-badge" id="mk-score-badge">Enter mark</span></div></div></div><div class="field"><label>Teacher Remarks</label><textarea id="mk-remarks" rows="2" placeholder="Constructive feedback for the learner and guardian..."></textarea></div><div class="sms-banner"><i class="ti ti-message-2"></i><div class="sms-banner-body"><div class="sms-banner-title" id="mk-sms-title">SMS Notification Enabled</div><div class="sms-banner-sub" id="mk-sms-sub">The guardian receives an automated SMS summary on submission.</div></div><div class="toggle-wrap" onclick="toggleMarkSMS()"><div class="toggle on" id="mk-sms-toggle"></div></div></div><div class="sms-preview" id="mk-preview" style="margin-top:10px;">Enter a score to preview the performance level.</div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="clearMarkForm()">Clear</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-check"></i> Save Mark</button></div></form></div>
         <div class="table-card"><div class="table-filter-bar"><div class="filter-pills"><button class="pill active">Recently Captured</button></div><div class="table-controls"><div class="table-search"><i class="ti ti-search"></i><input id="marks-search" type="text" placeholder="Search learner..." oninput="renderRecentMarks()"></div></div></div><div class="responsive-table-wrap"><table><thead><tr><th>Learner &amp; Subject</th><th>Assessment</th><th>When</th><th style="text-align:right;">Score</th></tr></thead><tbody id="marks-recent-body"></tbody></table></div><div class="table-footer"><span class="page-info">Marks are visible to guardians immediately after saving.</span></div></div>
       </div>
       <div class="guide-grid"><div class="guide-tile"><i class="ti ti-shield-check"></i><div class="guide-tile-title">POPIA Compliant</div><div class="guide-tile-sub">Learner records are handled according to the POPI Act and school policy.</div></div><div class="guide-tile"><i class="ti ti-history"></i><div class="guide-tile-title">Revision Trail</div><div class="guide-tile-sub">Every mark capture is logged for audit and later review.</div></div><div class="guide-tile"><i class="ti ti-headset"></i><div class="guide-tile-title">Support</div><div class="guide-tile-sub">Portal assistance is available from the Help &amp; Support view.</div></div></div>
@@ -1310,10 +2151,10 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-notes">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Class Notes</span></div><div class="page-title">Class Notes &amp; Resources</div><div class="page-subtitle">Class-level learning notes and individual guardian observations. Use Announcements for broad multi-class broadcasts.</div></div><button class="btn-navy" onclick="document.getElementById('note-title').focus()"><i class="ti ti-file-plus"></i> New Note</button></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Class Notes</span></div><div class="page-title">Class Notes &amp; Resources</div><div class="page-subtitle">Class-level learning notes and individual guardian observations. Use Announcements for broad multi-class broadcasts.</div></div><button class="btn-navy" onclick="document.getElementById(&#39;note-title&#39;).focus()"><i class="ti ti-file-plus"></i> New Note</button></div>
       <div class="scope-note"><i class="ti ti-info-circle"></i><span><strong>Class Notes vs Announcements:</strong> use Class Notes for one class or one learner/parent, including targeted guardian observations. Use Announcements for teacher/admin broadcasts to multiple classes or school groups.</span></div>
       <div style="display:flex;flex-direction:column;gap:20px;">
-        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-notes"></i> Detailed Observation</span><span class="card-badge">500 characters</span></div><form onsubmit="submitNote(event)"><div class="field"><label>Target Parent / Guardian</label><select id="note-target" onchange="updateNoteParentPreview()"><option value="">Whole class · all verified guardians</option></select><div class="target-preview" id="note-parent-preview">Visible to all verified guardians in the selected class.</div></div><div class="field"><label>Title</label><input type="text" id="note-title" required placeholder="e.g. Chapter 7 revision notes"></div><div class="field"><label>Observation Category</label><div class="cat-chips" id="note-cat-chips"><button type="button" class="cat-chip active" data-cat="Homework" onclick="selectNoteCategory(this)"><i class="ti ti-file-plus"></i> Homework</button><button type="button" class="cat-chip" data-cat="Study Notes" onclick="selectNoteCategory(this)"><i class="ti ti-book"></i> Study Notes</button><button type="button" class="cat-chip" data-cat="Reminder" onclick="selectNoteCategory(this)"><i class="ti ti-bell"></i> Reminder</button><button type="button" class="cat-chip" data-cat="Achievement" onclick="selectNoteCategory(this)"><i class="ti ti-trophy"></i> Achievement</button><button type="button" class="cat-chip" data-cat="Wellbeing" onclick="selectNoteCategory(this)"><i class="ti ti-heart"></i> Wellbeing</button></div></div><div class="field"><label>Share With</label><select id="note-class" onchange="updateNoteParentPreview()"><option>Grade 10B Mathematics</option><option>Grade 11C Physical Science</option><option>Grade 9A Mathematics</option><option>Grade 12A Mathematics</option><option>All My Classes</option></select></div><div class="field"><label>Detailed Observation</label><div class="obs-wrap"><textarea id="note-body" rows="5" required maxlength="500" oninput="updateNoteCount()" placeholder="Describe progress, support given, or areas requiring attention..."></textarea><div class="obs-char-count" id="note-count">0 / 500</div></div></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="saveNoteDraft()"><i class="ti ti-device-floppy"></i> Save Draft</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Submit Observation</button></div></form></div>
+        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-notes"></i> Detailed Observation</span><span class="card-badge">500 characters</span></div><form onsubmit="submitNote(event)"><div class="field"><label>Target Parent / Guardian</label><select id="note-target" onchange="updateNoteParentPreview()"><option value>Whole class · all verified guardians</option></select><div class="target-preview" id="note-parent-preview">Visible to all verified guardians in the selected class.</div></div><div class="field"><label>Title</label><input type="text" id="note-title" required placeholder="e.g. Chapter 7 revision notes"></div><div class="field"><label>Observation Category</label><div class="cat-chips" id="note-cat-chips"><button type="button" class="cat-chip active" data-cat="Homework" onclick="selectNoteCategory(this)"><i class="ti ti-file-plus"></i> Homework</button><button type="button" class="cat-chip" data-cat="Study Notes" onclick="selectNoteCategory(this)"><i class="ti ti-book"></i> Study Notes</button><button type="button" class="cat-chip" data-cat="Reminder" onclick="selectNoteCategory(this)"><i class="ti ti-bell"></i> Reminder</button><button type="button" class="cat-chip" data-cat="Achievement" onclick="selectNoteCategory(this)"><i class="ti ti-trophy"></i> Achievement</button><button type="button" class="cat-chip" data-cat="Wellbeing" onclick="selectNoteCategory(this)"><i class="ti ti-heart"></i> Wellbeing</button></div></div><div class="field"><label>Share With</label><select id="note-class" onchange="updateNoteParentPreview()"><option>Grade 10B Mathematics</option><option>Grade 11C Physical Science</option><option>Grade 9A Mathematics</option><option>Grade 12A Mathematics</option><option>All My Classes</option></select></div><div class="field"><label>Detailed Observation</label><div class="obs-wrap"><textarea id="note-body" rows="5" required maxlength="500" oninput="updateNoteCount()" placeholder="Describe progress, support given, or areas requiring attention..."></textarea><div class="obs-char-count" id="note-count">0 / 500</div></div></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="saveNoteDraft()"><i class="ti ti-device-floppy"></i> Save Draft</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Submit Observation</button></div></form></div>
         <div><div class="section-head"><div><span class="section-title">Shared Notes</span><div class="section-subtitle">Observations and resources published this term</div></div></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;" id="notes-list"></div></div>
         <div class="ctx-grid"><div class="ctx-card"><i class="ti ti-history"></i><div><div class="ctx-card-title">Privacy Standard</div><div class="ctx-card-sub">Observations are shared only with verified guardians and school administration.</div></div></div><div class="ctx-card"><i class="ti ti-shield-lock"></i><div><div class="ctx-card-title">Ubuntu Ethos</div><div class="ctx-card-sub">Notes focus on constructive feedback, shared growth and learner dignity.</div></div></div></div>
       </div>
@@ -1323,10 +2164,10 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-announcements">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Announcements</span></div><div class="page-title">Announcements</div><div class="page-subtitle">Broad multi-class and school-group broadcasts for learners, parents and staff via portal and SMS.</div></div><div class="count-chip"><i class="ti ti-speakerphone"></i><strong>6</strong> sent this term</div></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Announcements</span></div><div class="page-title">Announcements</div><div class="page-subtitle">Broad multi-class and school-group broadcasts for learners, parents and staff via portal and SMS.</div></div><div class="count-chip"><i class="ti ti-speakerphone"></i><strong>6</strong> sent this term</div></div>
       <div class="scope-note"><i class="ti ti-broadcast"></i><span><strong>Broadcast channel:</strong> use Announcements for teacher/admin notices across multiple classes or groups. For one class, one learner or a specific parent, use Class Notes.</span></div>
       <div class="bottom-grid" style="grid-template-columns:1.25fr 0.9fr;">
-        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-edit"></i> Compose Announcement</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="tpl-btn" onclick="useTemplate('homework')">Homework</button><button type="button" class="tpl-btn" onclick="useTemplate('test')">Test Alert</button><button type="button" class="tpl-btn" onclick="useTemplate('meeting')">Parent Meeting</button><button type="button" class="tpl-btn" onclick="useTemplate('general')">General</button></div></div>
+        <div class="overview-card"><div class="card-head"><span class="card-head-title"><i class="ti ti-edit"></i> Compose Announcement</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="tpl-btn" onclick="useTemplate(&#39;homework&#39;)">Homework</button><button type="button" class="tpl-btn" onclick="useTemplate(&#39;test&#39;)">Test Alert</button><button type="button" class="tpl-btn" onclick="useTemplate(&#39;meeting&#39;)">Parent Meeting</button><button type="button" class="tpl-btn" onclick="useTemplate(&#39;general&#39;)">General</button></div></div>
           <form id="ann-form" onsubmit="sendAnnouncement(event)">
             <div class="field"><label>Subject</label><input type="text" id="ann-subject" required placeholder="Announcement subject" oninput="updateAnnPreview()"></div>
             <div class="field"><label>Broadcast Audiences</label><div style="display:flex;gap:7px;flex-wrap:wrap;" id="ann-audience"><button type="button" class="audience-chip active" data-aud="Grade 10B Mathematics" onclick="toggleAudience(this)"><i class="ti ti-users"></i> Grade 10B · 31 learners</button><button type="button" class="audience-chip" data-aud="Grade 11C Physical Science" onclick="toggleAudience(this)"><i class="ti ti-users"></i> Grade 11C · 29 learners</button><button type="button" class="audience-chip" data-aud="Grade 9A Mathematics" onclick="toggleAudience(this)"><i class="ti ti-users"></i> Grade 9A · 34 learners</button><button type="button" class="audience-chip" data-aud="All Parents" onclick="toggleAudience(this)"><i class="ti ti-users"></i> All Parents · 142</button></div></div>
@@ -1336,8 +2177,8 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
           </form>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;">
-          <div class="aud-card"><div class="aud-head"><span class="aud-title">Targeted Audience</span><span class="aud-badge">Targeted</span></div><div class="aud-grade-chips" id="aud-grade-chips"><button type="button" class="aud-grade-chip active" onclick="setAnnGradeFilter('Grade 10', this)">Grade 10</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter('Grade 11', this)">Grade 11</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter('Grade 12', this)">Grade 12</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter('Staff', this)">Staff</button></div><div class="aud-class-list" id="aud-class-list"></div><div class="aud-foot"><span class="aud-foot-count" id="aud-recipient-count">0 recipients selected</span><button type="button" class="aud-foot-sel" onclick="selectAllAnnClasses()">Select All</button></div></div>
-          <div class="reach-card"><div class="reach-head"><i class="ti ti-chart-line"></i> Community Reach</div><div class="reach-stats"><div><div class="reach-stat-label">Open rate</div><div class="reach-stat-val">92%</div><div class="reach-stat-sub">+4% from last week</div></div><div><div class="reach-stat-label">Engaged</div><div class="reach-stat-val">124</div><div class="reach-stat-sub">Parents interacted</div></div></div><div class="reach-bar"><span style="width:75%;"></span></div><div class="reach-quote">"Your last announcement reached 95% of parents within 2 hours."</div></div>
+          <div class="aud-card"><div class="aud-head"><span class="aud-title">Targeted Audience</span><span class="aud-badge">Targeted</span></div><div class="aud-grade-chips" id="aud-grade-chips"><button type="button" class="aud-grade-chip active" onclick="setAnnGradeFilter(&#39;Grade 10&#39;, this)">Grade 10</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter(&#39;Grade 11&#39;, this)">Grade 11</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter(&#39;Grade 12&#39;, this)">Grade 12</button><button type="button" class="aud-grade-chip" onclick="setAnnGradeFilter(&#39;Staff&#39;, this)">Staff</button></div><div class="aud-class-list" id="aud-class-list"></div><div class="aud-foot"><span class="aud-foot-count" id="aud-recipient-count">0 recipients selected</span><button type="button" class="aud-foot-sel" onclick="selectAllAnnClasses()">Select All</button></div></div>
+          <div class="reach-card"><div class="reach-head"><i class="ti ti-chart-line"></i> Community Reach</div><div class="reach-stats"><div><div class="reach-stat-label">Open rate</div><div class="reach-stat-val">92%</div><div class="reach-stat-sub">+4% from last week</div></div><div><div class="reach-stat-label">Engaged</div><div class="reach-stat-val">124</div><div class="reach-stat-sub">Parents interacted</div></div></div><div class="reach-bar"><span style="width:75%;"></span></div><div class="reach-quote">&#34;Your last announcement reached 95% of parents within 2 hours.&#34;</div></div>
           <div><div class="section-head"><div><span class="section-title">Recently Sent</span><div class="section-subtitle">Delivered to portal and SMS gateway</div></div></div><div style="display:flex;flex-direction:column;gap:10px;" id="ann-list"></div></div>
         </div>
       </div>
@@ -1348,9 +2189,9 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-messages">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Messages</span></div><div class="page-title">Messages</div><div class="page-subtitle">Private two-way replies from guardians and class groups. Use Message Parents to start a new SMS.</div></div><button class="btn-navy" onclick="openSMSModal()"><i class="ti ti-plus"></i> Message Parents</button></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Messages</span></div><div class="page-title">Messages</div><div class="page-subtitle">Private two-way replies from guardians and class groups. Use Message Parents to start a new SMS.</div></div><button class="btn-navy" onclick="openSMSModal()"><i class="ti ti-plus"></i> Message Parents</button></div>
       <div class="scope-note"><i class="ti ti-info-circle"></i><span><strong>Messages vs Class Notes vs Announcements:</strong> Messages are two-way replies with one guardian or a group. Class Notes are one-way learning notes or observations for one class, learner or guardian. Announcements are broad multi-class and school-group broadcasts.</span></div>
-      <div class="filter-pills" id="tch-msg-pills"><button class="pill active" onclick="filterTeacherMessages('all', this)">All</button><button class="pill" onclick="filterTeacherMessages('unread', this)">Unread <span class="mini-badge" id="tch-msg-unread-count">2</span></button><button class="pill" onclick="filterTeacherMessages('individual', this)">Guardians</button><button class="pill" onclick="filterTeacherMessages('group', this)">Groups</button></div>
+      <div class="filter-pills" id="tch-msg-pills"><button class="pill active" onclick="filterTeacherMessages(&#39;all&#39;, this)">All</button><button class="pill" onclick="filterTeacherMessages(&#39;unread&#39;, this)">Unread <span class="mini-badge" id="tch-msg-unread-count">2</span></button><button class="pill" onclick="filterTeacherMessages(&#39;individual&#39;, this)">Guardians</button><button class="pill" onclick="filterTeacherMessages(&#39;group&#39;, this)">Groups</button></div>
       <div style="display:flex;flex-direction:column;gap:10px;" id="teacher-messages-list"></div>
     </div>
     <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
@@ -1358,7 +2199,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-profile">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>My Profile</span></div><div class="page-title">My Educator Profile</div><div class="page-subtitle">Your Ubuntufy account, teaching details, notification preferences and security settings.</div></div><button class="btn-navy" onclick="openProfileModal()"><i class="ti ti-edit"></i> Edit Profile</button></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>My Profile</span></div><div class="page-title">My Educator Profile</div><div class="page-subtitle">Your Ubuntufy account, teaching details, notification preferences and security settings.</div></div><button class="btn-navy" onclick="openProfileModal()"><i class="ti ti-edit"></i> Edit Profile</button></div>
       <div style="display:flex;flex-direction:column;gap:16px;">
         <div class="overview-card">
           <div class="pr-hero">
@@ -1388,17 +2229,17 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
           </div>
           <div class="overview-card">
             <div class="pr-section-title">Notification Preferences</div>
-            <div class="pr-pref"><div class="pr-pref-copy"><strong>Class note updates</strong><span>Notify guardians when a class note is published.</span></div><button type="button" class="pr-toggle on" id="pref-class-notes" onclick="toggleTeacherPreference('classNotes', this)"></button></div>
-            <div class="pr-pref"><div class="pr-pref-copy"><strong>Parent SMS receipts</strong><span>Confirm when a guardian SMS is delivered.</span></div><button type="button" class="pr-toggle on" id="pref-sms" onclick="toggleTeacherPreference('smsReceipts', this)"></button></div>
-            <div class="pr-pref"><div class="pr-pref-copy"><strong>Announcement responses</strong><span>Alert me when parents engage with a broadcast.</span></div><button type="button" class="pr-toggle" id="pref-announcements" onclick="toggleTeacherPreference('announcementResponses', this)"></button></div>
-            <div class="pr-pref"><div class="pr-pref-copy"><strong>Weekly summary</strong><span>Receive a Monday teaching summary email.</span></div><button type="button" class="pr-toggle on" id="pref-weekly" onclick="toggleTeacherPreference('weeklySummary', this)"></button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Class note updates</strong><span>Notify guardians when a class note is published.</span></div><button type="button" class="pr-toggle on" id="pref-class-notes" onclick="toggleTeacherPreference(&#39;classNotes&#39;, this)"></button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Parent SMS receipts</strong><span>Confirm when a guardian SMS is delivered.</span></div><button type="button" class="pr-toggle on" id="pref-sms" onclick="toggleTeacherPreference(&#39;smsReceipts&#39;, this)"></button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Announcement responses</strong><span>Alert me when parents engage with a broadcast.</span></div><button type="button" class="pr-toggle" id="pref-announcements" onclick="toggleTeacherPreference(&#39;announcementResponses&#39;, this)"></button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Weekly summary</strong><span>Receive a Monday teaching summary email.</span></div><button type="button" class="pr-toggle on" id="pref-weekly" onclick="toggleTeacherPreference(&#39;weeklySummary&#39;, this)"></button></div>
           </div>
           <div class="overview-card">
             <div class="pr-section-title">Account &amp; Security</div>
             <div class="pr-pref"><div class="pr-pref-copy"><strong>Two-factor authentication</strong><span>Extra protection for educator accounts.</span></div><span class="mini-badge" style="color:var(--green);">Enabled</span></div>
-            <div class="pr-pref"><div class="pr-pref-copy"><strong>Password</strong><span>Last changed 28 October 2026.</span></div><button type="button" class="btn-outline" onclick="showToast('Password reset link sent to your school email.', 'var(--blue)')">Change</button></div>
-            <div class="pr-pref"><div class="pr-pref-copy"><strong>Device access</strong><span>3 trusted devices: Laptop, Tablet, Phone.</span></div><button type="button" class="btn-outline" onclick="showToast('Device review opened.', 'var(--navy)')">Review</button></div>
-            <div class="pr-pref"><div class="pr-pref-copy"><strong>Data privacy</strong><span>POPIA-aligned educator record handling.</span></div><button type="button" class="btn-outline" onclick="switchMainView('help')">Learn more</button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Password</strong><span>Last changed 28 October 2026.</span></div><button type="button" class="btn-outline" onclick="showToast(&#39;Password reset link sent to your school email.&#39;, &#39;var(--blue)&#39;)">Change</button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Device access</strong><span>3 trusted devices: Laptop, Tablet, Phone.</span></div><button type="button" class="btn-outline" onclick="showToast(&#39;Device review opened.&#39;, &#39;var(--navy)&#39;)">Review</button></div>
+            <div class="pr-pref"><div class="pr-pref-copy"><strong>Data privacy</strong><span>POPIA-aligned educator record handling.</span></div><button type="button" class="btn-outline" onclick="switchMainView(&#39;help&#39;)">Learn more</button></div>
           </div>
         </div>
       </div>
@@ -1408,7 +2249,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-help">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Help &amp; Support</span></div><div class="page-title">Help &amp; Technical Support</div><div class="page-subtitle">Guides, answers and support requests for the Ubuntufy Teacher Suite.</div></div><button class="btn-navy" onclick="openSupportModal()"><i class="ti ti-headset"></i> Contact Support</button></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span>Help &amp; Support</span></div><div class="page-title">Help &amp; Technical Support</div><div class="page-subtitle">Guides, answers and support requests for the Ubuntufy Teacher Suite.</div></div><button class="btn-navy" onclick="openSupportModal()"><i class="ti ti-headset"></i> Contact Support</button></div>
       <div style="display:flex;flex-direction:column;gap:16px;">
         <div class="overview-card">
           <div class="hp-hero"><div class="hp-hero-icon"><i class="ti ti-life-buoy"></i></div><div style="flex:1;"><div class="pr-name">How can we help?</div><div class="pr-sub">Search guides or choose a support topic below. For urgent classroom blockers, send a support request.</div><div class="field" style="margin-top:12px;max-width:520px;"><input type="search" id="help-search" placeholder="Search attendance, marks, notes, parent messaging..." oninput="renderHelpGuides(this.value)" onkeydown="handleHelpSearchKey(event)"></div></div><div class="hp-status"><span class="hp-status-dot"></span> All teacher services operational</div></div>
@@ -1428,8 +2269,8 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
 
   <div class="page-view" id="view-generic">
     <div class="content-scroll">
-      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView('dashboard');return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span id="gen-bc">Module</span></div><div class="page-title" id="gen-title">Section View</div><div class="page-subtitle" id="gen-sub">Educator account information.</div></div><button class="btn-navy" onclick="switchMainView('dashboard')"><i class="ti ti-arrow-left"></i> Return to Dashboard</button></div>
-      <div class="overview-card" style="text-align:center;padding:60px 20px;"><div style="width:60px;height:60px;border-radius:50%;background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;"><i class="ti ti-layout-grid" id="gen-icon"></i></div><h3 style="font-size:18px;font-weight:700;color:var(--navy);" id="gen-head">Educator View</h3><p style="font-size:13px;color:var(--faint);max-width:440px;margin:8px auto 20px;" id="gen-desc">This module is part of the standardized Ubuntufy Teacher Portal Suite.</p><div style="display:flex;gap:10px;justify-content:center;"><button class="btn-navy" onclick="switchMainView('dashboard')"><i class="ti ti-layout-dashboard"></i> Back to Dashboard</button><button class="btn-outline" onclick="openSMSModal()"><i class="ti ti-send"></i> Contact Parents</button></div></div>
+      <div class="page-header"><div><div class="breadcrumb"><a href="#" onclick="switchMainView(&#39;dashboard&#39;);return false;">Dashboard</a><i class="ti ti-chevron-right"></i><span id="gen-bc">Module</span></div><div class="page-title" id="gen-title">Section View</div><div class="page-subtitle" id="gen-sub">Educator account information.</div></div><button class="btn-navy" onclick="switchMainView(&#39;dashboard&#39;)"><i class="ti ti-arrow-left"></i> Return to Dashboard</button></div>
+      <div class="overview-card" style="text-align:center;padding:60px 20px;"><div style="width:60px;height:60px;border-radius:50%;background:var(--navy-pale);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;"><i class="ti ti-layout-grid" id="gen-icon"></i></div><h3 style="font-size:18px;font-weight:700;color:var(--navy);" id="gen-head">Educator View</h3><p style="font-size:13px;color:var(--faint);max-width:440px;margin:8px auto 20px;" id="gen-desc">This module is part of the standardized Ubuntufy Teacher Portal Suite.</p><div style="display:flex;gap:10px;justify-content:center;"><button class="btn-navy" onclick="switchMainView(&#39;dashboard&#39;)"><i class="ti ti-layout-dashboard"></i> Back to Dashboard</button><button class="btn-outline" onclick="openSMSModal()"><i class="ti ti-send"></i> Contact Parents</button></div></div>
     </div>
     <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> System Status: Online</span></div><div class="footer-right">© 2026 Ubuntufy Teacher Suite</div></footer>
   </div>
@@ -1443,7 +2284,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
       <div class="drawer-name" id="dr-name">Learner Name</div>
       <div class="drawer-meta-row"><span id="dr-id"><i class="ti ti-id"></i> STU-00000</span><span>•</span><span id="dr-grade"><i class="ti ti-school"></i> Grade 10</span><span>•</span><span class="status-pill active" id="dr-status"><i class="ti ti-circle-check"></i> Present</span></div>
     </div>
-    <div class="tabs"><button class="tab active" onclick="switchDrawerTab('overview', this)">Overview</button><button class="tab" onclick="switchDrawerTab('marks', this)">Marks</button><button class="tab" onclick="switchDrawerTab('attendance', this)">Attendance</button><button class="tab" onclick="switchDrawerTab('contact', this)">Parent Contact</button></div>
+    <div class="tabs"><button class="tab active" onclick="switchDrawerTab(&#39;overview&#39;, this)">Overview</button><button class="tab" onclick="switchDrawerTab(&#39;marks&#39;, this)">Marks</button><button class="tab" onclick="switchDrawerTab(&#39;attendance&#39;, this)">Attendance</button><button class="tab" onclick="switchDrawerTab(&#39;contact&#39;, this)">Parent Contact</button></div>
     <div class="drawer-body">
       <div class="tab-panel active" id="dp-overview"><div><div class="drawer-section-title">Academic Summary</div><div class="drawer-info-grid"><div class="info-block"><span class="info-label">Attendance Rate</span><span class="info-val" id="dr-att">92%</span></div><div class="info-block"><span class="info-label">Average Mark</span><span class="info-val" id="dr-avg">74%</span></div><div class="info-block"><span class="info-label">Last Active</span><span class="info-val" id="dr-active">2 hours ago</span></div><div class="info-block"><span class="info-label">Class Stream</span><span class="info-val" id="dr-stream">Grade 10B</span></div></div></div></div>
       <div class="tab-panel" id="dp-marks"><div class="drawer-section-title">Recent Assessment Results</div><div id="dr-marks" style="display:flex;flex-direction:column;gap:8px;"></div></div>
@@ -1454,7 +2295,7 @@ td{padding:12px 18px;font-size:12.5px;color:var(--text);vertical-align:middle;}
   </div>
 </div>
 
-<div class="overlay" id="modal-sms"><div class="sheet"><div class="sheet-hd"><span class="sheet-title">Message Parents</span><button class="sheet-close" onclick="closeSMSModal()"><i class="ti ti-x"></i></button></div><form onsubmit="handleSendSMS(event)"><div class="field"><label>Send To</label><div class="filter-pills" id="sms-mode-chips"><button type="button" class="pill" data-mode="individual" onclick="setSMSMode('individual')">Single guardian</button><button type="button" class="pill active" data-mode="group" onclick="setSMSMode('group')">Class group</button></div></div><div class="field"><label id="sms-target-label">Class group</label><select id="sms-aud" required></select><span id="sms-target-hint" style="display:block;font-size:10.5px;color:var(--faint);line-height:1.45;margin-top:5px;">Everyone in the selected group receives the SMS.</span></div><div class="field"><label>Message (plain text, low-bandwidth)</label><textarea id="sms-text" rows="4" required oninput="calcSMS(this.value)">Dear Parent, this is a reminder that Grade 10B Mathematics homework is due on Friday. Kind regards, Dr. Moyo.</textarea><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:4px;"><span id="sms-counter">0 / 160 characters (1 SMS segment)</span><span style="color:var(--green);font-weight:600;">Gateway: Connected</span></div></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="closeSMSModal()">Cancel</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Send Message</button></div></form></div></div>
+<div class="overlay" id="modal-sms"><div class="sheet"><div class="sheet-hd"><span class="sheet-title">Message Parents</span><button class="sheet-close" onclick="closeSMSModal()"><i class="ti ti-x"></i></button></div><form onsubmit="handleSendSMS(event)"><div class="field"><label>Send To</label><div class="filter-pills" id="sms-mode-chips"><button type="button" class="pill" data-mode="individual" onclick="setSMSMode(&#39;individual&#39;)">Single guardian</button><button type="button" class="pill active" data-mode="group" onclick="setSMSMode(&#39;group&#39;)">Class group</button></div></div><div class="field"><label id="sms-target-label">Class group</label><select id="sms-aud" required></select><span id="sms-target-hint" style="display:block;font-size:10.5px;color:var(--faint);line-height:1.45;margin-top:5px;">Everyone in the selected group receives the SMS.</span></div><div class="field"><label>Message (plain text, low-bandwidth)</label><textarea id="sms-text" rows="4" required oninput="calcSMS(this.value)">Dear Parent, this is a reminder that Grade 10B Mathematics homework is due on Friday. Kind regards, Dr. Moyo.</textarea><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:4px;"><span id="sms-counter">0 / 160 characters (1 SMS segment)</span><span style="color:var(--green);font-weight:600;">Gateway: Connected</span></div></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="closeSMSModal()">Cancel</button><button type="submit" class="btn-navy" style="flex:2;"><i class="ti ti-send"></i> Send Message</button></div></form></div></div>
 
 <div class="overlay" id="modal-export"><div class="sheet" style="width:480px;"><div class="sheet-hd"><span class="sheet-title">Export Educator Data</span><button class="sheet-close" onclick="closeExportModal()"><i class="ti ti-x"></i></button></div><div class="field"><label>Report Type</label><select id="exp-type"><option>Term 4 Class Marksheet</option><option>Class Attendance Register</option><option>Learner Contact Directory</option><option>Assessment Capture Summary</option></select></div><div class="field"><label>Format</label><select><option>PDF Document</option><option>Excel / CSV Spreadsheet</option></select></div><div class="sheet-actions"><button type="button" class="btn-outline" style="flex:1;" onclick="closeExportModal()">Close</button><button type="button" class="btn-navy" style="flex:2;" onclick="downloadReport()"><i class="ti ti-download"></i> Generate &amp; Download</button></div></div></div>
 
@@ -2402,9 +3243,15 @@ document.addEventListener('click', () => {
   document.getElementById('profile-dropdown').classList.remove('open');
 });
 function markAllNotificationsRead() {
-  document.getElementById('tb-notif-count').style.display = 'none';
-  document.querySelectorAll('.notif-item.unread').forEach(el => el.classList.remove('unread'));
-  showToast('All notifications marked as read.', 'var(--navy)');
+  document.getElementById("tb-notif-count").style.display = "none";
+  const title = document.querySelector(".notif-title");
+  if (title) title.textContent = "Notifications (0 unread)";
+  const db = document.getElementById("dash-notif-badge");
+  const dv = document.getElementById("dash-notif-val");
+  if (db) db.textContent = "0";
+  if (dv) dv.textContent = "0";
+  document.querySelectorAll(".notif-item.unread").forEach(el => el.classList.remove("unread"));
+  showToast("All notifications marked as read.", "var(--navy)");
 }
 
 function handleUniversalSearch(q) {
@@ -2434,14 +3281,37 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function showToast(msg, bg) {
-  const toast = document.getElementById('toast');
-  document.getElementById('toast-msg').textContent = msg;
-  toast.style.background = bg || 'var(--navy)';
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3200);
+function showToast(msg, accent) {
+  const toast = document.getElementById("toast");
+  document.getElementById("toast-msg").textContent = msg;
+  toast.style.borderColor = accent || "var(--amber)";
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3200);
 }
 </script>
-<script src="../shared-logout.js"></script>
-</body>
-</html>
+
+<div class="overlay" id="modal-logout" onclick="if(event.target===this)closeLogoutModal()">
+  <div class="sheet" style="max-width:420px;">
+    <div class="sheet-hd">
+      <span class="sheet-title">Sign out of Teacher Portal?</span>
+      <button type="button" class="sheet-close" onclick="closeLogoutModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.55;">Any unsaved attendance drafts or marks will remain on this device, and you will return to the Ubuntufy portal selection screen.</p>
+    <div class="sheet-actions" style="justify-content:flex-end;">
+      <button type="button" class="btn-outline" onclick="closeLogoutModal()">Stay signed in</button>
+      <a class="btn-navy" href="../portalselection.html" style="text-decoration:none;"><i class="ti ti-logout"></i> Sign out</a>
+    </div>
+  </div>
+</div>
+<script>
+function handleLogout() {
+  document.getElementById("profile-dropdown")?.classList.remove("open");
+  document.getElementById("modal-logout")?.classList.add("open");
+}
+function closeLogoutModal() {
+  document.getElementById("modal-logout")?.classList.remove("open");
+}
+</script>
+
+
+</body></html>

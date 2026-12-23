@@ -1,0 +1,1804 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubuntufy — Admin Help &amp; Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style data-stitch-css-vh="03b3069a0282d9a4===
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --surface-lowest:#00152d;
+  --surface-low:#022448;
+  --surface-mid:#1e3a5f;
+  --surface-high:#2d486d;
+  --text:#f1f0f4;
+  --muted:#c4c6cf;
+  --faint:#8aa4cf;
+  --primary:#adc8f5;
+  --on-primary:#001c3b;
+  --primary-fixed:#d5e3ff;
+  --amber:#fea619;
+  --amber-soft:#ffb95f;
+  --on-amber:#2a1700;
+  --amber-bg:rgba(254,166,25,0.16);
+  --green:#7ffc97;
+  --green-dim:#62df7d;
+  --green-bg:#004319;
+  --red:#ffdad6;
+  --red-bg:#93000a;
+  --purple:#d0bcff;
+  --purple-bg:#362463;
+  --teal:#6ff7d9;
+  --teal-bg:#00382d;
+  --r:12px;
+  --r-md:16px;
+  --r-lg:20px;
+  --pill:9999px;
+  --sidebar-w:256px;
+  --sidebar-collapsed:68px;
+  --tr:.22s cubic-bezier(.4,0,.2,1);
+  --shadow-sm:0 4px 16px rgba(0,12,28,.28);
+  --shadow-md:0 10px 28px rgba(0,12,28,.4);
+  --shadow-lg:0 18px 44px rgba(0,12,28,.58);
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{
+  font-family:&#39;Atkinson Hyperlegible Next&#39;,-apple-system,BlinkMacSystemFont,&#39;Segoe UI&#39;,Roboto,sans-serif;
+  background:linear-gradient(135deg,#001c3b 0%,#022448 52%,#1e3a5f 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  display:flex;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;color:inherit}
+
+/* Sidebar */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--surface-lowest);
+  border-right:1px solid var(--surface-high);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;left:0;bottom:0;
+  z-index:50;
+  transition:width var(--tr),transform var(--tr);
+  overflow:hidden;
+}
+.sidebar.collapsed{width:var(--sidebar-collapsed)}
+.sidebar-brand{
+  padding:0 18px;
+  border-bottom:1px solid var(--surface-high);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+  height:64px;
+}
+.brand-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--amber) 0%,var(--amber-soft) 100%);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 12px rgba(254,166,25,.28);
+}
+.brand-icon span{font-size:17px;font-weight:700;color:var(--on-amber)}
+.brand-text{overflow:hidden;transition:opacity var(--tr),width var(--tr);white-space:nowrap}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none}
+.sidebar.collapsed .sidebar-brand{padding:0 15px;justify-content:center;gap:0}
+.brand-name{font-size:19px;font-weight:700;color:var(--text);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.brand-name em{font-style:normal;color:var(--amber)}
+.portal-badge{
+  font-size:9px;font-weight:700;padding:2px 7px;
+  background:var(--amber-bg);color:var(--amber);
+  border:1px solid rgba(254,166,25,.35);
+  border-radius:var(--pill);text-transform:uppercase;letter-spacing:.05em;
+}
+.brand-sub{font-size:11px;color:var(--faint);font-weight:600;margin-top:1px}
+.sidebar-nav{
+  flex:1;padding:12px 10px;
+  display:flex;flex-direction:column;gap:2px;
+  overflow-y:auto;overflow-x:hidden;
+}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:var(--surface-high);border-radius:10px}
+.nav-section-title{
+  font-size:10px;font-weight:700;color:var(--faint);
+  text-transform:uppercase;letter-spacing:.08em;
+  padding:12px 10px 4px;white-space:nowrap;
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-section-title{opacity:0;height:0;padding:0;margin:0;overflow:hidden}
+.nav-link{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:var(--pill);
+  font-size:13px;font-weight:600;color:var(--muted);
+  cursor:pointer;transition:all .14s;white-space:nowrap;
+  position:relative;border:none;background:transparent;
+  width:100%;text-align:left;text-decoration:none;
+}
+.nav-link i{font-size:18px;flex-shrink:0;color:var(--faint)}
+.nav-link .nl{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;transition:opacity var(--tr)}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none}
+.nav-link:hover{background:var(--surface-mid);color:var(--text)}
+.nav-link:hover i{color:var(--primary)}
+.nav-link.active{
+  background:rgba(173,200,245,.16);
+  color:var(--primary-fixed);
+  border:1px solid rgba(173,200,245,.28);
+}
+.nav-link.active i{color:var(--amber)}
+.nav-pill-badge{
+  font-size:10px;font-weight:700;padding:2px 7px;
+  border-radius:var(--pill);background:var(--surface-mid);color:var(--muted);
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-pill-badge{opacity:0}
+.nav-pill-badge.amber{background:var(--amber-bg);color:var(--amber)}
+.nav-pill-badge.alert{background:var(--red-bg);color:var(--red)}
+.sidebar.collapsed .nav-link::before{
+  content:attr(data-label);
+  position:absolute;left:calc(var(--sidebar-collapsed) + 8px);
+  background:var(--surface-lowest);color:var(--text);
+  border:1px solid var(--surface-high);
+  padding:6px 12px;border-radius:var(--r);
+  font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .15s;z-index:200;box-shadow:var(--shadow-md);
+}
+.sidebar.collapsed .nav-link:hover::before{opacity:1}
+.sidebar-bottom{
+  padding:12px 10px;border-top:1px solid var(--surface-high);
+  flex-shrink:0;background:var(--surface-lowest);
+  display:flex;flex-direction:column;gap:8px;
+}
+.start-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 14px;background:var(--amber);color:var(--on-amber);
+  border:none;border-radius:var(--pill);font-size:13px;font-weight:700;
+  cursor:pointer;white-space:nowrap;overflow:hidden;
+  transition:all var(--tr);width:100%;
+  box-shadow:0 4px 14px rgba(254,166,25,.24);
+}
+.start-btn i{font-size:17px;flex-shrink:0}
+.start-btn .sb-text{transition:opacity var(--tr)}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden}
+.start-btn:hover{background:var(--amber-soft);transform:translateY(-1px)}
+.school-meta-pill{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 10px;border-radius:var(--pill);
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;
+}
+.school-meta-pill i{color:var(--primary);font-size:14px;flex-shrink:0}
+.sidebar.collapsed .school-meta-text{opacity:0;width:0;overflow:hidden}
+.sidebar-toggle{
+  position:fixed;top:18px;left:calc(var(--sidebar-w) - 14px);z-index:60;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:left var(--tr),background .15s;
+  color:var(--muted);font-size:16px;box-shadow:var(--shadow-sm);
+}
+.sidebar-toggle:hover{background:var(--surface-mid);color:var(--text)}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px)}
+
+/* Main &amp; Topbar */
+.main{
+  margin-left:var(--sidebar-w);
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;
+  min-height:100vh;
+  transition:margin-left var(--tr);
+}
+.main.collapsed{margin-left:var(--sidebar-collapsed)}
+.topbar{
+  position:sticky;top:0;
+  background:var(--surface-lowest);
+  border-bottom:1px solid var(--surface-high);
+  padding:0 28px;height:64px;min-height:64px;
+  display:flex;align-items:center;gap:16px;
+  flex-shrink:0;z-index:40;
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-title-wrap{display:flex;flex-direction:column}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.topbar-sub{font-size:11px;color:var(--faint)}
+.mobile-menu-btn{
+  display:none;width:36px;height:36px;border-radius:var(--r);
+  border:1px solid var(--surface-high);background:var(--surface-low);
+  color:var(--text);font-size:19px;cursor:pointer;
+  align-items:center;justify-content:center;
+}
+.search-bar{flex:1;max-width:420px;position:relative;margin-left:12px}
+.search-bar i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px}
+.search-bar input{
+  width:100%;padding:9px 44px 9px 38px;
+  border:1px solid var(--surface-high);border-radius:var(--pill);
+  font-size:13px;background:var(--surface-low);color:var(--text);
+  outline:none;transition:all .15s;
+}
+.search-bar input::placeholder{color:var(--faint)}
+.search-bar input:focus{border-color:var(--primary);background:var(--surface-mid)}
+.search-shortcut{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:10px;font-weight:700;color:var(--faint);
+  background:var(--surface-mid);border:1px solid var(--surface-high);
+  border-radius:6px;padding:2px 6px;
+}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.date-chip{
+  display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-low);
+  border:1px solid var(--surface-high);
+  padding:6px 12px;border-radius:var(--pill);white-space:nowrap;
+}
+.date-chip i{font-size:15px;color:var(--amber)}
+.topbar-icon{
+  position:relative;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--muted);cursor:pointer;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  transition:all .15s;
+}
+.topbar-icon:hover{background:var(--surface-mid);color:var(--text)}
+.notif-badge-pill{
+  position:absolute;top:-3px;right:-3px;
+  background:var(--amber);color:var(--on-amber);
+  font-size:9px;font-weight:700;min-width:17px;height:17px;
+  border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;
+}
+.notif-dropdown{
+  display:none;position:absolute;top:46px;right:-60px;width:330px;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:12px;z-index:120;
+}
+.notif-dropdown.open{display:block}
+.notif-dropdown-title{
+  font-size:12px;font-weight:700;color:var(--text);
+  padding:2px 4px 8px;border-bottom:1px solid var(--surface-high);margin-bottom:6px;
+}
+.notif-dropdown-item{
+  padding:9px 8px;border-radius:var(--r);cursor:pointer;
+  display:flex;gap:10px;align-items:flex-start;font-size:12px;
+  color:var(--muted);line-height:1.45;
+}
+.notif-dropdown-item:hover{background:var(--surface-mid)}
+.notif-dropdown-item i{font-size:16px;color:var(--amber);flex-shrink:0;margin-top:2px}
+.notif-dropdown-item strong{display:block;color:var(--text);font-size:12px;margin-bottom:2px}
+.topbar-user{
+  display:flex;align-items:center;gap:10px;padding-left:12px;
+  border-left:1px solid var(--surface-high);cursor:pointer;position:relative;
+}
+.user-name{font-size:12px;font-weight:700;color:var(--text)}
+.user-role{font-size:10.5px;color:var(--faint)}
+.user-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--amber);color:var(--on-amber);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.user-chevron{font-size:16px;color:var(--faint)}
+.profile-dropdown{
+  display:none;position:absolute;top:48px;right:0;width:215px;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:100;
+}
+.profile-dropdown.open{display:block}
+.profile-dropdown button{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;
+  border:none;background:transparent;border-radius:var(--r);
+  font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:left;
+}
+.profile-dropdown button:hover{background:var(--surface-mid);color:var(--text)}
+
+/* Content Area */
+.page-view{display:flex;flex-direction:column;flex:1}
+.content-scroll{
+  flex:1;padding:26px 28px 40px;
+  display:flex;flex-direction:column;gap:22px;
+  max-width:1400px;width:100%;margin:0 auto;
+}
+.page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--faint);margin-bottom:8px}
+.breadcrumb a{color:var(--primary);text-decoration:none;font-weight:600}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb i{font-size:13px}
+.page-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.18;letter-spacing:-.02em}
+.page-subtitle{font-size:13.5px;color:var(--muted);margin-top:6px;max-width:760px;line-height:1.55}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.help-search{position:relative;flex:1;min-width:260px;max-width:380px}
+.help-search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px}
+.help-search input{
+  width:100%;padding:10px 58px 10px 38px;
+  border:1px solid var(--surface-high);border-radius:var(--pill);
+  font-size:13px;background:var(--surface-lowest);color:var(--text);
+  outline:none;transition:all .15s;
+}
+.help-search input::placeholder{color:var(--faint)}
+.help-search input:focus{border-color:var(--primary);background:var(--surface-low)}
+
+/* Buttons &amp; Badges */
+.btn-primary,.btn-outline,.btn-clear{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 18px;border-radius:var(--pill);font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .15s;text-decoration:none;border:none;white-space:nowrap;
+}
+.btn-primary{
+  background:var(--amber);color:var(--on-amber);
+  box-shadow:0 4px 14px rgba(254,166,25,.24);
+}
+.btn-primary:hover{background:var(--amber-soft);transform:translateY(-1px)}
+.btn-outline{
+  background:var(--surface-mid);color:var(--text);
+  border:1px solid var(--surface-high);
+}
+.btn-outline:hover{background:var(--surface-high);border-color:var(--primary)}
+.btn-clear{
+  padding:7px 13px;background:var(--surface-mid);color:var(--muted);
+  border:1px solid var(--surface-high);font-size:12px;
+}
+.btn-clear:hover{background:var(--surface-high);color:var(--text)}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-title{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.section-sub{font-size:12.5px;color:var(--faint);margin-top:3px}
+.mini-badge{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--pill);
+  background:var(--surface-mid);color:var(--muted);
+  border:1px solid var(--surface-high);white-space:nowrap;
+}
+.mini-badge.amber{background:var(--amber-bg);color:var(--amber);border-color:rgba(254,166,25,.35)}
+.mini-badge.green{background:var(--green-bg);color:var(--green);border-color:rgba(127,252,151,.3)}
+.mini-badge.blue{background:rgba(173,200,245,.16);color:var(--primary-fixed);border-color:rgba(173,200,245,.3)}
+
+/* Cards */
+.settings-card{
+  background:var(--surface-low);
+  border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.settings-card-hd{
+  padding:18px 22px;
+  border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.settings-card-hd h2{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.settings-card-hd p{font-size:12.5px;color:var(--faint);margin-top:3px}
+.settings-card-bd{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.settings-card-ft{
+  padding:14px 22px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.ft-note{font-size:11.5px;color:var(--faint);line-height:1.4}
+.ft-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Overview Grid */
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.overview-card{
+  text-align:left;background:var(--surface-low);
+  border:1px solid var(--surface-high);border-radius:var(--r-lg);
+  padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:10px;
+  box-shadow:var(--shadow-sm);transition:all .16s;min-height:156px;
+}
+.overview-card:hover{border-color:var(--primary);background:var(--surface-mid);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.overview-icon{
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(173,200,245,.16);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.overview-icon.green{background:var(--green-bg);color:var(--green)}
+.overview-icon.amber{background:var(--amber-bg);color:var(--amber)}
+.overview-icon.blue{background:var(--teal-bg);color:var(--teal)}
+.overview-title{font-size:15px;font-weight:700;color:var(--text)}
+.overview-desc{font-size:12px;color:var(--muted);line-height:1.5;flex:1}
+.overview-link{font-size:11.5px;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:5px}
+
+/* Tabs &amp; Toolbar */
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:14px 22px;border-bottom:1px solid var(--surface-high);
+}
+.tab-btn{
+  padding:7px 13px;border:1px solid var(--surface-high);
+  background:var(--surface-lowest);color:var(--muted);
+  border-radius:var(--pill);font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .14s;
+}
+.tab-btn:hover{border-color:var(--primary);color:var(--text)}
+.tab-btn.active{background:var(--amber);border-color:var(--amber);color:var(--on-amber);font-weight:700}
+.toolbar{
+  padding:14px 22px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+}
+.toolbar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar input,.toolbar select{
+  padding:8px 12px;border:1px solid var(--surface-high);
+  border-radius:var(--pill);font-size:12.5px;
+  background:var(--surface-low);color:var(--text);outline:none;
+}
+.toolbar input::placeholder{color:var(--faint)}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--primary)}
+.toolbar-label{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+
+/* Help Centre Categories */
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px 22px}
+.help-card{
+  border:1px solid var(--surface-high);border-radius:var(--r-md);
+  overflow:hidden;background:var(--surface-lowest);
+}
+.help-card-hd{
+  padding:13px 16px;background:var(--surface-mid);
+  border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:center;gap:10px;
+}
+.help-card-hd i{font-size:18px;color:var(--amber)}
+.help-card-hd h3{font-size:13.5px;font-weight:700;color:var(--text);flex:1}
+.article-list{padding:8px}
+.article-item{
+  width:100%;border:none;background:transparent;text-align:left;
+  padding:10px 12px;border-radius:var(--r);cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;transition:background .14s;
+}
+.article-item:hover{background:var(--surface-mid)}
+.article-item i{font-size:16px;color:var(--primary);margin-top:2px;flex-shrink:0}
+.article-item strong{display:block;font-size:12.5px;color:var(--text)}
+.article-item span{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+
+/* FAQ */
+.faq-list{padding:16px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  border:1px solid var(--surface-high);border-radius:var(--r-md);
+  overflow:hidden;background:var(--surface-lowest);
+}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:14px 16px;border:none;background:transparent;
+  cursor:pointer;font-size:13px;font-weight:700;color:var(--text);text-align:left;
+}
+.faq-q:hover{background:var(--surface-mid)}
+.faq-q i{font-size:17px;color:var(--faint);transition:transform .18s}
+.faq-item.open .faq-q i{transform:rotate(90deg);color:var(--amber)}
+.faq-a{
+  display:none;padding:0 16px 14px;font-size:12.5px;color:var(--muted);
+  line-height:1.65;border-top:1px solid var(--surface-high);
+}
+.faq-item.open .faq-a{display:block;padding-top:12px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.span-2{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.field label .req{color:var(--amber);margin-left:3px}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--surface-high);
+  border-radius:var(--r);font-size:13px;color:var(--text);
+  background:var(--surface-lowest);outline:none;transition:all .15s;
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);background:var(--surface-mid)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);background:rgba(147,0,10,.22)}
+.field .hint{font-size:11px;color:var(--faint);line-height:1.4}
+.field .err{display:none;font-size:11px;font-weight:600;color:var(--red)}
+.field.invalid .err{display:block}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.char-count{font-size:11px;color:var(--faint);font-weight:600}
+.error-box{
+  display:none;padding:12px 14px;border-radius:var(--r);
+  background:var(--red-bg);border:1px solid rgba(255,218,214,.3);
+  color:var(--red);font-size:12.5px;line-height:1.5;
+}
+.error-box.show{display:block}
+.error-box strong{display:block;margin-bottom:3px}
+
+/* Table */
+.responsive-table-wrap{overflow-x:auto}
+.ticket-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:900px}
+.ticket-table th{
+  text-align:left;padding:12px 16px;background:var(--surface-mid);
+  border-bottom:1px solid var(--surface-high);
+  font-size:10.5px;font-weight:700;color:var(--faint);
+  text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;
+}
+.ticket-table td{
+  padding:13px 16px;border-bottom:1px solid var(--surface-high);
+  vertical-align:middle;color:var(--muted);
+}
+.ticket-table tbody tr:hover{background:rgba(30,58,95,.55)}
+.ticket-table tbody tr:last-child td{border-bottom:none}
+.ticket-ref{font-weight:700;color:var(--primary-fixed);white-space:nowrap}
+.ticket-subject{font-weight:700;color:var(--text);max-width:260px}
+.ticket-sub{font-size:11px;color:var(--faint);margin-top:3px}
+.status-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:var(--pill);
+  font-size:11px;font-weight:700;white-space:nowrap;
+  background:var(--surface-mid);color:var(--muted);
+}
+.status-badge::before{content:&#39;&#39;;width:6px;height:6px;border-radius:50%;background:currentColor}
+.status-badge.open{background:rgba(173,200,245,.16);color:var(--primary-fixed)}
+.status-badge.progress{background:var(--amber-bg);color:var(--amber)}
+.status-badge.awaiting{background:var(--purple-bg);color:var(--purple)}
+.status-badge.resolved{background:var(--green-bg);color:var(--green)}
+.status-badge.closed{background:var(--surface-mid);color:var(--faint)}
+.status-badge.low{background:var(--surface-mid);color:var(--muted)}
+.status-badge.normal{background:rgba(173,200,245,.16);color:var(--primary-fixed)}
+.status-badge.high{background:var(--amber-bg);color:var(--amber)}
+.status-badge.urgent{background:var(--red-bg);color:var(--red)}
+.table-footer{
+  padding:13px 22px;border-top:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;background:var(--surface-lowest);
+}
+.page-info{font-size:11.5px;color:var(--faint)}
+.page-btns{display:flex;gap:6px;flex-wrap:wrap}
+.page-btn{
+  min-width:32px;height:32px;padding:0 10px;
+  border:1px solid var(--surface-high);background:var(--surface-low);
+  color:var(--muted);border-radius:var(--pill);
+  font-size:12px;font-weight:700;cursor:pointer;
+}
+.page-btn:hover{border-color:var(--primary);color:var(--text)}
+.page-btn.active{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Empty State &amp; Contact */
+.empty-state{
+  padding:36px 20px;display:flex;flex-direction:column;
+  align-items:center;text-align:center;gap:8px;color:var(--faint);
+}
+.empty-state i{font-size:36px;color:var(--primary)}
+.empty-state h3{font-size:15px;color:var(--text)}
+.empty-state p{font-size:12.5px;max-width:360px;line-height:1.5;color:var(--muted)}
+
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.contact-card{
+  padding:16px;border:1px solid var(--surface-high);
+  border-radius:var(--r-md);background:var(--surface-lowest);
+}
+.contact-card i{font-size:20px;color:var(--amber)}
+.contact-label{font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+.contact-value{font-size:13px;font-weight:700;color:var(--text);margin-top:5px;line-height:1.4}
+.contact-sub{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+.demo-note{
+  display:flex;align-items:center;gap:9px;padding:11px 14px;
+  border-radius:var(--r);background:var(--amber-bg);
+  border:1px solid rgba(254,166,25,.3);
+  color:var(--amber-soft);font-size:12px;line-height:1.45;
+}
+.demo-note i{font-size:17px;flex-shrink:0;color:var(--amber)}
+
+/* Modals / Overlays */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,12,28,.72);z-index:200;
+  align-items:center;justify-content:center;padding:20px;
+}
+.overlay.open{display:flex}
+.sheet{
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  width:min(620px,100%);max-height:min(86vh,820px);
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:sheetIn .2s ease-out;
+}
+.sheet.wide{width:min(820px,100%)}
+.sheet.narrow{width:min(520px,100%)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sheet-hd{
+  padding:18px 22px;border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.sheet-kicker{font-size:10.5px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.sheet-title{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.01em;line-height:1.3}
+.sheet-close{
+  width:34px;height:34px;border-radius:var(--pill);
+  border:1px solid var(--surface-high);background:var(--surface-mid);
+  color:var(--muted);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sheet-close:hover{background:var(--surface-high);color:var(--text)}
+.sheet-bd{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.sheet-ft{
+  padding:14px 22px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.article-intro{font-size:13.5px;color:var(--muted);line-height:1.65}
+.article-steps{display:flex;flex-direction:column;gap:10px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--amber);color:var(--on-amber);
+  font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.step-text{font-size:13px;color:var(--text);line-height:1.55;padding-top:2px}
+.callout{
+  padding:12px 14px;border-radius:var(--r);font-size:12px;
+  line-height:1.55;display:flex;gap:10px;align-items:flex-start;
+}
+.callout i{font-size:18px;flex-shrink:0}
+.callout.tip{background:rgba(173,200,245,.14);border:1px solid rgba(173,200,245,.28);color:var(--primary-fixed)}
+.callout.warning{background:var(--amber-bg);border:1px solid rgba(254,166,25,.3);color:var(--amber-soft)}
+.subheading{font-size:11.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.related-list{display:flex;gap:8px;flex-wrap:wrap}
+.related-btn{
+  padding:7px 12px;border:1px solid var(--surface-high);
+  background:var(--surface-mid);border-radius:var(--pill);
+  font-size:11.5px;font-weight:600;color:var(--primary-fixed);cursor:pointer;
+}
+.related-btn:hover{background:var(--surface-high);border-color:var(--primary)}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.summary-item{padding:12px;border:1px solid var(--surface-high);border-radius:var(--r);background:var(--surface-lowest)}
+.summary-lbl{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.summary-value{font-size:12.5px;font-weight:700;color:var(--text);margin-top:4px}
+.detail-list{display:flex;flex-direction:column;gap:10px}
+.detail-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding-bottom:10px;border-bottom:1px solid var(--surface-high)}
+.detail-row:last-child{border-bottom:none;padding-bottom:0}
+.detail-key{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.detail-val{font-size:12.5px;color:var(--text);line-height:1.55;word-break:break-word}
+.status-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:12px 14px;border:1px solid var(--surface-high);
+  border-radius:var(--r);background:var(--surface-lowest);
+}
+.status-name{font-size:12.5px;font-weight:700;color:var(--text)}
+
+/* Footer &amp; Toast */
+.footer{
+  padding:14px 28px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-shrink:0;flex-wrap:wrap;
+}
+.footer-left{display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--faint);flex-wrap:wrap}
+.footer-left span{display:flex;align-items:center;gap:6px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.footer-right{font-size:11.5px;color:var(--faint)}
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface-lowest);color:var(--text);
+  border:1px solid var(--amber);padding:12px 20px;border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600;z-index:300;
+  transform:translateY(80px);opacity:0;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;max-width:min(440px,calc(100vw - 40px));
+}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast i{font-size:18px;flex-shrink:0;color:var(--amber)}
+.toast.error{border-color:var(--red)}
+.toast.error i{color:var(--red)}
+
+@media(max-width:1250px){
+  .overview-grid,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-grid{grid-template-columns:1fr}
+}
+@media(max-width:960px){
+  .form-grid,.summary-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:var(--shadow-lg)}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .sidebar.collapsed{width:var(--sidebar-w)}
+  .sidebar.collapsed .brand-text,.sidebar.collapsed .nav-link .nl,.sidebar.collapsed .nav-pill-badge,.sidebar.collapsed .nav-section-title{opacity:1;width:auto;height:auto;pointer-events:auto;padding:initial;margin:initial}
+  .sidebar-toggle{display:none}
+  .mobile-menu-btn{display:flex}
+  .main,.main.collapsed{margin-left:0}
+  .topbar{padding:0 14px;gap:10px}
+  .search-bar{display:none}
+  .topbar-right{gap:8px}
+  .topbar-user{padding-left:8px}
+  .user-name,.user-role,.user-chevron{display:none}
+  .content-scroll{padding:18px 14px 30px}
+  .page-header{flex-direction:column;align-items:flex-start}
+  .header-actions{width:100%}
+  .help-search{max-width:none;min-width:0;width:100%}
+  .header-actions .btn-primary{width:100%}
+  .settings-card-hd,.settings-card-bd,.settings-card-ft{padding:16px}
+  .toolbar{padding:12px 16px}
+  .category-grid{padding:14px 16px}
+  .faq-list{padding:12px 16px 16px}
+  .detail-row{grid-template-columns:1fr;gap:4px}
+  .sheet{width:100%;max-height:92vh}
+  .sheet-hd,.sheet-bd,.sheet-ft{padding:16px}
+  .footer{padding:12px 14px}
+  .footer-left{gap:10px;flex-wrap:wrap}
+  .notif-dropdown{right:-40px;width:min(330px,calc(100vw - 28px))}
+}
+@media(max-width:480px){
+  .page-title{font-size:23px}
+  .overview-grid,.contact-grid{grid-template-columns:1fr}
+  .settings-card-ft .ft-actions{width:100%}
+  .settings-card-ft .ft-actions button{flex:1}
+  .tabs{padding:12px 16px}
+}
+">
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --surface-lowest:#00152d;
+  --surface-low:#022448;
+  --surface-mid:#1e3a5f;
+  --surface-high:#2d486d;
+  --text:#f1f0f4;
+  --muted:#c4c6cf;
+  --faint:#8aa4cf;
+  --primary:#adc8f5;
+  --on-primary:#001c3b;
+  --primary-fixed:#d5e3ff;
+  --amber:#fea619;
+  --amber-soft:#ffb95f;
+  --on-amber:#2a1700;
+  --amber-bg:rgba(254,166,25,0.16);
+  --green:#7ffc97;
+  --green-dim:#62df7d;
+  --green-bg:#004319;
+  --red:#ffdad6;
+  --red-bg:#93000a;
+  --purple:#d0bcff;
+  --purple-bg:#362463;
+  --teal:#6ff7d9;
+  --teal-bg:#00382d;
+  --r:12px;
+  --r-md:16px;
+  --r-lg:20px;
+  --pill:9999px;
+  --sidebar-w:256px;
+  --sidebar-collapsed:68px;
+  --tr:.22s cubic-bezier(.4,0,.2,1);
+  --shadow-sm:0 4px 16px rgba(0,12,28,.28);
+  --shadow-md:0 10px 28px rgba(0,12,28,.4);
+  --shadow-lg:0 18px 44px rgba(0,12,28,.58);
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{
+  font-family:'Atkinson Hyperlegible Next',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:linear-gradient(135deg,#001c3b 0%,#022448 52%,#1e3a5f 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  display:flex;
+  min-height:1024px;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;color:inherit}
+
+/* Sidebar */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--surface-lowest);
+  border-right:1px solid var(--surface-high);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;left:0;bottom:0;
+  z-index:50;
+  transition:width var(--tr),transform var(--tr);
+  overflow:hidden;
+}
+.sidebar.collapsed{width:var(--sidebar-collapsed)}
+.sidebar-brand{
+  padding:0 18px;
+  border-bottom:1px solid var(--surface-high);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+  height:64px;
+}
+.brand-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--amber) 0%,var(--amber-soft) 100%);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 12px rgba(254,166,25,.28);
+}
+.brand-icon span{font-size:17px;font-weight:700;color:var(--on-amber)}
+.brand-text{overflow:hidden;transition:opacity var(--tr),width var(--tr);white-space:nowrap}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none}
+.sidebar.collapsed .sidebar-brand{padding:0 15px;justify-content:center;gap:0}
+.brand-name{font-size:19px;font-weight:700;color:var(--text);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.brand-name em{font-style:normal;color:var(--amber)}
+.portal-badge{
+  font-size:9px;font-weight:700;padding:2px 7px;
+  background:var(--amber-bg);color:var(--amber);
+  border:1px solid rgba(254,166,25,.35);
+  border-radius:var(--pill);text-transform:uppercase;letter-spacing:.05em;
+}
+.brand-sub{font-size:11px;color:var(--faint);font-weight:600;margin-top:1px}
+.sidebar-nav{
+  flex:1;padding:12px 10px;
+  display:flex;flex-direction:column;gap:2px;
+  overflow-y:auto;overflow-x:hidden;
+}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:var(--surface-high);border-radius:10px}
+.nav-section-title{
+  font-size:10px;font-weight:700;color:var(--faint);
+  text-transform:uppercase;letter-spacing:.08em;
+  padding:12px 10px 4px;white-space:nowrap;
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-section-title{opacity:0;height:0;padding:0;margin:0;overflow:hidden}
+.nav-link{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:var(--pill);
+  font-size:13px;font-weight:600;color:var(--muted);
+  cursor:pointer;transition:all .14s;white-space:nowrap;
+  position:relative;border:none;background:transparent;
+  width:100%;text-align:left;text-decoration:none;
+}
+.nav-link i{font-size:18px;flex-shrink:0;color:var(--faint)}
+.nav-link .nl{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;transition:opacity var(--tr)}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none}
+.nav-link:hover{background:var(--surface-mid);color:var(--text)}
+.nav-link:hover i{color:var(--primary)}
+.nav-link.active{
+  background:rgba(173,200,245,.16);
+  color:var(--primary-fixed);
+  border:1px solid rgba(173,200,245,.28);
+}
+.nav-link.active i{color:var(--amber)}
+.nav-pill-badge{
+  font-size:10px;font-weight:700;padding:2px 7px;
+  border-radius:var(--pill);background:var(--surface-mid);color:var(--muted);
+  transition:opacity var(--tr);
+}
+.sidebar.collapsed .nav-pill-badge{opacity:0}
+.nav-pill-badge.amber{background:var(--amber-bg);color:var(--amber)}
+.nav-pill-badge.alert{background:var(--red-bg);color:var(--red)}
+.sidebar.collapsed .nav-link::before{
+  content:attr(data-label);
+  position:absolute;left:calc(var(--sidebar-collapsed) + 8px);
+  background:var(--surface-lowest);color:var(--text);
+  border:1px solid var(--surface-high);
+  padding:6px 12px;border-radius:var(--r);
+  font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .15s;z-index:200;box-shadow:var(--shadow-md);
+}
+.sidebar.collapsed .nav-link:hover::before{opacity:1}
+.sidebar-bottom{
+  padding:12px 10px;border-top:1px solid var(--surface-high);
+  flex-shrink:0;background:var(--surface-lowest);
+  display:flex;flex-direction:column;gap:8px;
+}
+.start-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 14px;background:var(--amber);color:var(--on-amber);
+  border:none;border-radius:var(--pill);font-size:13px;font-weight:700;
+  cursor:pointer;white-space:nowrap;overflow:hidden;
+  transition:all var(--tr);width:100%;
+  box-shadow:0 4px 14px rgba(254,166,25,.24);
+}
+.start-btn i{font-size:17px;flex-shrink:0}
+.start-btn .sb-text{transition:opacity var(--tr)}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden}
+.start-btn:hover{background:var(--amber-soft);transform:translateY(-1px)}
+.school-meta-pill{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 10px;border-radius:var(--pill);
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;
+}
+.school-meta-pill i{color:var(--primary);font-size:14px;flex-shrink:0}
+.sidebar.collapsed .school-meta-text{opacity:0;width:0;overflow:hidden}
+.sidebar-toggle{
+  position:fixed;top:18px;left:calc(var(--sidebar-w) - 14px);z-index:60;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:left var(--tr),background .15s;
+  color:var(--muted);font-size:16px;box-shadow:var(--shadow-sm);
+}
+.sidebar-toggle:hover{background:var(--surface-mid);color:var(--text)}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px)}
+
+/* Main & Topbar */
+.main{
+  margin-left:var(--sidebar-w);
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;
+  min-height:1024px;
+  transition:margin-left var(--tr);
+}
+.main.collapsed{margin-left:var(--sidebar-collapsed)}
+.topbar{
+  position:sticky;top:0;
+  background:var(--surface-lowest);
+  border-bottom:1px solid var(--surface-high);
+  padding:0 28px;height:64px;min-height:64px;
+  display:flex;align-items:center;gap:16px;
+  flex-shrink:0;z-index:40;
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-title-wrap{display:flex;flex-direction:column}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.topbar-sub{font-size:11px;color:var(--faint)}
+.mobile-menu-btn{
+  display:none;width:36px;height:36px;border-radius:var(--r);
+  border:1px solid var(--surface-high);background:var(--surface-low);
+  color:var(--text);font-size:19px;cursor:pointer;
+  align-items:center;justify-content:center;
+}
+.search-bar{flex:1;max-width:420px;position:relative;margin-left:12px}
+.search-bar i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px}
+.search-bar input{
+  width:100%;padding:9px 44px 9px 38px;
+  border:1px solid var(--surface-high);border-radius:var(--pill);
+  font-size:13px;background:var(--surface-low);color:var(--text);
+  outline:none;transition:all .15s;
+}
+.search-bar input::placeholder{color:var(--faint)}
+.search-bar input:focus{border-color:var(--primary);background:var(--surface-mid)}
+.search-shortcut{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:10px;font-weight:700;color:var(--faint);
+  background:var(--surface-mid);border:1px solid var(--surface-high);
+  border-radius:6px;padding:2px 6px;
+}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.date-chip{
+  display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-low);
+  border:1px solid var(--surface-high);
+  padding:6px 12px;border-radius:var(--pill);white-space:nowrap;
+}
+.date-chip i{font-size:15px;color:var(--amber)}
+.topbar-icon{
+  position:relative;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--muted);cursor:pointer;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  transition:all .15s;
+}
+.topbar-icon:hover{background:var(--surface-mid);color:var(--text)}
+.notif-badge-pill{
+  position:absolute;top:-3px;right:-3px;
+  background:var(--amber);color:var(--on-amber);
+  font-size:9px;font-weight:700;min-width:17px;height:17px;
+  border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;
+}
+.notif-dropdown{
+  display:none;position:absolute;top:46px;right:-60px;width:330px;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:12px;z-index:120;
+}
+.notif-dropdown.open{display:block}
+.notif-dropdown-title{
+  font-size:12px;font-weight:700;color:var(--text);
+  padding:2px 4px 8px;border-bottom:1px solid var(--surface-high);margin-bottom:6px;
+}
+.notif-dropdown-item{
+  padding:9px 8px;border-radius:var(--r);cursor:pointer;
+  display:flex;gap:10px;align-items:flex-start;font-size:12px;
+  color:var(--muted);line-height:1.45;
+}
+.notif-dropdown-item:hover{background:var(--surface-mid)}
+.notif-dropdown-item i{font-size:16px;color:var(--amber);flex-shrink:0;margin-top:2px}
+.notif-dropdown-item strong{display:block;color:var(--text);font-size:12px;margin-bottom:2px}
+.topbar-user{
+  display:flex;align-items:center;gap:10px;padding-left:12px;
+  border-left:1px solid var(--surface-high);cursor:pointer;position:relative;
+}
+.user-name{font-size:12px;font-weight:700;color:var(--text)}
+.user-role{font-size:10.5px;color:var(--faint)}
+.user-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--amber);color:var(--on-amber);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
+.user-chevron{font-size:16px;color:var(--faint)}
+.profile-dropdown{
+  display:none;position:absolute;top:48px;right:0;width:215px;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:6px;z-index:100;
+}
+.profile-dropdown.open{display:block}
+.profile-dropdown button{
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;
+  border:none;background:transparent;border-radius:var(--r);
+  font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:left;
+}
+.profile-dropdown button:hover{background:var(--surface-mid);color:var(--text)}
+
+/* Content Area */
+.page-view{display:flex;flex-direction:column;flex:1}
+.content-scroll{
+  flex:1;padding:26px 28px 40px;
+  display:flex;flex-direction:column;gap:22px;
+  max-width:1400px;width:100%;margin:0 auto;
+}
+.page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--faint);margin-bottom:8px}
+.breadcrumb a{color:var(--primary);text-decoration:none;font-weight:600}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb i{font-size:13px}
+.page-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.18;letter-spacing:-.02em}
+.page-subtitle{font-size:13.5px;color:var(--muted);margin-top:6px;max-width:760px;line-height:1.55}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.help-search{position:relative;flex:1;min-width:260px;max-width:380px}
+.help-search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px}
+.help-search input{
+  width:100%;padding:10px 58px 10px 38px;
+  border:1px solid var(--surface-high);border-radius:var(--pill);
+  font-size:13px;background:var(--surface-lowest);color:var(--text);
+  outline:none;transition:all .15s;
+}
+.help-search input::placeholder{color:var(--faint)}
+.help-search input:focus{border-color:var(--primary);background:var(--surface-low)}
+
+/* Buttons & Badges */
+.btn-primary,.btn-outline,.btn-clear{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 18px;border-radius:var(--pill);font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .15s;text-decoration:none;border:none;white-space:nowrap;
+}
+.btn-primary{
+  background:var(--amber);color:var(--on-amber);
+  box-shadow:0 4px 14px rgba(254,166,25,.24);
+}
+.btn-primary:hover{background:var(--amber-soft);transform:translateY(-1px)}
+.btn-outline{
+  background:var(--surface-mid);color:var(--text);
+  border:1px solid var(--surface-high);
+}
+.btn-outline:hover{background:var(--surface-high);border-color:var(--primary)}
+.btn-clear{
+  padding:7px 13px;background:var(--surface-mid);color:var(--muted);
+  border:1px solid var(--surface-high);font-size:12px;
+}
+.btn-clear:hover{background:var(--surface-high);color:var(--text)}
+
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-title{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.section-sub{font-size:12.5px;color:var(--faint);margin-top:3px}
+.mini-badge{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--pill);
+  background:var(--surface-mid);color:var(--muted);
+  border:1px solid var(--surface-high);white-space:nowrap;
+}
+.mini-badge.amber{background:var(--amber-bg);color:var(--amber);border-color:rgba(254,166,25,.35)}
+.mini-badge.green{background:var(--green-bg);color:var(--green);border-color:rgba(127,252,151,.3)}
+.mini-badge.blue{background:rgba(173,200,245,.16);color:var(--primary-fixed);border-color:rgba(173,200,245,.3)}
+
+/* Cards */
+.settings-card{
+  background:var(--surface-low);
+  border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.settings-card-hd{
+  padding:18px 22px;
+  border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.settings-card-hd h2{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.settings-card-hd p{font-size:12.5px;color:var(--faint);margin-top:3px}
+.settings-card-bd{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.settings-card-ft{
+  padding:14px 22px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.ft-note{font-size:11.5px;color:var(--faint);line-height:1.4}
+.ft-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Overview Grid */
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.overview-card{
+  text-align:left;background:var(--surface-low);
+  border:1px solid var(--surface-high);border-radius:var(--r-lg);
+  padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:10px;
+  box-shadow:var(--shadow-sm);transition:all .16s;min-height:156px;
+}
+.overview-card:hover{border-color:var(--primary);background:var(--surface-mid);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.overview-icon{
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(173,200,245,.16);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.overview-icon.green{background:var(--green-bg);color:var(--green)}
+.overview-icon.amber{background:var(--amber-bg);color:var(--amber)}
+.overview-icon.blue{background:var(--teal-bg);color:var(--teal)}
+.overview-title{font-size:15px;font-weight:700;color:var(--text)}
+.overview-desc{font-size:12px;color:var(--muted);line-height:1.5;flex:1}
+.overview-link{font-size:11.5px;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:5px}
+
+/* Tabs & Toolbar */
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:14px 22px;border-bottom:1px solid var(--surface-high);
+}
+.tab-btn{
+  padding:7px 13px;border:1px solid var(--surface-high);
+  background:var(--surface-lowest);color:var(--muted);
+  border-radius:var(--pill);font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .14s;
+}
+.tab-btn:hover{border-color:var(--primary);color:var(--text)}
+.tab-btn.active{background:var(--amber);border-color:var(--amber);color:var(--on-amber);font-weight:700}
+.toolbar{
+  padding:14px 22px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+}
+.toolbar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar input,.toolbar select{
+  padding:8px 12px;border:1px solid var(--surface-high);
+  border-radius:var(--pill);font-size:12.5px;
+  background:var(--surface-low);color:var(--text);outline:none;
+}
+.toolbar input::placeholder{color:var(--faint)}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--primary)}
+.toolbar-label{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+
+/* Help Centre Categories */
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px 22px}
+.help-card{
+  border:1px solid var(--surface-high);border-radius:var(--r-md);
+  overflow:hidden;background:var(--surface-lowest);
+}
+.help-card-hd{
+  padding:13px 16px;background:var(--surface-mid);
+  border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:center;gap:10px;
+}
+.help-card-hd i{font-size:18px;color:var(--amber)}
+.help-card-hd h3{font-size:13.5px;font-weight:700;color:var(--text);flex:1}
+.article-list{padding:8px}
+.article-item{
+  width:100%;border:none;background:transparent;text-align:left;
+  padding:10px 12px;border-radius:var(--r);cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;transition:background .14s;
+}
+.article-item:hover{background:var(--surface-mid)}
+.article-item i{font-size:16px;color:var(--primary);margin-top:2px;flex-shrink:0}
+.article-item strong{display:block;font-size:12.5px;color:var(--text)}
+.article-item span{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+
+/* FAQ */
+.faq-list{padding:16px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  border:1px solid var(--surface-high);border-radius:var(--r-md);
+  overflow:hidden;background:var(--surface-lowest);
+}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:14px 16px;border:none;background:transparent;
+  cursor:pointer;font-size:13px;font-weight:700;color:var(--text);text-align:left;
+}
+.faq-q:hover{background:var(--surface-mid)}
+.faq-q i{font-size:17px;color:var(--faint);transition:transform .18s}
+.faq-item.open .faq-q i{transform:rotate(90deg);color:var(--amber)}
+.faq-a{
+  display:none;padding:0 16px 14px;font-size:12.5px;color:var(--muted);
+  line-height:1.65;border-top:1px solid var(--surface-high);
+}
+.faq-item.open .faq-a{display:block;padding-top:12px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.span-2{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.field label .req{color:var(--amber);margin-left:3px}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--surface-high);
+  border-radius:var(--r);font-size:13px;color:var(--text);
+  background:var(--surface-lowest);outline:none;transition:all .15s;
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);background:var(--surface-mid)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);background:rgba(147,0,10,.22)}
+.field .hint{font-size:11px;color:var(--faint);line-height:1.4}
+.field .err{display:none;font-size:11px;font-weight:600;color:var(--red)}
+.field.invalid .err{display:block}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.char-count{font-size:11px;color:var(--faint);font-weight:600}
+.error-box{
+  display:none;padding:12px 14px;border-radius:var(--r);
+  background:var(--red-bg);border:1px solid rgba(255,218,214,.3);
+  color:var(--red);font-size:12.5px;line-height:1.5;
+}
+.error-box.show{display:block}
+.error-box strong{display:block;margin-bottom:3px}
+
+/* Table */
+.responsive-table-wrap{overflow-x:auto}
+.ticket-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:900px}
+.ticket-table th{
+  text-align:left;padding:12px 16px;background:var(--surface-mid);
+  border-bottom:1px solid var(--surface-high);
+  font-size:10.5px;font-weight:700;color:var(--faint);
+  text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;
+}
+.ticket-table td{
+  padding:13px 16px;border-bottom:1px solid var(--surface-high);
+  vertical-align:middle;color:var(--muted);
+}
+.ticket-table tbody tr:hover{background:rgba(30,58,95,.55)}
+.ticket-table tbody tr:last-child td{border-bottom:none}
+.ticket-ref{font-weight:700;color:var(--primary-fixed);white-space:nowrap}
+.ticket-subject{font-weight:700;color:var(--text);max-width:260px}
+.ticket-sub{font-size:11px;color:var(--faint);margin-top:3px}
+.status-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:var(--pill);
+  font-size:11px;font-weight:700;white-space:nowrap;
+  background:var(--surface-mid);color:var(--muted);
+}
+.status-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.status-badge.open{background:rgba(173,200,245,.16);color:var(--primary-fixed)}
+.status-badge.progress{background:var(--amber-bg);color:var(--amber)}
+.status-badge.awaiting{background:var(--purple-bg);color:var(--purple)}
+.status-badge.resolved{background:var(--green-bg);color:var(--green)}
+.status-badge.closed{background:var(--surface-mid);color:var(--faint)}
+.status-badge.low{background:var(--surface-mid);color:var(--muted)}
+.status-badge.normal{background:rgba(173,200,245,.16);color:var(--primary-fixed)}
+.status-badge.high{background:var(--amber-bg);color:var(--amber)}
+.status-badge.urgent{background:var(--red-bg);color:var(--red)}
+.table-footer{
+  padding:13px 22px;border-top:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;background:var(--surface-lowest);
+}
+.page-info{font-size:11.5px;color:var(--faint)}
+.page-btns{display:flex;gap:6px;flex-wrap:wrap}
+.page-btn{
+  min-width:32px;height:32px;padding:0 10px;
+  border:1px solid var(--surface-high);background:var(--surface-low);
+  color:var(--muted);border-radius:var(--pill);
+  font-size:12px;font-weight:700;cursor:pointer;
+}
+.page-btn:hover{border-color:var(--primary);color:var(--text)}
+.page-btn.active{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Empty State & Contact */
+.empty-state{
+  padding:36px 20px;display:flex;flex-direction:column;
+  align-items:center;text-align:center;gap:8px;color:var(--faint);
+}
+.empty-state i{font-size:36px;color:var(--primary)}
+.empty-state h3{font-size:15px;color:var(--text)}
+.empty-state p{font-size:12.5px;max-width:360px;line-height:1.5;color:var(--muted)}
+
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.contact-card{
+  padding:16px;border:1px solid var(--surface-high);
+  border-radius:var(--r-md);background:var(--surface-lowest);
+}
+.contact-card i{font-size:20px;color:var(--amber)}
+.contact-label{font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-top:10px}
+.contact-value{font-size:13px;font-weight:700;color:var(--text);margin-top:5px;line-height:1.4}
+.contact-sub{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+.demo-note{
+  display:flex;align-items:center;gap:9px;padding:11px 14px;
+  border-radius:var(--r);background:var(--amber-bg);
+  border:1px solid rgba(254,166,25,.3);
+  color:var(--amber-soft);font-size:12px;line-height:1.45;
+}
+.demo-note i{font-size:17px;flex-shrink:0;color:var(--amber)}
+
+/* Modals / Overlays */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,12,28,.72);z-index:200;
+  align-items:center;justify-content:center;padding:20px;
+}
+.overlay.open{display:flex}
+.sheet{
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  width:min(620px,100%);max-height:min(880px,820px);
+  display:flex;flex-direction:column;overflow:hidden;
+  animation:sheetIn .2s ease-out;
+}
+.sheet.wide{width:min(820px,100%)}
+.sheet.narrow{width:min(520px,100%)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sheet-hd{
+  padding:18px 22px;border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.sheet-kicker{font-size:10.5px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.sheet-title{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.01em;line-height:1.3}
+.sheet-close{
+  width:34px;height:34px;border-radius:var(--pill);
+  border:1px solid var(--surface-high);background:var(--surface-mid);
+  color:var(--muted);font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sheet-close:hover{background:var(--surface-high);color:var(--text)}
+.sheet-bd{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.sheet-ft{
+  padding:14px 22px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.article-intro{font-size:13.5px;color:var(--muted);line-height:1.65}
+.article-steps{display:flex;flex-direction:column;gap:10px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--amber);color:var(--on-amber);
+  font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.step-text{font-size:13px;color:var(--text);line-height:1.55;padding-top:2px}
+.callout{
+  padding:12px 14px;border-radius:var(--r);font-size:12px;
+  line-height:1.55;display:flex;gap:10px;align-items:flex-start;
+}
+.callout i{font-size:18px;flex-shrink:0}
+.callout.tip{background:rgba(173,200,245,.14);border:1px solid rgba(173,200,245,.28);color:var(--primary-fixed)}
+.callout.warning{background:var(--amber-bg);border:1px solid rgba(254,166,25,.3);color:var(--amber-soft)}
+.subheading{font-size:11.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.related-list{display:flex;gap:8px;flex-wrap:wrap}
+.related-btn{
+  padding:7px 12px;border:1px solid var(--surface-high);
+  background:var(--surface-mid);border-radius:var(--pill);
+  font-size:11.5px;font-weight:600;color:var(--primary-fixed);cursor:pointer;
+}
+.related-btn:hover{background:var(--surface-high);border-color:var(--primary)}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.summary-item{padding:12px;border:1px solid var(--surface-high);border-radius:var(--r);background:var(--surface-lowest)}
+.summary-lbl{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.summary-value{font-size:12.5px;font-weight:700;color:var(--text);margin-top:4px}
+.detail-list{display:flex;flex-direction:column;gap:10px}
+.detail-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding-bottom:10px;border-bottom:1px solid var(--surface-high)}
+.detail-row:last-child{border-bottom:none;padding-bottom:0}
+.detail-key{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.detail-val{font-size:12.5px;color:var(--text);line-height:1.55;word-break:break-word}
+.status-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:12px 14px;border:1px solid var(--surface-high);
+  border-radius:var(--r);background:var(--surface-lowest);
+}
+.status-name{font-size:12.5px;font-weight:700;color:var(--text)}
+
+/* Footer & Toast */
+.footer{
+  padding:14px 28px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-shrink:0;flex-wrap:wrap;
+}
+.footer-left{display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--faint);flex-wrap:wrap}
+.footer-left span{display:flex;align-items:center;gap:6px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.footer-right{font-size:11.5px;color:var(--faint)}
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface-lowest);color:var(--text);
+  border:1px solid var(--amber);padding:12px 20px;border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:600;z-index:300;
+  transform:translateY(80px);opacity:0;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;max-width:min(440px,calc(100vw - 40px));
+}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.toast i{font-size:18px;flex-shrink:0;color:var(--amber)}
+.toast.error{border-color:var(--red)}
+.toast.error i{color:var(--red)}
+
+@media(max-width:1250px){
+  .overview-grid,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-grid{grid-template-columns:1fr}
+}
+@media(max-width:960px){
+  .form-grid,.summary-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:var(--shadow-lg)}
+  .sidebar.mobile-open{transform:translateX(0)}
+  .sidebar.collapsed{width:var(--sidebar-w)}
+  .sidebar.collapsed .brand-text,.sidebar.collapsed .nav-link .nl,.sidebar.collapsed .nav-pill-badge,.sidebar.collapsed .nav-section-title{opacity:1;width:auto;height:auto;pointer-events:auto;padding:initial;margin:initial}
+  .sidebar-toggle{display:none}
+  .mobile-menu-btn{display:flex}
+  .main,.main.collapsed{margin-left:0}
+  .topbar{padding:0 14px;gap:10px}
+  .search-bar{display:none}
+  .topbar-right{gap:8px}
+  .topbar-user{padding-left:8px}
+  .user-name,.user-role,.user-chevron{display:none}
+  .content-scroll{padding:18px 14px 30px}
+  .page-header{flex-direction:column;align-items:flex-start}
+  .header-actions{width:100%}
+  .help-search{max-width:none;min-width:0;width:100%}
+  .header-actions .btn-primary{width:100%}
+  .settings-card-hd,.settings-card-bd,.settings-card-ft{padding:16px}
+  .toolbar{padding:12px 16px}
+  .category-grid{padding:14px 16px}
+  .faq-list{padding:12px 16px 16px}
+  .detail-row{grid-template-columns:1fr;gap:4px}
+  .sheet{width:100%;max-height:942px}
+  .sheet-hd,.sheet-bd,.sheet-ft{padding:16px}
+  .footer{padding:12px 14px}
+  .footer-left{gap:10px;flex-wrap:wrap}
+  .notif-dropdown{right:-40px;width:min(330px,calc(100vw - 28px))}
+}
+@media(max-width:480px){
+  .page-title{font-size:23px}
+  .overview-grid,.contact-grid{grid-template-columns:1fr}
+  .settings-card-ft .ft-actions{width:100%}
+  .settings-card-ft .ft-actions button{flex:1}
+  .tabs{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar"><i class="ti ti-chevron-left" id="sidebarToggleIcon"></i></button>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><span>U</span></div>
+    <div class="brand-text">
+      <div class="brand-name">ubuntu<em>fy</em> <span class="portal-badge">Admin</span></div>
+      <div class="brand-sub">School Management</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <a class="nav-link" href="dashboard.html" data-label="Dashboard" data-nav="dashboard"><i class="ti ti-layout-dashboard"></i><span class="nl">Dashboard</span></a>
+    <a class="nav-link" href="students.html" data-label="Students" data-nav="students"><i class="ti ti-school"></i><span class="nl">Students</span></a>
+    <a class="nav-link" href="teachers.html" data-label="Teachers &amp; Users" data-nav="teachers"><i class="ti ti-users-group"></i><span class="nl">Teachers &amp; Users</span></a>
+    <button class="nav-link" data-label="Classes &amp; Enrollments" data-nav="classes" onclick="navClick(event)"><i class="ti ti-building-store"></i><span class="nl">Classes &amp; Enrollments</span><span class="nav-pill-badge amber" id="navPendingCount">0</span></button>
+    <div class="nav-section-title">Communication</div>
+    <a class="nav-link" href="announcements.html" data-label="Announcements" data-nav="announcements"><i class="ti ti-speakerphone"></i><span class="nl">Announcements</span></a>
+    <a class="nav-link" href="notifications.html" data-label="Notifications" data-nav="notifications"><i class="ti ti-bell"></i><span class="nl">Notifications</span><span class="nav-pill-badge alert" id="navNotifCount">0</span></a>
+    <a class="nav-link" href="sms-logs.html" data-label="SMS Logs" data-nav="sms"><i class="ti ti-message-circle"></i><span class="nl">SMS Logs</span></a>
+    <div class="nav-section-title">School Management</div>
+    <a class="nav-link" href="reports-exports.html" data-label="Reports &amp; Exports" data-nav="reports"><i class="ti ti-chart-bar"></i><span class="nl">Reports &amp; Exports</span></a>
+    <a class="nav-link" href="school-settings.html" data-label="School Settings" data-nav="settings"><i class="ti ti-settings"></i><span class="nl">School Settings</span></a>
+    <a class="nav-link" href="audit-log.html" data-label="Audit Log" data-nav="audit"><i class="ti ti-history"></i><span class="nl">Audit Log</span></a>
+    <div class="nav-section-title">Account</div>
+    <a class="nav-link" href="profile.html" data-label="Profile" data-nav="profile"><i class="ti ti-user"></i><span class="nl">Profile</span></a>
+    <button class="nav-link active" data-label="Help &amp; Support" data-nav="help" onclick="navClick(event)"><i class="ti ti-help-circle"></i><span class="nl">Help &amp; Support</span></button>
+    <button class="nav-link" data-label="Logout" data-nav="logout" onclick="navClick(event)"><i class="ti ti-logout"></i><span class="nl">Logout</span></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="start-btn" onclick="focusRequestForm()"><i class="ti ti-life-buoy"></i><span class="sb-text">Get Help</span></button>
+    <div class="school-meta-pill"><i class="ti ti-building-school"></i><span class="school-meta-text">Greenwood High · 2026</span></div>
+  </div>
+</aside>
+<div class="main" id="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" title="Open navigation" aria-label="Open navigation"><i class="ti ti-menu-2"></i></button>
+      <div class="topbar-title-wrap">
+        <span class="topbar-title">Account</span>
+        <span class="topbar-sub">Help &amp; support centre</span>
+      </div>
+    </div>
+    <div class="search-bar"><i class="ti ti-search"></i><input id="globalSearch" type="text" placeholder="Search guides, FAQs and tickets…" autocomplete="off"><span class="search-shortcut">⌘ K</span></div>
+    <div class="topbar-right">
+      <div class="date-chip"><i class="ti ti-calendar-event"></i><span id="currentDate">18 Nov 2026</span></div>
+      <div class="topbar-icon" id="notifBtn" title="Help notifications"><i class="ti ti-bell"></i><span class="notif-badge-pill" id="topbarNotifCount">3</span><div class="notif-dropdown" id="notifDropdown"></div></div>
+      <div class="topbar-user" id="userMenuBtn">
+        <div class="user-avatar">AM</div>
+        <div><div class="user-name">A. Mokoena</div><div class="user-role">School Administrator</div></div>
+        <i class="ti ti-chevron-down user-chevron"></i>
+        <div class="profile-dropdown" id="profileDropdown">
+          <button onclick="profileAction(&#39;profile&#39;)"><i class="ti ti-user"></i>My profile</button>
+          <button onclick="profileAction(&#39;settings&#39;)"><i class="ti ti-settings"></i>School settings</button>
+          <button onclick="profileAction(&#39;help&#39;)"><i class="ti ti-help-circle"></i>Help &amp; Support</button>
+          <button onclick="profileAction(&#39;logout&#39;)"><i class="ti ti-logout"></i>Log out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="page-view">
+    <div class="content-scroll">
+      <section class="page-header">
+        <div>
+          <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="ti ti-chevron-right"></i><span>Account</span><i class="ti ti-chevron-right"></i><span>Help &amp; Support</span></div>
+          <h1 class="page-title">Help &amp; Support</h1>
+          <p class="page-subtitle">Find answers, learn the platform and submit a support request when you need a hand.</p>
+        </div>
+        <div class="header-actions">
+          <div class="help-search"><i class="ti ti-search"></i><input id="helpSearch" type="text" placeholder="Search help articles…" autocomplete="off"><span class="search-shortcut">⌘ K</span></div>
+          <button class="btn-primary" id="submitRequestTopBtn"><i class="ti ti-plus"></i>Submit a Support Request</button>
+        </div>
+      </section>
+      <section>
+        <div class="section-head"><div><div class="section-title">Support overview</div><div class="section-sub">Choose where you would like to start.</div></div></div>
+        <div style="height:14px"></div>
+        <div class="overview-grid">
+          <button class="overview-card" data-action="overview-help"><div class="overview-icon"><i class="ti ti-book"></i></div><div class="overview-title">Help Centre</div><div class="overview-desc">Browse guides and frequently asked questions across every Ubuntufy module.</div><div class="overview-link">Browse articles <i class="ti ti-arrow-right"></i></div></button>
+          <button class="overview-card" data-action="overview-guides"><div class="overview-icon green"><i class="ti ti-file-text"></i></div><div class="overview-title">User Guides</div><div class="overview-desc">Learn how to use the platform&#39;s features with short, practical step-by-step articles.</div><div class="overview-link">Open guides <i class="ti ti-arrow-right"></i></div></button>
+          <button class="overview-card" data-action="overview-contact"><div class="overview-icon blue"><i class="ti ti-headset"></i></div><div class="overview-title">Contact Support</div><div class="overview-desc">Submit an issue or request assistance and track your locally saved request.</div><div class="overview-link">Submit request <i class="ti ti-arrow-right"></i></div></button>
+          <button class="overview-card" data-action="overview-status"><div class="overview-icon amber"><i class="ti ti-activity"></i></div><div class="overview-title">System Status</div><div class="overview-desc">View a simulated platform status indicator and module availability.</div><div class="overview-link">View status <i class="ti ti-arrow-right"></i></div></button>
+        </div>
+      </section>
+      <section class="settings-card" id="helpCentre">
+        <div class="settings-card-hd"><div><h2>Help Centre</h2><p>Filter by module, then open an article for detailed guidance.</p></div><span class="mini-badge blue" id="articleCount">0 articles</span></div>
+        <div class="tabs" id="categoryTabs"></div>
+        <div class="toolbar"><div class="toolbar-group"><span class="toolbar-label">Category</span><select id="categoryFilter"></select><span class="mini-badge" id="helpSearchState">All articles</span></div><button class="btn-clear" id="clearHelpFiltersBtn"><i class="ti ti-eraser"></i>Clear filters</button></div>
+        <div class="category-grid" id="categoryGrid"></div>
+        <div class="empty-state" id="helpEmpty" hidden><i class="ti ti-file-search"></i><h3>No help articles found</h3><p>Try a different search term or choose another category.</p></div>
+      </section>
+      <section class="settings-card" id="faqSection">
+        <div class="settings-card-hd"><div><h2>Frequently Asked Questions</h2><p>Quick answers to the questions administrators ask most.</p></div><span class="mini-badge" id="faqCount">0 questions</span></div>
+        <div class="toolbar"><div class="toolbar-group"><i class="ti ti-search" style="color:var(--faint)"></i><input id="faqSearch" type="text" placeholder="Search FAQs…" autocomplete="off"></div><button class="btn-clear" id="clearFaqSearchBtn"><i class="ti ti-eraser"></i>Clear search</button></div>
+        <div class="faq-list" id="faqList"></div>
+        <div class="empty-state" id="faqEmpty" hidden><i class="ti ti-question-circle"></i><h3>No matching questions</h3><p>Try another keyword such as student, enrollment or report.</p></div>
+      </section>
+      <section class="settings-card" id="requestFormCard">
+        <form id="supportForm" novalidate>
+          <div class="settings-card-hd"><div><h2>Submit a Support Request</h2><p>Your request is saved in this browser only as a demonstration.</p></div><span class="mini-badge amber">Local prototype</span></div>
+          <div class="settings-card-bd">
+            <div class="demo-note"><i class="ti ti-info-circle"></i><span>This form does not contact a real support team. Submission creates a mock ticket in localStorage.</span></div>
+            <div class="error-box" id="supportErrorBox"></div>
+            <div class="form-grid">
+              <div class="field span-2"><label for="ticketSubject">Subject<span class="req">*</span></label><input id="ticketSubject" type="text" placeholder="Briefly describe the issue"><span class="err"></span></div>
+              <div class="field"><label for="ticketCategory">Support category<span class="req">*</span></label><select id="ticketCategory"><option value>Select category</option><option>Account &amp; Login</option><option>Student Management</option><option>Teachers &amp; Users</option><option>Classes &amp; Subjects</option><option>Enrollments</option><option>Communication</option><option>School Settings</option><option>Reports &amp; Exports</option><option>Technical Issue</option><option>Other</option></select><span class="err"></span></div>
+              <div class="field"><label for="ticketPriority">Priority<span class="req">*</span></label><select id="ticketPriority"><option value>Select priority</option><option>Low</option><option>Normal</option><option>High</option><option>Urgent</option></select><span class="err"></span></div>
+              <div class="field span-2"><label for="ticketModule">Related module<span class="req">*</span></label><select id="ticketModule"><option value>Select module</option><option>Dashboard</option><option>Students</option><option>Teachers &amp; Users</option><option>Classes &amp; Enrollments</option><option>Announcements</option><option>Notifications</option><option>SMS Logs</option><option>Reports &amp; Exports</option><option>School Settings</option><option>Audit Log</option><option>Profile</option><option>Help &amp; Support</option></select><span class="err"></span></div>
+              <div class="field span-2"><div class="field-top"><label for="ticketDescription">Description<span class="req">*</span></label><span class="char-count" id="descriptionCount">0 / 1000</span></div><textarea id="ticketDescription" maxlength="1000" placeholder="Describe what happened, what you expected and any steps already tried."></textarea><span class="hint">Include enough detail for a future support service to triage the request.</span><span class="err"></span></div>
+              <div class="field span-2"><label for="ticketAttachment">Attachment (optional)</label><input id="ticketAttachment" type="file"><span class="hint">PDF, PNG or JPG up to 5 MB. Only the file name is saved locally.</span><span class="err"></span></div>
+            </div>
+          </div>
+          <div class="settings-card-ft"><span class="ft-note">A reference number is generated automatically after confirmation.</span><div class="ft-actions"><button type="button" class="btn-outline" id="clearRequestBtn"><i class="ti ti-eraser"></i>Clear</button><button type="submit" class="btn-primary" id="reviewRequestBtn"><i class="ti ti-send"></i>Review Request</button></div></div>
+        </form>
+      </section>
+      <section class="settings-card" id="myRequests">
+        <div class="settings-card-hd"><div><h2>My Support Requests</h2><p>Mock tickets saved in this browser, including seeded examples.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="mini-badge" id="requestCount">0 tickets</span><button class="btn-clear" id="resetDemoBtn"><i class="ti ti-refresh"></i>Reset demo</button></div></div>
+        <div class="toolbar">
+          <div class="toolbar-group"><i class="ti ti-search" style="color:var(--faint)"></i><input id="ticketSearch" type="text" placeholder="Search reference, subject or module…" autocomplete="off"></div>
+          <div class="toolbar-group"><select id="statusFilter"><option value="all">All statuses</option><option>Open</option><option>In Progress</option><option>Awaiting Response</option><option>Resolved</option><option>Closed</option></select><select id="priorityFilter"><option value="all">All priorities</option><option>Low</option><option>Normal</option><option>High</option><option>Urgent</option></select><select id="sortFilter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select><button class="btn-clear" id="clearTicketFiltersBtn"><i class="ti ti-eraser"></i>Clear</button></div>
+        </div>
+        <div class="responsive-table-wrap"><table class="ticket-table"><thead><tr><th>Reference</th><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th><th>Submitted</th><th>Last updated</th><th>Action</th></tr></thead><tbody id="ticketTableBody"></tbody></table></div>
+        <div class="empty-state" id="ticketEmpty" hidden><i class="ti ti-inbox"></i><h3>No support requests match</h3><p>Adjust the search, status or priority filters to see more tickets.</p></div>
+        <div class="table-footer"><span class="page-info" id="ticketPageInfo">0 requests</span><div class="page-btns" id="ticketPagination"></div></div>
+      </section>
+      <section class="settings-card">
+        <div class="settings-card-hd"><div><h2>Contact Information</h2><p>Demonstration details only — not a real support channel.</p></div><span class="mini-badge amber">Simulated</span></div>
+        <div class="settings-card-bd">
+          <div class="demo-note"><i class="ti ti-alert-circle"></i><span>The details below are placeholders for this prototype. Do not use them to contact a real organisation.</span></div>
+          <div class="contact-grid">
+            <div class="contact-card"><i class="ti ti-mail"></i><div class="contact-label">Support email</div><div class="contact-value">support@example.invalid</div><div class="contact-sub">Demonstration placeholder</div></div>
+            <div class="contact-card"><i class="ti ti-phone"></i><div class="contact-label">Support telephone</div><div class="contact-value">+27 (0) 11 000 0000</div><div class="contact-sub">Demonstration placeholder</div></div>
+            <div class="contact-card"><i class="ti ti-clock"></i><div class="contact-label">Operating hours</div><div class="contact-value">Mon–Fri, 08:00–17:00</div><div class="contact-sub">Illustrative window</div></div>
+            <div class="contact-card"><i class="ti ti-timer"></i><div class="contact-label">Expected response time</div><div class="contact-value">Within 2 business days</div><div class="contact-sub">Simulated service level</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer"><div class="footer-left"><span><span class="status-dot"></span> Local mock data</span><span><i class="ti ti-book"></i> Help Centre</span><span><i class="ti ti-shield-lock"></i> No real support channel</span></div><div class="footer-right">Help &amp; Support prototype · 18 Nov 2026</div></footer>
+  </div>
+</div>
+
+<div class="overlay" id="articleOverlay">
+  <div class="sheet wide" role="dialog" aria-modal="true">
+    <div class="sheet-hd"><div><div class="sheet-kicker" id="articleCategory">—</div><h2 class="sheet-title" id="articleTitle">—</h2></div><button class="sheet-close" data-close="articleOverlay" title="Close"><i class="ti ti-x"></i></button></div>
+    <div class="sheet-bd" id="articleBody"></div>
+    <div class="sheet-ft"><button class="btn-outline" data-action="back-help"><i class="ti ti-arrow-left"></i>Back to Help Centre</button><button class="btn-primary" data-close="articleOverlay">Done</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="sheet narrow" role="dialog" aria-modal="true">
+    <div class="sheet-hd"><div><div class="sheet-kicker">Confirm submission</div><h2 class="sheet-title">Submit this support request?</h2></div><button class="sheet-close" data-close="confirmOverlay" title="Close"><i class="ti ti-x"></i></button></div>
+    <div class="sheet-bd"><div class="demo-note"><i class="ti ti-info-circle"></i><span>This prototype stores the request in this browser only. It is not sent to a real support team.</span></div><div class="summary-grid" id="confirmSummary"></div></div>
+    <div class="sheet-ft"><button class="btn-outline" data-close="confirmOverlay">Cancel</button><button class="btn-primary" id="confirmSubmitBtn"><i class="ti ti-check"></i>Confirm &amp; Save Locally</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ticketOverlay">
+  <div class="sheet wide" role="dialog" aria-modal="true">
+    <div class="sheet-hd"><div><div class="sheet-kicker" id="ticketRefLabel">—</div><h2 class="sheet-title" id="ticketDetailTitle">—</h2></div><button class="sheet-close" data-close="ticketOverlay" title="Close"><i class="ti ti-x"></i></button></div>
+    <div class="sheet-bd" id="ticketDetailBody"></div>
+    <div class="sheet-ft"><span class="ft-note">Demonstration ticket saved locally in this browser.</span><button class="btn-primary" data-close="ticketOverlay">Close</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="statusOverlay">
+  <div class="sheet narrow" role="dialog" aria-modal="true">
+    <div class="sheet-hd"><div><div class="sheet-kicker">Demonstration data</div><h2 class="sheet-title">Simulated System Status</h2></div><button class="sheet-close" data-close="statusOverlay" title="Close"><i class="ti ti-x"></i></button></div>
+    <div class="sheet-bd">
+      <div class="demo-note"><i class="ti ti-info-circle"></i><span>These indicators are static demonstration data and do not reflect real platform availability.</span></div>
+      <div class="status-row"><span class="status-name">Core platform</span><span class="status-badge resolved">Operational</span></div>
+      <div class="status-row"><span class="status-name">Announcements &amp; notifications</span><span class="status-badge resolved">Operational</span></div>
+      <div class="status-row"><span class="status-name">SMS gateway</span><span class="status-badge high">Degraded</span></div>
+      <div class="status-row"><span class="status-name">Reports &amp; exports</span><span class="status-badge resolved">Operational</span></div>
+    </div>
+    <div class="sheet-ft"><span class="ft-note">Snapshot: 18 Nov 2026, 09:00</span><button class="btn-primary" data-close="statusOverlay">Close</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="logout-modal">
+  <div class="sheet narrow" role="dialog" aria-modal="true">
+    <div class="sheet-hd">
+      <div><div class="sheet-kicker">Session</div><h2 class="sheet-title">Log out of Admin Portal?</h2></div>
+      <button class="sheet-close" data-close="logout-modal" title="Close"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="sheet-bd">
+      <p class="article-intro">You will be returned to the Ubuntufy portal selection screen. Locally saved support requests remain in this browser.</p>
+    </div>
+    <div class="sheet-ft">
+      <button class="btn-outline" data-close="logout-modal">Stay signed in</button>
+      <a class="btn-primary" href="../../portalselection.html"><i class="ti ti-logout"></i>Log Out</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-circle-check" id="toastIcon"></i><span id="toastMsg">Saved</span></div>
+
+<script>
+const TICKETS_KEY='ubuntify_help_support_tickets_v1';
+const PREFS_KEY='ubuntify_help_support_prefs_v1';
+const HELP_CATEGORIES=[
+  {id:'getting-started',name:'Getting Started',icon:'ti ti-rocket',articles:[
+    {id:'nav-dashboard',title:'Navigating the Dashboard',summary:'Understand the key cards, shortcuts and activity feeds on the admin landing page.',intro:'The Dashboard is the starting point for the school administrator. It brings together key counts, pending actions and quick links into one view.',steps:['Open Dashboard from the Main group in the sidebar.','Review the summary cards for students, enrollment requests and pending items.','Use the quick-action buttons to jump directly to the module you need.','Check the date chip and the global search when looking for recent records.'],tip:'Badge counts in this prototype use locally saved demonstration data and may reset when demo data is cleared.',tipKind:'tip',related:['user-roles','manage-account']},
+    {id:'user-roles',title:'Understanding User Roles',summary:'Learn how administrator, registrar and teacher roles affect access.',intro:'Ubuntufy uses assigned roles to decide which modules and actions a user can see. Role assignment is handled through administration workflows, not inside Profile.',steps:['Open Profile to confirm your assigned role in Account Information.','Compare the modules available in your sidebar with the role description.','If access is missing, ask an administrator to review the role assignment.','Do not attempt to change your own role; the Profile page keeps it read-only.'],tip:'Teachers and users can be managed from Teachers & Users by an authorised administrator.',tipKind:'tip',related:['manage-account','roles-access']},
+    {id:'manage-account',title:'Managing Your Account',summary:'Keep your personal contact details and preferences current.',intro:'Your account area contains details that belong to you, not school-wide configuration. School-wide labels and settings belong in School Settings.',steps:['Open Profile from the Account group in the sidebar.','Select Edit Profile and update your personal information.','Save Changes or Cancel if you do not want to keep edits.','Open Preferences to change language, date, time and notification settings.'],tip:'Profile information and preferences persist in this browser only.',tipKind:'tip',related:['update-profile','config-school-settings']},
+    {id:'update-profile',title:'Updating Your Profile',summary:'Change your photo, display name and contact details safely.',intro:'The Profile page allows the logged-in user to maintain their own demonstration profile without entering user administration.',steps:['Open Profile and select Edit Profile.','Update first name, last name, email, phone or preferred display name.','Choose a local photo if you want a preview; only the image preview is saved locally.','Select Save Changes and reload the page to confirm the details remain.'],tip:'Cancel restores the last saved values and leaves your previous photo unchanged.',tipKind:'tip',related:['manage-account','user-roles']}
+  ]},
+  {id:'student-management',name:'Student Management',icon:'ti ti-school',articles:[
+    {id:'add-student',title:'Adding a Student',summary:'Create a new student record with the required demographic and class details.',intro:'Use the Students page when a learner needs to be added outside of the enrollment workflow.',steps:['Open Students from the Main group in the sidebar.','Select Add Student and complete the required name and contact fields.','Choose the grade, class and enrolment status that match the learner.','Save the record and confirm it appears in the student list.'],tip:'Check for duplicate names before saving a new record.',tipKind:'tip',related:['edit-student','import-student-data']},
+    {id:'edit-student',title:'Editing Student Information',summary:'Update contact details and class assignment for an existing learner.',intro:'Student records can be edited from the Students page when information changes during the school year.',steps:['Search for the student using the list search field.','Open the record detail or edit action.','Change the permitted contact, address or class fields.','Save and verify the updated value in the list.'],tip:'Do not change system identifiers such as admission number unless your administration workflow requires it.',tipKind:'warning',related:['add-student','manage-records']},
+    {id:'manage-records',title:'Managing Student Records',summary:'Find, filter and review student records across grades and statuses.',intro:'The Students prototype supports filtering and searching so administrators can quickly locate the right learner.',steps:['Open Students and use the search box for a name or admission number.','Apply grade, class or status filters to narrow the list.','Open a record to review its details.','Use Reports & Exports when you need a printable student list.'],tip:'Filters work together; clear them when results look unexpectedly narrow.',tipKind:'tip',related:['add-student','generate-reports']},
+    {id:'import-student-data',title:'Importing Student Data',summary:'Use a CSV file to bring multiple student records into the prototype.',intro:'CSV import is useful for migrating a class list or updating a set of learners at once.',steps:['Open Students and choose Import from the header actions.','Select a CSV file that matches the expected columns.','Review the preview for missing or malformed values.','Confirm the import and check the resulting student records.'],tip:'Keep a backup of the source file before importing large batches.',tipKind:'warning',related:['add-student','manage-records']}
+  ]},
+  {id:'teachers-users',name:'Teachers & Users',icon:'ti ti-users-group',articles:[
+    {id:'create-teacher',title:'Creating Teacher Accounts',summary:'Add a new staff member with the teacher role and contact details.',intro:'Teacher accounts give staff access to the modules relevant to their teaching responsibilities.',steps:['Open Teachers & Users from the Main group.','Select Add User or Add Teacher.','Enter the staff name, email and role information.','Save the account and confirm it appears in the user list.'],tip:'Use a school email address so account records remain recognisable.',tipKind:'tip',related:['manage-staff','roles-access']},
+    {id:'manage-staff',title:'Managing Staff Accounts',summary:'Search and update existing teacher and administrator records.',intro:'Staff records can be reviewed and edited when contact information or access needs change.',steps:['Open Teachers & Users and search for the staff member.','Apply a role filter if the list is long.','Open the edit action and change the permitted fields.','Save and verify the updated account.'],tip:'Editable role and permission controls are demonstration features only.',tipKind:'tip',related:['create-teacher','roles-access']},
+    {id:'roles-access',title:'Understanding Roles and Access',summary:'See how role assignments shape the available modules.',intro:'The platform uses roles to separate school administration, enrollment work and teaching responsibilities.',steps:['Review the roles shown in Teachers & Users.','Open Profile to see your own assigned role as read-only information.','Compare sidebar modules with the access described for your role.','Request access changes through an administrator rather than editing your own account.'],tip:'Profile never allows users to promote themselves or change account status.',tipKind:'warning',related:['user-roles','why-no-access']}
+  ]},
+  {id:'classes-subjects',name:'Classes & Subjects',icon:'ti ti-building-store',articles:[
+    {id:'create-class',title:'Creating Classes',summary:'Set up a class with a grade, name and capacity.',intro:'Classes connect students, subjects and teachers in the school structure.',steps:['Open Classes & Enrollments from the Main group.','Switch to the Classes view and select New Class.','Enter the class name, grade and capacity.','Save and confirm the class appears in the list.'],tip:'Choose a naming convention that matches your grade and stream structure.',tipKind:'tip',related:['manage-subjects','assign-teacher']},
+    {id:'manage-subjects',title:'Managing Subjects',summary:'Add and maintain the subjects offered by the school.',intro:'Subjects are the learning areas that can be linked to classes and teachers.',steps:['Open Classes & Enrollments and go to the Subjects area.','Add a subject or open an existing one.','Update the subject name and short description.','Save and check that the subject is available for class assignment.'],tip:'Use consistent subject names across reports and timetables.',tipKind:'tip',related:['create-class','assign-teacher']},
+    {id:'assign-teacher',title:'Assigning Teachers',summary:'Link a teacher account to a class or subject.',intro:'Teacher assignments make it clear who is responsible for each class.',steps:['Open the relevant class in Classes & Enrollments.','Find the teacher assignment control.','Choose the teacher from the available staff list.','Save and verify the teacher name on the class card.'],tip:'If a teacher is missing, create or update the account in Teachers & Users first.',tipKind:'tip',related:['create-class','create-teacher']},
+    {id:'class-capacity',title:'Managing Class Capacity',summary:'Monitor class size and avoid over-enrollment.',intro:'Capacity helps administrators understand whether a class can accept additional learners.',steps:['Open Classes & Enrollments and review the class list.','Compare the enrolled count with the configured capacity.','Edit the capacity when the school changes a class size rule.','Save and confirm any warning indicators clear or appear as expected.'],tip:'Capacity figures in this prototype are local demonstration values.',tipKind:'tip',related:['create-class','approve-enrollment']}
+  ]},
+  {id:'enrollments',name:'Enrollments',icon:'ti ti-clipboard-check',articles:[
+    {id:'register-student',title:'Registering New Students',summary:'Capture an enrollment application before approval.',intro:'Registration records the learner details submitted for admission.',steps:['Open Classes & Enrollments and switch to Enrollments.','Select Register New Student and complete the application fields.','Attach or note supporting information where required.','Submit the application so it appears in the review list.'],tip:'Check that the applicant is not already present in Students.',tipKind:'tip',related:['review-applications','approve-enrollment']},
+    {id:'review-applications',title:'Reviewing Applications',summary:'Inspect pending enrollment requests and their details.',intro:'Reviewing is the step where an administrator checks information before making a decision.',steps:['Open Enrollments and filter for pending applications.','Select an application to open its detail view.','Check learner details, grade preference and supporting notes.','Return to the list or continue to approval.'],tip:'Use the search field to find an application by learner name.',tipKind:'tip',related:['register-student','approve-enrollment']},
+    {id:'approve-enrollment',title:'Approving Enrollments',summary:'Approve a reviewed application and update its status.',intro:'Approval moves an application forward and makes the next administrative step clear.',steps:['Open the pending application in Enrollments.','Confirm the learner and requested class details.','Choose Approve and confirm the status change.','Verify the updated status and check Audit Log for the recorded activity.'],tip:'Do not approve an application until supporting information has been reviewed.',tipKind:'warning',related:['review-applications','audit-logs']},
+    {id:'manage-transfers',title:'Managing Transfers',summary:'Handle learner movement between classes or schools.',intro:'Transfer requests help keep student placement information current.',steps:['Open Enrollments and locate the transfer request.','Open the detail view to see current and requested placement.','Approve or decline the transfer according to your school process.','Confirm the student or application status reflects the decision.'],tip:'Transfer activity should be traceable in Audit Log.',tipKind:'tip',related:['approve-enrollment','edit-student']}
+  ]},
+  {id:'communication',name:'Communication',icon:'ti ti-speakerphone',articles:[
+    {id:'create-announcement',title:'Creating Announcements',summary:'Publish a school message to the right audience.',intro:'Announcements communicate news and instructions to selected groups.',steps:['Open Announcements from the Communication group.','Select New Announcement and enter a clear title.','Write the message and choose the target audience.','Publish immediately or schedule it using the available controls.'],tip:'Keep announcements short and specific so recipients know what action is required.',tipKind:'tip',related:['manage-notifications','sms-logs']},
+    {id:'manage-notifications',title:'Managing Notifications',summary:'Review alerts and keep on top of unread items.',intro:'Notifications highlight activity that needs your attention across modules.',steps:['Open Notifications from the Communication group.','Use the unread filter to focus on outstanding items.','Open a notification for context and follow any available link.','Mark items as read once they have been handled.'],tip:'Notification preferences can be changed in Profile under Preferences.',tipKind:'tip',related:['create-announcement','update-profile']},
+    {id:'sms-logs',title:'Understanding SMS Logs',summary:'Inspect delivered, queued and failed SMS messages.',intro:'SMS Logs show the delivery story for messages sent through Ubuntufy.',steps:['Open SMS Logs from the Communication group.','Filter by status, date or recipient to narrow the list.','Open a message to review its delivery details.','Use Reports & Exports if you need a printable summary.'],tip:'SMS gateway status shown in System Status is simulated demonstration data.',tipKind:'tip',related:['create-announcement','generate-reports']}
+  ]},
+  {id:'school-management',name:'School Management',icon:'ti ti-settings',articles:[
+    {id:'config-school-settings',title:'Configuring School Settings',summary:'Update school-wide details, terms and communication defaults.',intro:'School Settings controls information that appears across the platform, not your personal account.',steps:['Open School Settings from the School Management group.','Choose the section you need to change.','Edit the fields and use Save Section or Save All Changes.','Reload the page to confirm the values persist in this browser.'],tip:'Always check validation messages before leaving a section with unsaved edits.',tipKind:'warning',related:['manage-account','generate-reports']},
+    {id:'generate-reports',title:'Generating Reports',summary:'Preview, generate and export school reports.',intro:'Reports & Exports provides ready-made reports for common school administration needs.',steps:['Open Reports & Exports from the School Management group.','Choose a report from the catalogue.','Apply date, campus or module filters and open the preview.','Generate the report or export it as CSV or print output.'],tip:'Generated history is saved locally for demonstration purposes.',tipKind:'tip',related:['audit-logs','config-school-settings']},
+    {id:'audit-logs',title:'Understanding Audit Logs',summary:'Search and review recorded demonstration actions.',intro:'Audit Log is a read-only view of simulated activity across modules.',steps:['Open Audit Log from the School Management group.','Filter by date, user, module, action type or status.','Open a record to review the full detail view.','Export the filtered results as CSV if needed.'],tip:'Records are demonstration data and cannot be edited or deleted.',tipKind:'tip',related:['approve-enrollment','generate-reports']}
+  ]}
+];
+const FAQS=[
+  {q:'How do I add a new student?',a:'Open Students, choose Add Student, complete the required learner details, select a grade or class, then save. Confirm the new record appears in the student list.'},
+  {q:'How do I reset my password?',a:'Open Profile, go to Security and use the Change Password form. This prototype only validates the form locally; no password is changed or stored. A real reset would happen through your authentication workflow.'},
+  {q:'How do I assign a teacher to a class?',a:'Open Classes & Enrollments, select the class, choose the teacher assignment control, pick a staff member from Teachers & Users and save.'},
+  {q:'How do I approve an enrollment?',a:'Open the Enrollments area, filter for pending applications, review the learner details and choose Approve. The updated status can be reviewed in Audit Log.'},
+  {q:'How do I generate a school report?',a:'Open Reports & Exports, pick a report from the catalogue, apply filters, check the preview and choose Generate, Print or Export CSV.'},
+  {q:'How do I update school information?',a:'Open School Settings and edit the relevant section such as General or Communication. Use Save Section or Save All Changes; personal details belong in Profile instead.'},
+  {q:"Why can't I access a particular page?",a:'Access depends on your assigned role. Check your role in Profile and ask an administrator to review permissions. Some buttons in this prototype also show a toast because the linked area is not part of the prototype.'},
+  {q:'Where can I view system activity?',a:'Open Audit Log from School Management. You can filter by date, user, module, action type and status, then open a record for its read-only detail view.'}
+];
+const SEED_TICKETS=[
+  {ref:'SUP-2026-0018',subject:'Unable to import CSV student file',category:'Student Management',priority:'High',status:'In Progress',module:'Students',submittedAt:'2026-11-14T09:12:00Z',updatedAt:'2026-11-16T11:40:00Z',description:'The CSV preview did not show the final three learners in the file. I would like the import format checked before trying again.',attachment:'student-import.csv'},
+  {ref:'SUP-2026-0017',subject:'Class capacity warning for Grade 8A',category:'Classes & Subjects',priority:'Normal',status:'Awaiting Response',module:'Classes & Enrollments',submittedAt:'2026-11-12T13:45:00Z',updatedAt:'2026-11-15T08:20:00Z',description:'Grade 8A appears to be at capacity but still accepts new enrollment selections. Please confirm the expected behaviour.',attachment:''},
+  {ref:'SUP-2026-0015',subject:'SMS log filter not matching date range',category:'Technical Issue',priority:'Low',status:'Resolved',module:'SMS Logs',submittedAt:'2026-11-08T10:05:00Z',updatedAt:'2026-11-10T15:30:00Z',description:'Filtering SMS logs by this week and failed status returned an empty list. The issue was resolved after demo data was refreshed.',attachment:''},
+  {ref:'SUP-2026-0012',subject:'Request for teacher role clarification',category:'Teachers & Users',priority:'Normal',status:'Closed',module:'Teachers & Users',submittedAt:'2026-11-03T08:30:00Z',updatedAt:'2026-11-05T12:10:00Z',description:'I needed confirmation of which modules a teacher role can access. The roles article in the Help Centre answered the question.',attachment:''},
+  {ref:'SUP-2026-0010',subject:'School name change not reflected in reports',category:'School Settings',priority:'Urgent',status:'Open',module:'Reports & Exports',submittedAt:'2026-10-29T16:20:00Z',updatedAt:'2026-10-30T09:05:00Z',description:'After changing the school display name in School Settings, one exported report still shows the previous value.',attachment:'report-export.png'}
+];
+const DEFAULT_PREFS={helpCategory:'all',ticketStatus:'all',ticketPriority:'all',ticketSort:'newest'};
+const STATUS_CLASS={'Open':'open','In Progress':'progress','Awaiting Response':'awaiting','Resolved':'resolved','Closed':'closed'};
+const PRIORITY_CLASS={'Low':'low','Normal':'normal','High':'high','Urgent':'urgent'};
+let tickets=loadJSON(TICKETS_KEY,null);
+if(!Array.isArray(tickets)||!tickets.length){tickets=copy(SEED_TICKETS);saveJSON(TICKETS_KEY,tickets)}
+let prefs=Object.assign({},DEFAULT_PREFS,loadJSON(PREFS_KEY,DEFAULT_PREFS));
+let openFaqs=[];
+let ticketPage=1;
+let pendingTicket=null;
+let toastTimer=null;
+
+function copy(value){return JSON.parse(JSON.stringify(value))}
+function loadJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):copy(fallback)}catch(e){return copy(fallback)}}
+function saveJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){showToast('Local storage is unavailable; changes are session-only.','alert-triangle',true);return false}}
+function escapeHtml(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function formatDate(iso){const date=new Date(iso);if(isNaN(date.getTime()))return '—';return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(date)}
+function formatDateTime(iso){const date=new Date(iso);if(isNaN(date.getTime()))return '—';return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(date)}
+function showToast(message,icon,error){const toast=document.getElementById('toast');document.getElementById('toastMsg').textContent=message;document.getElementById('toastIcon').className='ti ti-'+(icon||'circle-check');toast.classList.toggle('error',!!error);toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},3400)}
+function findArticle(id){for(const category of HELP_CATEGORIES){const article=category.articles.find(function(item){return item.id===id});if(article)return {article:article,category:category}}return null}
+
+function getVisibleCategories(){const term=document.getElementById('helpSearch').value.trim().toLowerCase();const selected=document.getElementById('categoryFilter').value;return HELP_CATEGORIES.map(function(category){const articles=category.articles.filter(function(article){return !term||(article.title+' '+article.summary+' '+category.name).toLowerCase().indexOf(term)>-1});return {category:category,articles:articles}}).filter(function(group){const categoryMatch=selected==='all'||group.category.id===selected;return categoryMatch&&(!term||group.articles.length>0)})}
+function renderCategoryTabs(){const tabs=[{id:'all',name:'All categories'}].concat(HELP_CATEGORIES.map(function(category){return {id:category.id,name:category.name}}));document.getElementById('categoryTabs').innerHTML=tabs.map(function(tab){const active=prefs.helpCategory===tab.id?' active':'';return '<button class="tab-btn'+active+'" data-action="category" data-id="'+escapeHtml(tab.id)+'">'+escapeHtml(tab.name)+'</button>'}).join('')}
+function renderArticles(){const groups=getVisibleCategories();const total=groups.reduce(function(sum,group){return sum+group.articles.length},0);const term=document.getElementById('helpSearch').value.trim();document.getElementById('articleCount').textContent=total+' article'+(total===1?'':'s');document.getElementById('helpSearchState').textContent=term?'Searching: '+term:'All articles';document.getElementById('categoryGrid').innerHTML=groups.map(function(group){return '<div class="help-card"><div class="help-card-hd"><i class="ti '+escapeHtml(group.category.icon)+'"></i><h3>'+escapeHtml(group.category.name)+'</h3><span class="mini-badge">'+group.articles.length+'</span></div><div class="article-list">'+group.articles.map(function(article){return '<button class="article-item" data-action="article" data-id="'+escapeHtml(article.id)+'"><i class="ti ti-file-text"></i><span><strong>'+escapeHtml(article.title)+'</strong><span>'+escapeHtml(article.summary)+'</span></span></button>'}).join('')+'</div></div>'}).join('');document.getElementById('helpEmpty').hidden=groups.length>0}
+function renderFaqs(){const term=document.getElementById('faqSearch').value.trim().toLowerCase();const filtered=FAQS.map(function(item,index){return {item:item,index:index}}).filter(function(entry){return !term||(entry.item.q+' '+entry.item.a).toLowerCase().indexOf(term)>-1});document.getElementById('faqCount').textContent=filtered.length+' question'+(filtered.length===1?'':'s');document.getElementById('faqList').innerHTML=filtered.map(function(entry){const isOpen=openFaqs.indexOf(entry.item.q)>-1;return '<div class="faq-item'+(isOpen?' open':'')+'"><button class="faq-q" data-action="faq" data-id="'+escapeHtml(entry.item.q)+'"><span>'+escapeHtml(entry.item.q)+'</span><i class="ti ti-chevron-right"></i></button><div class="faq-a">'+escapeHtml(entry.item.a)+'</div></div>'}).join('');document.getElementById('faqEmpty').hidden=filtered.length>0}
+function filteredTickets(){const term=document.getElementById('ticketSearch').value.trim().toLowerCase();const status=document.getElementById('statusFilter').value;const priority=document.getElementById('priorityFilter').value;const sort=document.getElementById('sortFilter').value;return tickets.filter(function(ticket){const haystack=(ticket.ref+' '+ticket.subject+' '+ticket.category+' '+ticket.module).toLowerCase();return (!term||haystack.indexOf(term)>-1)&&(status==='all'||ticket.status===status)&&(priority==='all'||ticket.priority===priority)}).sort(function(a,b){const diff=new Date(b.submittedAt)-new Date(a.submittedAt);return sort==='oldest'?-diff:diff})}
+function renderTickets(){const list=filteredTickets();const perPage=5;const totalPages=Math.max(1,Math.ceil(list.length/perPage));if(ticketPage>totalPages)ticketPage=totalPages;const start=(ticketPage-1)*perPage;const rows=list.slice(start,start+perPage);document.getElementById('requestCount').textContent=tickets.length+' ticket'+(tickets.length===1?'':'s');document.getElementById('ticketTableBody').innerHTML=rows.map(function(ticket){return '<tr><td><span class="ticket-ref">'+escapeHtml(ticket.ref)+'</span></td><td><div class="ticket-subject">'+escapeHtml(ticket.subject)+'</div><div class="ticket-sub">'+escapeHtml(ticket.module)+'</div></td><td>'+escapeHtml(ticket.category)+'</td><td><span class="status-badge '+(PRIORITY_CLASS[ticket.priority]||'')+'">'+escapeHtml(ticket.priority)+'</span></td><td><span class="status-badge '+(STATUS_CLASS[ticket.status]||'')+'">'+escapeHtml(ticket.status)+'</span></td><td>'+escapeHtml(formatDate(ticket.submittedAt))+'</td><td>'+escapeHtml(formatDateTime(ticket.updatedAt))+'</td><td><button class="btn-clear" data-action="view-ticket" data-ref="'+escapeHtml(ticket.ref)+'"><i class="ti ti-eye"></i>View</button></td></tr>'}).join('');document.getElementById('ticketEmpty').hidden=list.length>0;document.getElementById('ticketPageInfo').textContent=list.length? 'Showing '+(start+1)+'–'+Math.min(start+perPage,list.length)+' of '+list.length+' requests':'0 requests';document.getElementById('ticketPagination').innerHTML=list.length? '<button class="page-btn" data-action="page" data-page="'+(ticketPage-1)+'"'+(ticketPage===1?' disabled':'')+'>‹</button>'+Array.from({length:totalPages},function(_,index){return '<button class="page-btn'+(ticketPage===index+1?' active':'')+'" data-action="page" data-page="'+(index+1)+'">'+(index+1)+'</button>'}).join('')+'<button class="page-btn" data-action="page" data-page="'+(ticketPage+1)+'"'+(ticketPage===totalPages?' disabled':'')+'>›</button>':''}
+function renderNotifications(){const items=tickets.slice(0,3);document.getElementById('topbarNotifCount').textContent=items.length;document.getElementById('navNotifCount').textContent=items.length;document.getElementById('notifDropdown').innerHTML='<div class="notif-dropdown-title">Support request activity</div>'+items.map(function(ticket){return '<div class="notif-dropdown-item" onclick="goToTickets()"><i class="ti ti-life-buoy"></i><div><strong>'+escapeHtml(ticket.ref)+' · '+escapeHtml(ticket.status)+'</strong>'+escapeHtml(ticket.subject)+'<br><span style="font-size:10px;color:var(--faint)">'+escapeHtml(formatDate(ticket.updatedAt))+'</span></div></div>'}).join('')}
+function renderAll(){renderCategoryTabs();renderArticles();renderFaqs();renderTickets();renderNotifications()}
+
+function openOverlay(id){document.getElementById(id).classList.add('open')}
+function closeOverlay(id){document.getElementById(id).classList.remove('open')}
+function closeAllOverlays(){document.querySelectorAll('.overlay.open').forEach(function(overlay){overlay.classList.remove('open')})}
+function openArticle(id){const found=findArticle(id);if(!found)return;document.getElementById('articleCategory').textContent=found.category.name;document.getElementById('articleTitle').textContent=found.article.title;const related=(found.article.related||[]).map(function(relatedId){const other=findArticle(relatedId);return other?'<button class="related-btn" data-action="related-article" data-id="'+escapeHtml(relatedId)+'">'+escapeHtml(other.article.title)+'</button>':''}).join('');document.getElementById('articleBody').innerHTML='<div class="article-intro">'+escapeHtml(found.article.intro)+'</div><div class="subheading">Step-by-step</div><div class="article-steps">'+found.article.steps.map(function(step,index){return '<div class="step-item"><div class="step-num">'+(index+1)+'</div><div class="step-text">'+escapeHtml(step)+'</div></div>'}).join('')+'</div><div class="callout '+escapeHtml(found.article.tipKind||'tip')+'"><i class="ti '+(found.article.tipKind==='warning'?'ti-alert-triangle':'ti-lightbulb')+'"></i><span>'+escapeHtml(found.article.tip)+'</span></div>'+(related?'<div class="subheading">Related articles</div><div class="related-list">'+related+'</div>':'');openOverlay('articleOverlay')}
+function backToHelp(){closeOverlay('articleOverlay');document.getElementById('helpCentre').scrollIntoView({behavior:'smooth',block:'start'})}
+function focusRequestForm(){document.getElementById('requestFormCard').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){document.getElementById('ticketSubject').focus()},260);showToast('Support request form ready','life-buoy')}
+function openTicket(ref){const ticket=tickets.find(function(item){return item.ref===ref});if(!ticket)return;document.getElementById('ticketRefLabel').textContent=ticket.ref;document.getElementById('ticketDetailTitle').textContent=ticket.subject;document.getElementById('ticketDetailBody').innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="status-badge '+(STATUS_CLASS[ticket.status]||'')+'">'+escapeHtml(ticket.status)+'</span><span class="status-badge '+(PRIORITY_CLASS[ticket.priority]||'')+'">'+escapeHtml(ticket.priority)+'</span></div><div class="detail-list"><div class="detail-row"><div class="detail-key">Category</div><div class="detail-val">'+escapeHtml(ticket.category)+'</div></div><div class="detail-row"><div class="detail-key">Module</div><div class="detail-val">'+escapeHtml(ticket.module)+'</div></div><div class="detail-row"><div class="detail-key">Submitted</div><div class="detail-val">'+escapeHtml(formatDateTime(ticket.submittedAt))+'</div></div><div class="detail-row"><div class="detail-key">Last updated</div><div class="detail-val">'+escapeHtml(formatDateTime(ticket.updatedAt))+'</div></div><div class="detail-row"><div class="detail-key">Attachment</div><div class="detail-val">'+escapeHtml(ticket.attachment||'None')+'</div></div><div class="detail-row"><div class="detail-key">Description</div><div class="detail-val">'+escapeHtml(ticket.description)+'</div></div></div><div class="demo-note"><i class="ti ti-info-circle"></i><span>This is a locally stored demonstration ticket. No real support agent has responded.</span></div>';openOverlay('ticketOverlay')}
+
+function clearFieldErrors(form){form.querySelectorAll('.field.invalid').forEach(function(field){field.classList.remove('invalid');const err=field.querySelector('.err');if(err)err.textContent=''});const box=form.querySelector('.error-box');if(box)box.classList.remove('show')}
+function markFieldError(id,message){const input=document.getElementById(id);const field=input.closest('.field');if(field)field.classList.add('invalid');const err=field&&field.querySelector('.err');if(err)err.textContent=message}
+function showValidationErrors(box,errors){box.innerHTML='<strong>Please correct the following:</strong><ul style="margin:6px 0 0 16px">'+errors.map(function(error){return '<li>'+escapeHtml(error)+'</li>'}).join('')+'</ul>';box.classList.add('show')}
+function updateDescriptionCount(){const value=document.getElementById('ticketDescription').value;document.getElementById('descriptionCount').textContent=value.length+' / 1000'}
+function validateSupportForm(){const errors=[];const subject=document.getElementById('ticketSubject').value.trim();const category=document.getElementById('ticketCategory').value;const priority=document.getElementById('ticketPriority').value;const module=document.getElementById('ticketModule').value;const description=document.getElementById('ticketDescription').value.trim();if(!subject)errors.push('Subject is required.');if(!category)errors.push('Support category is required.');if(!priority)errors.push('Priority is required.');if(!module)errors.push('Related module is required.');if(!description)errors.push('Description is required.');else if(description.length<10)errors.push('Description must contain at least 10 characters.');if(!subject)markFieldError('ticketSubject','Required');if(!category)markFieldError('ticketCategory','Required');if(!priority)markFieldError('ticketPriority','Required');if(!module)markFieldError('ticketModule','Required');if(!description||description.length<10)markFieldError('ticketDescription','Enter at least 10 characters.');return errors}
+function generateReference(){let max=0;tickets.forEach(function(ticket){const match=String(ticket.ref).match(/(\d+)$/);if(match)max=Math.max(max,parseInt(match[1],10))});return 'SUP-2026-'+String(max+1).padStart(4,'0')}
+function reviewRequest(event){event.preventDefault();const form=document.getElementById('supportForm');clearFieldErrors(form);const errors=validateSupportForm();if(errors.length){showValidationErrors(document.getElementById('supportErrorBox'),errors);return}pendingTicket={ref:generateReference(),subject:document.getElementById('ticketSubject').value.trim(),category:document.getElementById('ticketCategory').value,priority:document.getElementById('ticketPriority').value,module:document.getElementById('ticketModule').value,description:document.getElementById('ticketDescription').value.trim(),attachment:document.getElementById('ticketAttachment').files&&document.getElementById('ticketAttachment').files[0]?document.getElementById('ticketAttachment').files[0].name:'',status:'Open',submittedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};const fields=[['Reference',pendingTicket.ref],['Subject',pendingTicket.subject],['Category',pendingTicket.category],['Priority',pendingTicket.priority],['Module',pendingTicket.module],['Attachment',pendingTicket.attachment||'None']];document.getElementById('confirmSummary').innerHTML=fields.map(function(field){return '<div class="summary-item"><div class="summary-lbl">'+escapeHtml(field[0])+'</div><div class="summary-value">'+escapeHtml(field[1])+'</div></div>'}).join('');openOverlay('confirmOverlay')}
+function confirmRequest(){if(!pendingTicket)return;tickets.unshift(pendingTicket);saveJSON(TICKETS_KEY,tickets);const ref=pendingTicket.ref;pendingTicket=null;document.getElementById('supportForm').reset();updateDescriptionCount();clearFieldErrors(document.getElementById('supportForm'));ticketPage=1;closeOverlay('confirmOverlay');renderAll();showToast('Request saved locally as '+ref,'check')}
+function clearRequest(){document.getElementById('supportForm').reset();updateDescriptionCount();clearFieldErrors(document.getElementById('supportForm'));showToast('Support request form cleared','eraser')}
+function onAttachmentChange(event){const file=event.target.files&&event.target.files[0];if(!file)return;const allowed=/\.(pdf|png|jpe?g)$/i.test(file.name);if(!allowed){showToast('Choose a PDF, PNG or JPG file','alert-triangle',true);event.target.value='';return}if(file.size>5*1024*1024){showToast('Attachment must be 5 MB or smaller','alert-triangle',true);event.target.value='';return}showToast('Attachment selected: '+file.name,'paperclip')}
+function savePrefs(){prefs={helpCategory:document.getElementById('categoryFilter').value,ticketStatus:document.getElementById('statusFilter').value,ticketPriority:document.getElementById('priorityFilter').value,ticketSort:document.getElementById('sortFilter').value};saveJSON(PREFS_KEY,prefs)}
+function syncPrefsToControls(){document.getElementById('categoryFilter').value=prefs.helpCategory;if(!document.getElementById('categoryFilter').value)document.getElementById('categoryFilter').value='all';document.getElementById('statusFilter').value=prefs.ticketStatus;if(!document.getElementById('statusFilter').value)document.getElementById('statusFilter').value='all';document.getElementById('priorityFilter').value=prefs.ticketPriority;if(!document.getElementById('priorityFilter').value)document.getElementById('priorityFilter').value='all';document.getElementById('sortFilter').value=prefs.ticketSort;if(!document.getElementById('sortFilter').value)document.getElementById('sortFilter').value='newest'}
+function setCategory(id){document.getElementById('categoryFilter').value=id;savePrefs();renderCategoryTabs();renderArticles();const label=id==='all'?'All categories':(HELP_CATEGORIES.find(function(category){return category.id===id})||{}).name;showToast('Category: '+label,'folder')}
+function resetDemo(){tickets=copy(SEED_TICKETS);prefs=copy(DEFAULT_PREFS);ticketPage=1;openFaqs=[];saveJSON(TICKETS_KEY,tickets);saveJSON(PREFS_KEY,prefs);syncPrefsToControls();document.getElementById('helpSearch').value='';document.getElementById('faqSearch').value='';document.getElementById('ticketSearch').value='';document.getElementById('supportForm').reset();updateDescriptionCount();clearFieldErrors(document.getElementById('supportForm'));renderAll();showToast('Demo data reset','refresh')}
+
+function toggleSidebar(){const sidebar=document.getElementById('sidebar');const main=document.getElementById('main');const toggle=document.getElementById('sidebarToggle');const icon=document.getElementById('sidebarToggleIcon');if(window.innerWidth<=768){sidebar.classList.toggle('mobile-open');return}const collapsed=sidebar.classList.toggle('collapsed');main.classList.toggle('collapsed',collapsed);toggle.classList.toggle('collapsed',collapsed);icon.className='ti ti-'+(collapsed?'chevron-right':'chevron-left')}
+function navClick(event){const key=(event&&event.currentTarget&&event.currentTarget.dataset.nav)||(typeof event==='string'?event:'');document.getElementById('sidebar').classList.remove('mobile-open');if(key==='help'){window.scrollTo({top:0,behavior:'smooth'});showToast('Help & Support is already open','help-circle');return}if(key==='logout'){openOverlay('logout-modal');return}showToast('This section is available in the full Admin Suite','info-circle')}
+function profileAction(action){document.getElementById('profileDropdown').classList.remove('open');if(action==='help'){window.scrollTo({top:0,behavior:'smooth'});showToast('Help & Support is already open','help-circle');return}if(action==='logout'){openOverlay('logout-modal');return}showToast('Section previewed in prototype','info-circle')}
+function goToTickets(){document.getElementById('notifDropdown').classList.remove('open');document.getElementById('myRequests').scrollIntoView({behavior:'smooth',block:'start'})}
+function handleOutsideClick(event){const notif=document.getElementById('notifBtn');const user=document.getElementById('userMenuBtn');if(!notif.contains(event.target))document.getElementById('notifDropdown').classList.remove('open');if(!user.contains(event.target))document.getElementById('profileDropdown').classList.remove('open')}
+function handleKeydown(event){if((event.metaKey||event.ctrlKey)&&String(event.key).toLowerCase()==='k'){event.preventDefault();document.getElementById('globalSearch').focus();return}if(event.key==='Escape'){closeAllOverlays();document.getElementById('notifDropdown').classList.remove('open');document.getElementById('profileDropdown').classList.remove('open');document.getElementById('sidebar').classList.remove('mobile-open')}}
+function handleGlobalSearch(){const value=document.getElementById('globalSearch').value;document.getElementById('helpSearch').value=value;document.getElementById('faqSearch').value=value;document.getElementById('ticketSearch').value=value;renderArticles();renderFaqs();renderTickets()}
+function handleAction(event){const closeButton=event.target.closest('[data-close]');if(closeButton){closeOverlay(closeButton.dataset.close);return}const button=event.target.closest('[data-action]');if(!button)return;const action=button.dataset.action;if(action==='overview-help'){document.getElementById('helpCentre').scrollIntoView({behavior:'smooth',block:'start'});showToast('Help Centre ready','book');return}if(action==='overview-guides'){setCategory('getting-started');document.getElementById('helpCentre').scrollIntoView({behavior:'smooth',block:'start'});return}if(action==='overview-contact'){focusRequestForm();return}if(action==='overview-status'){openOverlay('statusOverlay');return}if(action==='category'){setCategory(button.dataset.id);return}if(action==='article'){openArticle(button.dataset.id);return}if(action==='related-article'){openArticle(button.dataset.id);return}if(action==='back-help'){backToHelp();return}if(action==='faq'){const question=button.dataset.id;const index=openFaqs.indexOf(question);if(index>-1)openFaqs.splice(index,1);else openFaqs.push(question);renderFaqs();return}if(action==='view-ticket'){openTicket(button.dataset.ref);return}if(action==='page'){const page=parseInt(button.dataset.page,10);if(!isNaN(page)&&page>0&&!button.disabled){ticketPage=page;renderTickets()}}}
+
+function init(){
+  const select=document.getElementById('categoryFilter');
+  select.innerHTML='<option value="all">All categories</option>'+HELP_CATEGORIES.map(function(category){return '<option value="'+escapeHtml(category.id)+'">'+escapeHtml(category.name)+'</option>'}).join('');
+  syncPrefsToControls();
+  document.getElementById('sidebarToggle').addEventListener('click',toggleSidebar);
+  document.getElementById('mobileMenuBtn').addEventListener('click',toggleSidebar);
+  document.getElementById('notifBtn').addEventListener('click',function(event){if(event.target.closest('#notifDropdown'))return;event.stopPropagation();document.getElementById('profileDropdown').classList.remove('open');document.getElementById('notifDropdown').classList.toggle('open')});
+  document.getElementById('userMenuBtn').addEventListener('click',function(event){event.stopPropagation();document.getElementById('notifDropdown').classList.remove('open');document.getElementById('profileDropdown').classList.toggle('open')});
+  document.getElementById('submitRequestTopBtn').addEventListener('click',focusRequestForm);
+  document.getElementById('helpSearch').addEventListener('input',renderArticles);
+  document.getElementById('faqSearch').addEventListener('input',renderFaqs);
+  document.getElementById('ticketSearch').addEventListener('input',function(){ticketPage=1;renderTickets()});
+  document.getElementById('categoryFilter').addEventListener('change',function(){savePrefs();renderCategoryTabs();renderArticles()});
+  document.getElementById('statusFilter').addEventListener('change',function(){ticketPage=1;savePrefs();renderTickets()});
+  document.getElementById('priorityFilter').addEventListener('change',function(){ticketPage=1;savePrefs();renderTickets()});
+  document.getElementById('sortFilter').addEventListener('change',function(){ticketPage=1;savePrefs();renderTickets()});
+  document.getElementById('clearHelpFiltersBtn').addEventListener('click',function(){document.getElementById('helpSearch').value='';setCategory('all');showToast('Help filters cleared','eraser')});
+  document.getElementById('clearFaqSearchBtn').addEventListener('click',function(){document.getElementById('faqSearch').value='';renderFaqs();showToast('FAQ search cleared','eraser')});
+  document.getElementById('clearTicketFiltersBtn').addEventListener('click',function(){document.getElementById('ticketSearch').value='';document.getElementById('statusFilter').value='all';document.getElementById('priorityFilter').value='all';document.getElementById('sortFilter').value='newest';ticketPage=1;savePrefs();renderTickets();showToast('Ticket filters cleared','eraser')});
+  document.getElementById('supportForm').addEventListener('submit',reviewRequest);
+  document.getElementById('clearRequestBtn').addEventListener('click',clearRequest);
+  document.getElementById('ticketDescription').addEventListener('input',updateDescriptionCount);
+  document.getElementById('ticketAttachment').addEventListener('change',onAttachmentChange);
+  document.getElementById('confirmSubmitBtn').addEventListener('click',confirmRequest);
+  document.getElementById('resetDemoBtn').addEventListener('click',resetDemo);
+  document.getElementById('globalSearch').addEventListener('input',handleGlobalSearch);
+  document.addEventListener('click',handleAction);
+  document.addEventListener('click',handleOutsideClick);
+  document.addEventListener('keydown',handleKeydown);
+  updateDescriptionCount();
+  renderAll();
+}
+init();
+</script>
+
+
+</body></html>

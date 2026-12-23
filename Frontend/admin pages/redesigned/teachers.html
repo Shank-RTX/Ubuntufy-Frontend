@@ -1,0 +1,1671 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubuntufy — Admin Teachers &amp; Users</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style data-stitch-css-vh="a8bdd3210698c8dc===
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg-grad:linear-gradient(135deg,#001c3b 0%,#022448 52%,#1e3a5f 100%);
+  --surface-lowest:#00152d;
+  --surface-low:#022448;
+  --surface-mid:#1e3a5f;
+  --surface-high:#2d486d;
+  --text:#f1f0f4;
+  --muted:#c4c6cf;
+  --faint:#8aa4cf;
+  --primary:#adc8f5;
+  --on-primary:#001c3b;
+  --primary-fixed:#d5e3ff;
+  --amber:#fea619;
+  --amber-soft:#ffb95f;
+  --on-amber:#2a1700;
+  --amber-bg:rgba(254,166,25,0.16);
+  --green:#7ffc97;
+  --green-dim:#62df7d;
+  --green-bg:#004319;
+  --red:#ffdad6;
+  --red-bg:#93000a;
+  --purple:#d0bcff;
+  --purple-bg:#362463;
+  --teal:#6ff7d9;
+  --teal-bg:#00382d;
+  --r:12px;--r-md:16px;--r-lg:20px;--r-full:9999px;
+  --sidebar-w:256px;--sidebar-collapsed:68px;
+  --tr:0.22s cubic-bezier(.4,0,.2,1);
+}
+html{color-scheme:dark;font-family:&#39;Atkinson Hyperlegible Next&#39;,-apple-system,BlinkMacSystemFont,&#39;Segoe UI&#39;,Roboto,sans-serif;-webkit-font-smoothing:antialiased;}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--text);display:flex;min-height:100vh;overflow-x:hidden;}
+button,input,select,textarea{font-family:inherit;}
+
+/* Sidebar */
+.sidebar{width:var(--sidebar-w);background:var(--surface-lowest);border-right:1px solid var(--surface-high);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;transition:width var(--tr),transform var(--tr);overflow:hidden;}
+.sidebar.collapsed{width:var(--sidebar-collapsed);}
+.sidebar-brand{padding:0 16px;border-bottom:1px solid var(--surface-high);display:flex;align-items:center;gap:12px;flex-shrink:0;height:64px;}
+.brand-icon{width:36px;height:36px;background:var(--amber);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-icon span{font-size:17px;font-weight:700;color:var(--on-amber);}
+.brand-text{overflow:hidden;transition:opacity var(--tr),width var(--tr);white-space:nowrap;}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none;}
+.sidebar.collapsed .sidebar-brand{padding:0 16px;justify-content:center;gap:0;}
+.brand-name{font-size:19px;font-weight:700;color:var(--text);letter-spacing:-0.02em;display:flex;align-items:center;gap:6px;}
+.brand-name em{color:var(--amber);font-style:normal;}
+.portal-badge{font-size:9.5px;font-weight:700;padding:2px 7px;background:var(--amber-bg);color:var(--amber-soft);border:1px solid rgba(254,166,25,0.28);border-radius:var(--r-full);text-transform:uppercase;letter-spacing:0.05em;}
+.brand-sub{font-size:11px;color:var(--faint);font-weight:400;margin-top:1px;}
+.sidebar-nav{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overflow-x:hidden;}
+.sidebar-nav::-webkit-scrollbar{width:4px;}
+.sidebar-nav::-webkit-scrollbar-thumb{background:var(--surface-high);border-radius:10px;}
+.nav-section-title{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.08em;padding:12px 10px 4px;white-space:nowrap;transition:opacity var(--tr);}
+.sidebar.collapsed .nav-section-title{opacity:0;height:0;padding:0;margin:0;overflow:hidden;}
+.nav-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:var(--r);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:none;transition:all 0.12s;white-space:nowrap;position:relative;border:none;background:transparent;width:100%;text-align:left;}
+.nav-link i{font-size:18px;flex-shrink:0;color:var(--faint);transition:color 0.12s;}
+.nav-link .nl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;transition:opacity var(--tr);}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none;}
+.nav-link:hover{background:var(--surface-mid);color:var(--text);}
+.nav-link:hover i{color:var(--primary);}
+.nav-link.active{background:var(--surface-mid);color:var(--amber);font-weight:700;}
+.nav-link.active i{color:var(--amber);}
+.nav-link.active::after{content:&#39;&#39;;position:absolute;right:0;top:18%;bottom:18%;width:3px;background:var(--amber);border-radius:3px 0 0 3px;}
+.nav-pill-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:var(--r-full);background:var(--surface-low);color:var(--muted);border:1px solid var(--surface-high);transition:opacity var(--tr);flex-shrink:0;}
+.sidebar.collapsed .nav-pill-badge{opacity:0;}
+.nav-pill-badge.alert{background:var(--red-bg);color:var(--red);border-color:rgba(255,218,214,0.25);}
+.nav-pill-badge.amber{background:var(--amber-bg);color:var(--amber-soft);border-color:rgba(254,166,25,0.28);}
+.sidebar.collapsed .nav-link::before{content:attr(data-label);position:absolute;left:calc(var(--sidebar-collapsed) + 6px);background:var(--surface-lowest);color:var(--text);border:1px solid var(--surface-high);padding:6px 12px;border-radius:var(--r);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.15s;z-index:200;}
+.sidebar.collapsed .nav-link:hover::before{opacity:1;}
+.sidebar-bottom{padding:12px 10px;border-top:1px solid var(--surface-high);display:flex;flex-direction:column;gap:8px;flex-shrink:0;background:var(--surface-lowest);}
+.start-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;background:var(--amber);color:var(--on-amber);border:none;border-radius:var(--r-full);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;transition:all var(--tr);width:100%;text-decoration:none;}
+.start-btn i{font-size:17px;flex-shrink:0;}
+.start-btn .sb-text{transition:opacity var(--tr);}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden;}
+.start-btn:hover{background:var(--amber-soft);}
+.school-meta-pill{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;}
+.school-meta-pill i{font-size:15px;color:var(--primary);flex-shrink:0;}
+.school-meta-text{overflow:hidden;text-overflow:ellipsis;}
+.sidebar.collapsed .school-meta-pill{display:none;}
+.sidebar-toggle{position:fixed;top:18px;left:calc(var(--sidebar-w) - 14px);z-index:60;width:28px;height:28px;border-radius:50%;background:var(--surface-mid);border:1px solid var(--surface-high);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:left var(--tr);color:var(--text);font-size:15px;}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px);}
+.sidebar-toggle:hover{background:var(--surface-low);border-color:var(--primary);color:var(--primary);}
+
+/* Main + Topbar */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;min-width:0;transition:margin-left var(--tr);}
+.main.collapsed{margin-left:var(--sidebar-collapsed);}
+.topbar{background:var(--surface-lowest);border-bottom:1px solid var(--surface-high);padding:0 28px;height:64px;min-height:64px;display:flex;align-items:center;gap:16px;flex-shrink:0;z-index:40;position:sticky;top:0;}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-title-wrap{display:flex;flex-direction:column;}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text);letter-spacing:-0.01em;}
+.topbar-sub{font-size:11px;color:var(--faint);}
+.mobile-menu-btn{display:none;width:36px;height:36px;border-radius:var(--r);border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--text);font-size:19px;cursor:pointer;align-items:center;justify-content:center;}
+.search-bar{flex:1;max-width:420px;position:relative;margin-left:12px;}
+.search-bar i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px;}
+.search-bar input{width:100%;padding:8px 46px 8px 36px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:13px;background:var(--surface-low);color:var(--text);outline:none;transition:all 0.15s;}
+.search-bar input:focus{border-color:var(--primary);background:var(--surface-lowest);}
+.search-bar input::placeholder{color:var(--faint);}
+.search-shortcut{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;color:var(--faint);background:var(--surface-mid);border:1px solid var(--surface-high);border-radius:4px;padding:1px 6px;}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.topbar-chip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface-low);border:1px solid var(--surface-high);padding:6px 12px;border-radius:var(--r-full);white-space:nowrap;}
+.topbar-chip i{font-size:15px;color:var(--amber);}
+.topbar-icon{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--surface-high);background:var(--surface-mid);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text);cursor:pointer;transition:border-color 0.12s;}
+.topbar-icon:hover{border-color:var(--primary);color:var(--primary);}
+.notif-badge-pill{position:absolute;top:-3px;right:-3px;background:var(--amber);color:var(--on-amber);font-size:9.5px;font-weight:700;min-width:17px;height:17px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;padding:0 4px;}
+.topbar-user{display:flex;align-items:center;gap:10px;padding-left:12px;border-left:1px solid var(--surface-high);cursor:pointer;}
+.user-name{font-size:12.5px;font-weight:700;color:var(--text);}
+.user-role{font-size:10.5px;color:var(--faint);}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--amber);color:var(--on-amber);border:2px solid var(--amber-soft);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.user-chevron{font-size:16px;color:var(--faint);}
+
+/* Content */
+.page-view{display:flex;flex-direction:column;flex:1;}
+.content-scroll{flex:1;padding:26px 28px 36px;display:flex;flex-direction:column;gap:22px;}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--faint);margin-bottom:8px;}
+.breadcrumb a{color:var(--primary);text-decoration:none;font-weight:600;}
+.breadcrumb a:hover{text-decoration:underline;color:var(--primary-fixed);}
+.breadcrumb i{font-size:13px;}
+.page-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.2;letter-spacing:-0.02em;}
+.page-subtitle{font-size:13.5px;color:var(--muted);margin-top:5px;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.count-chip{display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface-low);}
+.count-chip i{font-size:16px;color:var(--amber);}
+.count-chip strong{color:var(--text);font-size:14px;}
+.btn-navy{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 18px;background:var(--amber);color:var(--on-amber);border:none;border-radius:var(--r-full);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.btn-navy:hover:not(:disabled){background:var(--amber-soft);}
+.btn-navy:disabled{opacity:0.45;cursor:not-allowed;}
+.btn-navy i,.btn-outline i,.btn-danger i,.mini-btn i{font-size:15px;}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;background:var(--surface-mid);color:var(--text);border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12.5px;font-weight:700;cursor:pointer;transition:all 0.15s;text-decoration:none;}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary-fixed);}
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 18px;background:var(--red-bg);color:var(--red);border:1px solid rgba(255,218,214,0.3);border-radius:var(--r-full);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;text-decoration:none;}
+.btn-danger:hover{background:#b01822;}
+
+/* Stat Grid */
+.stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.stat-card{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);padding:18px 16px;position:relative;transition:all 0.15s;display:flex;flex-direction:column;justify-content:space-between;min-width:0;}
+.stat-card:hover{border-color:var(--primary);transform:translateY(-2px);}
+.stat-card.priority{border:1.5px solid var(--amber);background:var(--surface-low);}
+.stat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:6px;}
+.stat-icon-wrap{width:42px;height:42px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.stat-icon-wrap.blue{background:var(--surface-mid);color:var(--primary);}
+.stat-icon-wrap.green{background:var(--green-bg);color:var(--green);}
+.stat-icon-wrap.purple{background:var(--purple-bg);color:var(--purple);}
+.stat-icon-wrap.teal{background:var(--teal-bg);color:var(--teal);}
+.stat-icon-wrap.amber{background:var(--amber-bg);color:var(--amber-soft);}
+.stat-icon-wrap.red{background:var(--red-bg);color:var(--red);}
+.mini-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:var(--r-full);background:var(--surface-mid);color:var(--muted);border:1px solid var(--surface-high);white-space:nowrap;}
+.mini-badge.amber{background:var(--amber);color:var(--on-amber);border-color:var(--amber);}
+.mini-badge.red{background:var(--red-bg);color:var(--red);border-color:rgba(255,218,214,0.25);}
+.stat-lbl{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+.stat-lbl.amber{color:var(--amber-soft);}
+.stat-value{font-size:28px;font-weight:700;color:var(--text);line-height:1.1;letter-spacing:-0.02em;}
+.stat-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+.stat-sub{font-size:11px;margin-top:10px;padding-top:8px;border-top:1px solid var(--surface-high);display:flex;align-items:center;gap:5px;font-weight:600;color:var(--faint);}
+.stat-sub i{font-size:13px;}
+.stat-sub.blue{color:var(--primary);}
+.stat-sub.green{color:var(--green);}
+.stat-sub.amber{color:var(--amber-soft);}
+.stat-sub.red{color:var(--red);}
+.stat-sub.purple{color:var(--purple);}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.section-title{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-0.01em;}
+.section-subtitle{font-size:12px;color:var(--faint);margin-top:2px;}
+
+/* Table Card &amp; Filter Bar */
+.table-card{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;}
+.filter-bar{padding:16px 20px;border-bottom:1px solid var(--surface-high);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.filter-pills-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill{padding:6px 14px;border-radius:var(--r-full);font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;}
+.pill:hover{border-color:var(--primary);color:var(--text);}
+.pill.active{background:var(--amber);color:var(--on-amber);border-color:var(--amber);font-weight:700;}
+.pill .count-badge{font-size:10.5px;padding:1px 7px;border-radius:var(--r-full);background:var(--surface-low);color:var(--text);}
+.pill.active .count-badge{background:rgba(0,0,0,0.18);color:var(--on-amber);}
+.filter-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.table-input-search{position:relative;}
+.table-input-search i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);}
+.table-input-search input{padding:7px 12px 7px 32px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12px;outline:none;width:210px;transition:all 0.15s;background:var(--surface-lowest);color:var(--text);}
+.table-input-search input::placeholder{color:var(--faint);}
+.table-input-search input:focus{border-color:var(--primary);width:235px;}
+.filter-select{padding:7px 12px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12px;color:var(--text);background:var(--surface-lowest);outline:none;cursor:pointer;max-width:160px;}
+.filter-select:focus{border-color:var(--primary);}
+.btn-clear{padding:7px 12px;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);border-radius:var(--r-full);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.15s;}
+.btn-clear:hover{background:var(--red-bg);color:var(--red);border-color:rgba(255,218,214,0.3);}
+
+/* Table */
+.responsive-table-wrap{overflow-x:auto;width:100%;}
+table{width:100%;border-collapse:collapse;text-align:left;}
+.user-table{min-width:1020px;}
+thead tr{background:var(--surface-mid);border-bottom:1px solid var(--surface-high);}
+th{padding:11px 10px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap;}
+th.sortable{cursor:pointer;user-select:none;}
+th.sortable:hover,th.sorted{color:var(--primary);}
+.sort-icon{font-size:12px;margin-left:3px;color:var(--muted);opacity:1;}
+th.sorted .sort-icon{color:var(--amber);}
+tbody tr{border-bottom:1px solid var(--surface-high);transition:background 0.12s;cursor:pointer;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:rgba(30,58,95,0.55);}
+td{padding:11px 10px;font-size:12.5px;color:var(--text);vertical-align:middle;}
+.user-cell{display:flex;align-items:center;gap:9px;}
+.user-avatar-sm{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;border:1px solid var(--surface-high);object-fit:cover;}
+.user-info{display:flex;flex-direction:column;min-width:0;}
+.user-name-cell{font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;}
+.user-meta-cell{font-size:10.5px;color:var(--faint);margin-top:1px;white-space:nowrap;}
+.id-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);font-weight:600;background:var(--surface-mid);border:1px solid var(--surface-high);padding:3px 7px;border-radius:var(--r);display:inline-block;white-space:nowrap;}
+.email-cell,.phone-cell,.date-cell{font-size:12px;color:var(--muted);white-space:nowrap;}
+.email-cell{max-width:190px;overflow:hidden;text-overflow:ellipsis;}
+.role-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--r-full);font-size:11px;font-weight:700;white-space:nowrap;}
+.role-pill.admin{background:var(--purple-bg);color:var(--purple);border:1px solid rgba(208,188,255,0.25);}
+.role-pill.teacher{background:var(--surface-mid);color:var(--primary);border:1px solid var(--surface-high);}
+.role-pill.parent{background:var(--teal-bg);color:var(--teal);border:1px solid rgba(111,247,217,0.25);}
+.role-pill i,.status-pill i{font-size:13px;}
+.tag-list{display:flex;gap:4px;flex-wrap:wrap;max-width:170px;}
+.tag{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:var(--r-full);background:var(--surface-mid);color:var(--muted);border:1px solid var(--surface-high);white-space:nowrap;}
+.tag.more{background:var(--amber-bg);color:var(--amber-soft);border:1px solid rgba(254,166,25,0.28);}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--r-full);font-size:11px;font-weight:700;white-space:nowrap;}
+.status-pill.active,.status-pill.accepted{background:var(--green-bg);color:var(--green);border:1px solid rgba(127,252,151,0.25);}
+.status-pill.inactive,.status-pill.expired{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,218,214,0.25);}
+.status-pill.pending{background:var(--amber-bg);color:var(--amber-soft);border:1px solid rgba(254,166,25,0.28);}
+.status-pill.cancelled{background:var(--surface-mid);color:var(--muted);border:1px solid var(--surface-high);}
+.action-btns{display:flex;align-items:center;gap:2px;justify-content:flex-end;}
+.act-btn{width:28px;height:28px;border-radius:50%;border:1px solid transparent;background:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all 0.12s;color:var(--muted);}
+.act-btn:hover{background:var(--surface-mid);border-color:var(--surface-high);color:var(--primary);}
+.empty-state{padding:48px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.empty-state-icon{width:56px;height:56px;border-radius:50%;background:var(--surface-mid);border:1px solid var(--surface-high);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:4px;}
+.empty-state h3{font-size:16px;font-weight:700;color:var(--text);}
+.empty-state p{font-size:12.5px;color:var(--muted);max-width:430px;line-height:1.5;}
+.table-footer{padding:12px 20px;border-top:1px solid var(--surface-high);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;}
+.page-info{color:var(--faint);}
+.page-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.page-btn{min-width:30px;height:30px;padding:0 8px;border-radius:var(--r-full);border:1px solid var(--surface-high);background:var(--surface-mid);font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all 0.12s;}
+.page-btn:hover:not(:disabled){border-color:var(--primary);color:var(--text);}
+.page-btn.active{background:var(--amber);color:var(--on-amber);border-color:var(--amber);}
+.page-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.page-btn i{font-size:16px;}
+
+/* Role &amp; Permission Management + Invitations */
+.management-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+.mgmt-card{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);padding:18px 20px;min-width:0;}
+.mgmt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.role-tabs,.invite-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.role-tab{padding:5px 12px;border-radius:var(--r-full);border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.role-tab:hover{border-color:var(--primary);color:var(--text);}
+.role-tab.active{background:var(--amber);color:var(--on-amber);border-color:var(--amber);}
+.perm-table{width:100%;border:1px solid var(--surface-high);border-radius:var(--r);overflow:hidden;font-size:11.5px;}
+.perm-table th,.perm-table td{padding:7px 8px;border-bottom:1px solid var(--surface-high);text-align:left;vertical-align:middle;}
+.perm-table th{background:var(--surface-mid);font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);}
+.perm-table tr:last-child td{border-bottom:none;}
+.perm-table td:first-child{font-weight:600;color:var(--text);min-width:145px;}
+.perm-table th.highlight{background:var(--surface-high);color:var(--amber);}
+.perm-table td.highlight{background:rgba(173,200,245,0.08);}
+.perm-select{width:100%;padding:5px 8px;border:1px solid var(--surface-high);border-radius:var(--r);font-size:11px;background:var(--surface-lowest);color:var(--text);outline:none;cursor:pointer;}
+.perm-select:focus{border-color:var(--primary);}
+.matrix-note{font-size:11px;color:var(--amber-soft);background:var(--amber-bg);border:1px solid rgba(254,166,25,0.28);border-radius:var(--r);padding:10px 12px;line-height:1.5;margin-top:12px;display:flex;align-items:flex-start;gap:7px;}
+.matrix-note i{font-size:15px;flex-shrink:0;margin-top:1px;}
+.invite-row{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--surface-high);}
+.invite-row:last-child{border-bottom:none;}
+.invite-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--surface-mid);color:var(--primary);border:1px solid var(--surface-high);}
+.invite-body{flex:1;min-width:0;}
+.invite-title{font-size:12.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.invite-sub{font-size:11px;color:var(--faint);margin-top:3px;}
+.invite-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.mini-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--text);border-radius:var(--r-full);font-size:11px;font-weight:600;cursor:pointer;transition:all 0.12s;}
+.mini-btn:hover{border-color:var(--primary);color:var(--primary-fixed);}
+.mini-btn.danger:hover{border-color:rgba(255,218,214,0.35);color:var(--red);background:var(--red-bg);}
+.link-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--primary);background:var(--surface-lowest);border:1px solid var(--surface-high);border-radius:6px;padding:3px 7px;margin-top:5px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;}
+.error-box{background:var(--red-bg);border:1px solid rgba(255,218,214,0.28);border-radius:var(--r);padding:10px 12px;font-size:12px;color:var(--red);line-height:1.5;margin-bottom:12px;}
+
+/* Footer */
+.footer{padding:14px 28px;border-top:1px solid var(--surface-high);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap;}
+.footer-left{display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--faint);flex-wrap:wrap;}
+.footer-left span{display:flex;align-items:center;gap:6px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
+.footer-right{font-size:11.5px;color:var(--faint);}
+
+/* Drawer */
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,12,28,0.72);z-index:300;justify-content:flex-end;}
+.drawer-overlay.open{display:flex;}
+.drawer{width:480px;max-width:94vw;background:var(--surface-low);border-left:1px solid var(--surface-high);height:100%;display:flex;flex-direction:column;box-shadow:-12px 0 36px rgba(0,0,0,0.45);overflow:hidden;transform:translateX(100%);transition:transform 0.26s cubic-bezier(.4,0,.2,1);}
+.drawer-overlay.open .drawer{transform:translateX(0);}
+.drawer-hero{background:linear-gradient(135deg,var(--surface-lowest) 0%,var(--surface-mid) 100%);border-bottom:1px solid var(--surface-high);padding:24px;color:var(--text);position:relative;flex-shrink:0;}
+.drawer-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:border-color 0.15s;}
+.drawer-close:hover{border-color:var(--primary);color:var(--primary);}
+.drawer-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;border:2px solid var(--amber-soft);margin-bottom:12px;object-fit:cover;}
+.drawer-name{font-size:19px;font-weight:700;color:var(--text);}
+.drawer-meta-row{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--primary);flex-wrap:wrap;}
+.drawer-meta-row .status-pill{font-size:10px;padding:3px 8px;}
+.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--surface-high);background:var(--surface-lowest);flex-shrink:0;overflow-x:auto;}
+.tab{padding:12px;font-size:12px;font-weight:700;color:var(--muted);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--amber);border-bottom-color:var(--amber);}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+.drawer-body::-webkit-scrollbar{width:5px;}
+.drawer-body::-webkit-scrollbar-thumb{background:var(--surface-high);border-radius:10px;}
+.tab-panel{display:none;flex-direction:column;gap:18px;}
+.tab-panel.active{display:flex;}
+.drawer-section-title{font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.07em;padding-bottom:6px;border-bottom:1px solid var(--surface-high);margin-bottom:10px;}
+.drawer-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.info-block{display:flex;flex-direction:column;}
+.info-label{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.info-val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;line-height:1.4;word-break:break-word;}
+.info-block.wide{grid-column:1/-1;}
+.activity-list{display:flex;flex-direction:column;gap:9px;}
+.activity-item{display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border:1px solid var(--surface-high);border-radius:var(--r);background:var(--surface-lowest);}
+.activity-icon{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--surface-mid);color:var(--primary);}
+.activity-title{font-size:12px;font-weight:600;color:var(--text);}
+.activity-time{font-size:10.5px;color:var(--faint);margin-top:3px;}
+.drawer-actions{padding:15px 24px;border-top:1px solid var(--surface-high);background:var(--surface-lowest);display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;}
+.drawer-actions button{flex:1;min-width:120px;}
+
+/* Modals */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,12,28,0.72);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.sheet{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);width:520px;max-width:100%;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.5);animation:sheetIn 0.2s cubic-bezier(.4,0,.2,1);color:var(--text);}
+.sheet.wide{width:760px;}
+.sheet.narrow{width:460px;}
+@keyframes sheetIn{from{opacity:0;transform:scale(0.96);}to{opacity:1;transform:scale(1);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--surface-high);gap:12px;}
+.sheet-title{font-size:17px;font-weight:700;color:var(--text);}
+.sheet-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all 0.12s;flex-shrink:0;}
+.sheet-close:hover{border-color:var(--primary);color:var(--text);}
+.form-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--primary);margin:18px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--surface-high);}
+.form-section-title:first-child{margin-top:0;}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.field.span-2{grid-column:span 2;}
+.field.span-3{grid-column:1/-1;}
+.field label{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.field label .req{color:var(--red);}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1px solid var(--surface-high);border-radius:var(--r);font-size:13px;color:var(--text);background:var(--surface-lowest);outline:none;transition:border 0.15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);}
+.field textarea{min-height:70px;resize:vertical;}
+.field input[readonly]{background:var(--surface-mid);color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;cursor:default;}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);background:rgba(147,0,10,0.22);}
+.field .err{font-size:11px;color:var(--red);font-weight:600;min-height:0;}
+.field .hint{font-size:10.5px;color:var(--faint);}
+.field select[multiple]{min-height:92px;padding:6px;}
+.photo-row{display:flex;align-items:center;gap:12px;}
+.avatar-preview{width:52px;height:52px;border-radius:50%;background:var(--surface-mid);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;object-fit:cover;flex-shrink:0;border:1px solid var(--surface-high);}
+.photo-actions{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.photo-actions input[type=file]{padding:6px;font-size:11px;}
+.photo-clear{align-self:flex-start;background:transparent;border:none;color:var(--red);font-size:11px;font-weight:600;cursor:pointer;padding:0;}
+.sheet-actions{display:flex;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--surface-high);flex-wrap:wrap;}
+.sheet-actions button,.sheet-actions a{flex:1;min-width:130px;}
+.role-block{display:none;}
+.role-block.visible{display:block;}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.check-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--surface-high);border-radius:var(--r);font-size:12px;color:var(--muted);background:var(--surface-lowest);cursor:pointer;}
+.check-item input{accent-color:var(--amber);}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap;}
+.radio-option{flex:1;min-width:160px;display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--surface-high);border-radius:var(--r);cursor:pointer;font-size:12.5px;color:var(--text);background:var(--surface-lowest);}
+.radio-option:has(input:checked){border-color:var(--amber);background:var(--surface-mid);}
+.radio-option input{margin-top:2px;accent-color:var(--amber);}
+.radio-option strong{display:block;color:var(--text);font-size:13px;}
+.radio-option span{display:block;color:var(--faint);font-size:11px;margin-top:2px;}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface-lowest);color:var(--text);border:1px solid var(--amber);padding:12px 20px;border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,0.45);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);pointer-events:none;max-width:min(420px,calc(100vw - 40px));}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+.toast i{font-size:18px;flex-shrink:0;color:var(--amber);}
+
+@media(max-width:1440px){.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:1100px){.management-grid{grid-template-columns:1fr;}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.field.span-3{grid-column:1/-1;}}
+@media(max-width:960px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.topbar-chip{display:none;}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:0 16px 40px rgba(0,0,0,0.5);}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .sidebar.collapsed{width:var(--sidebar-w);}
+  .sidebar.collapsed .brand-text,.sidebar.collapsed .nav-link .nl,.sidebar.collapsed .nav-pill-badge,.sidebar.collapsed .nav-section-title{opacity:1;width:auto;height:auto;pointer-events:auto;padding:initial;margin:initial;}
+  .sidebar.collapsed .school-meta-pill{display:flex;}
+  .sidebar-toggle{display:none;}
+  .mobile-menu-btn{display:flex;}
+  .main,.main.collapsed{margin-left:0;}
+  .topbar{padding:0 14px;gap:10px;}
+  .search-bar{display:none;}
+  .topbar-right{gap:8px;}
+  .topbar-user{padding-left:8px;}
+  .user-name,.user-role,.user-chevron{display:none;}
+  .content-scroll{padding:18px 14px 30px;gap:18px;}
+  .page-header{flex-direction:column;}
+  .header-actions{width:100%;}
+  .header-actions button,.header-actions .count-chip{flex:1;min-width:130px;}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .filter-bar{padding:14px;}
+  .filter-controls{width:100%;}
+  .table-input-search,.table-input-search input,.table-input-search input:focus{width:100%;flex:1;}
+  .filter-select{flex:1;min-width:120px;max-width:none;}
+  .sheet{padding:18px;max-height:94vh;}
+  .sheet.wide{width:100%;}
+  .form-grid,.check-grid{grid-template-columns:1fr;}
+  .field.span-2,.field.span-3{grid-column:1/-1;}
+  .drawer{width:100%;max-width:100vw;}
+  .drawer-info-grid{grid-template-columns:1fr;}
+  .drawer-actions button{min-width:100%;}
+  .footer{padding:12px 14px;}
+  .footer-left{gap:10px;flex-wrap:wrap;}
+}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr;}.page-title{font-size:23px;}.sheet-actions button,.sheet-actions a{min-width:100%;}}
+">
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg-grad:linear-gradient(135deg,#001c3b 0%,#022448 52%,#1e3a5f 100%);
+  --surface-lowest:#00152d;
+  --surface-low:#022448;
+  --surface-mid:#1e3a5f;
+  --surface-high:#2d486d;
+  --text:#f1f0f4;
+  --muted:#c4c6cf;
+  --faint:#8aa4cf;
+  --primary:#adc8f5;
+  --on-primary:#001c3b;
+  --primary-fixed:#d5e3ff;
+  --amber:#fea619;
+  --amber-soft:#ffb95f;
+  --on-amber:#2a1700;
+  --amber-bg:rgba(254,166,25,0.16);
+  --green:#7ffc97;
+  --green-dim:#62df7d;
+  --green-bg:#004319;
+  --red:#ffdad6;
+  --red-bg:#93000a;
+  --purple:#d0bcff;
+  --purple-bg:#362463;
+  --teal:#6ff7d9;
+  --teal-bg:#00382d;
+  --r:12px;--r-md:16px;--r-lg:20px;--r-full:9999px;
+  --sidebar-w:256px;--sidebar-collapsed:68px;
+  --tr:0.22s cubic-bezier(.4,0,.2,1);
+}
+html{color-scheme:dark;font-family:'Atkinson Hyperlegible Next',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--text);display:flex;min-height:1024px;overflow-x:hidden;}
+button,input,select,textarea{font-family:inherit;}
+
+/* Sidebar */
+.sidebar{width:var(--sidebar-w);background:var(--surface-lowest);border-right:1px solid var(--surface-high);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;transition:width var(--tr),transform var(--tr);overflow:hidden;}
+.sidebar.collapsed{width:var(--sidebar-collapsed);}
+.sidebar-brand{padding:0 16px;border-bottom:1px solid var(--surface-high);display:flex;align-items:center;gap:12px;flex-shrink:0;height:64px;}
+.brand-icon{width:36px;height:36px;background:var(--amber);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-icon span{font-size:17px;font-weight:700;color:var(--on-amber);}
+.brand-text{overflow:hidden;transition:opacity var(--tr),width var(--tr);white-space:nowrap;}
+.sidebar.collapsed .brand-text{opacity:0;width:0;pointer-events:none;}
+.sidebar.collapsed .sidebar-brand{padding:0 16px;justify-content:center;gap:0;}
+.brand-name{font-size:19px;font-weight:700;color:var(--text);letter-spacing:-0.02em;display:flex;align-items:center;gap:6px;}
+.brand-name em{color:var(--amber);font-style:normal;}
+.portal-badge{font-size:9.5px;font-weight:700;padding:2px 7px;background:var(--amber-bg);color:var(--amber-soft);border:1px solid rgba(254,166,25,0.28);border-radius:var(--r-full);text-transform:uppercase;letter-spacing:0.05em;}
+.brand-sub{font-size:11px;color:var(--faint);font-weight:400;margin-top:1px;}
+.sidebar-nav{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overflow-x:hidden;}
+.sidebar-nav::-webkit-scrollbar{width:4px;}
+.sidebar-nav::-webkit-scrollbar-thumb{background:var(--surface-high);border-radius:10px;}
+.nav-section-title{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.08em;padding:12px 10px 4px;white-space:nowrap;transition:opacity var(--tr);}
+.sidebar.collapsed .nav-section-title{opacity:0;height:0;padding:0;margin:0;overflow:hidden;}
+.nav-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:var(--r);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:none;transition:all 0.12s;white-space:nowrap;position:relative;border:none;background:transparent;width:100%;text-align:left;}
+.nav-link i{font-size:18px;flex-shrink:0;color:var(--faint);transition:color 0.12s;}
+.nav-link .nl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;transition:opacity var(--tr);}
+.sidebar.collapsed .nav-link .nl{opacity:0;pointer-events:none;}
+.nav-link:hover{background:var(--surface-mid);color:var(--text);}
+.nav-link:hover i{color:var(--primary);}
+.nav-link.active{background:var(--surface-mid);color:var(--amber);font-weight:700;}
+.nav-link.active i{color:var(--amber);}
+.nav-link.active::after{content:'';position:absolute;right:0;top:18%;bottom:18%;width:3px;background:var(--amber);border-radius:3px 0 0 3px;}
+.nav-pill-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:var(--r-full);background:var(--surface-low);color:var(--muted);border:1px solid var(--surface-high);transition:opacity var(--tr);flex-shrink:0;}
+.sidebar.collapsed .nav-pill-badge{opacity:0;}
+.nav-pill-badge.alert{background:var(--red-bg);color:var(--red);border-color:rgba(255,218,214,0.25);}
+.nav-pill-badge.amber{background:var(--amber-bg);color:var(--amber-soft);border-color:rgba(254,166,25,0.28);}
+.sidebar.collapsed .nav-link::before{content:attr(data-label);position:absolute;left:calc(var(--sidebar-collapsed) + 6px);background:var(--surface-lowest);color:var(--text);border:1px solid var(--surface-high);padding:6px 12px;border-radius:var(--r);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.15s;z-index:200;}
+.sidebar.collapsed .nav-link:hover::before{opacity:1;}
+.sidebar-bottom{padding:12px 10px;border-top:1px solid var(--surface-high);display:flex;flex-direction:column;gap:8px;flex-shrink:0;background:var(--surface-lowest);}
+.start-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;background:var(--amber);color:var(--on-amber);border:none;border-radius:var(--r-full);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;transition:all var(--tr);width:100%;text-decoration:none;}
+.start-btn i{font-size:17px;flex-shrink:0;}
+.start-btn .sb-text{transition:opacity var(--tr);}
+.sidebar.collapsed .start-btn .sb-text{opacity:0;width:0;overflow:hidden;}
+.start-btn:hover{background:var(--amber-soft);}
+.school-meta-pill{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;}
+.school-meta-pill i{font-size:15px;color:var(--primary);flex-shrink:0;}
+.school-meta-text{overflow:hidden;text-overflow:ellipsis;}
+.sidebar.collapsed .school-meta-pill{display:none;}
+.sidebar-toggle{position:fixed;top:18px;left:calc(var(--sidebar-w) - 14px);z-index:60;width:28px;height:28px;border-radius:50%;background:var(--surface-mid);border:1px solid var(--surface-high);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:left var(--tr);color:var(--text);font-size:15px;}
+.sidebar-toggle.collapsed{left:calc(var(--sidebar-collapsed) - 14px);}
+.sidebar-toggle:hover{background:var(--surface-low);border-color:var(--primary);color:var(--primary);}
+
+/* Main + Topbar */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:1024px;min-width:0;transition:margin-left var(--tr);}
+.main.collapsed{margin-left:var(--sidebar-collapsed);}
+.topbar{background:var(--surface-lowest);border-bottom:1px solid var(--surface-high);padding:0 28px;height:64px;min-height:64px;display:flex;align-items:center;gap:16px;flex-shrink:0;z-index:40;position:sticky;top:0;}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.topbar-title-wrap{display:flex;flex-direction:column;}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text);letter-spacing:-0.01em;}
+.topbar-sub{font-size:11px;color:var(--faint);}
+.mobile-menu-btn{display:none;width:36px;height:36px;border-radius:var(--r);border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--text);font-size:19px;cursor:pointer;align-items:center;justify-content:center;}
+.search-bar{flex:1;max-width:420px;position:relative;margin-left:12px;}
+.search-bar i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:16px;}
+.search-bar input{width:100%;padding:8px 46px 8px 36px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:13px;background:var(--surface-low);color:var(--text);outline:none;transition:all 0.15s;}
+.search-bar input:focus{border-color:var(--primary);background:var(--surface-lowest);}
+.search-bar input::placeholder{color:var(--faint);}
+.search-shortcut{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;color:var(--faint);background:var(--surface-mid);border:1px solid var(--surface-high);border-radius:4px;padding:1px 6px;}
+.topbar-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.topbar-chip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface-low);border:1px solid var(--surface-high);padding:6px 12px;border-radius:var(--r-full);white-space:nowrap;}
+.topbar-chip i{font-size:15px;color:var(--amber);}
+.topbar-icon{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--surface-high);background:var(--surface-mid);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text);cursor:pointer;transition:border-color 0.12s;}
+.topbar-icon:hover{border-color:var(--primary);color:var(--primary);}
+.notif-badge-pill{position:absolute;top:-3px;right:-3px;background:var(--amber);color:var(--on-amber);font-size:9.5px;font-weight:700;min-width:17px;height:17px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;padding:0 4px;}
+.topbar-user{display:flex;align-items:center;gap:10px;padding-left:12px;border-left:1px solid var(--surface-high);cursor:pointer;}
+.user-name{font-size:12.5px;font-weight:700;color:var(--text);}
+.user-role{font-size:10.5px;color:var(--faint);}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--amber);color:var(--on-amber);border:2px solid var(--amber-soft);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.user-chevron{font-size:16px;color:var(--faint);}
+
+/* Content */
+.page-view{display:flex;flex-direction:column;flex:1;}
+.content-scroll{flex:1;padding:26px 28px 36px;display:flex;flex-direction:column;gap:22px;}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--faint);margin-bottom:8px;}
+.breadcrumb a{color:var(--primary);text-decoration:none;font-weight:600;}
+.breadcrumb a:hover{text-decoration:underline;color:var(--primary-fixed);}
+.breadcrumb i{font-size:13px;}
+.page-title{font-size:28px;font-weight:700;color:var(--text);line-height:1.2;letter-spacing:-0.02em;}
+.page-subtitle{font-size:13.5px;color:var(--muted);margin-top:5px;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.count-chip{display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface-low);}
+.count-chip i{font-size:16px;color:var(--amber);}
+.count-chip strong{color:var(--text);font-size:14px;}
+.btn-navy{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 18px;background:var(--amber);color:var(--on-amber);border:none;border-radius:var(--r-full);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.btn-navy:hover:not(:disabled){background:var(--amber-soft);}
+.btn-navy:disabled{opacity:0.45;cursor:not-allowed;}
+.btn-navy i,.btn-outline i,.btn-danger i,.mini-btn i{font-size:15px;}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;background:var(--surface-mid);color:var(--text);border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12.5px;font-weight:700;cursor:pointer;transition:all 0.15s;text-decoration:none;}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary-fixed);}
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 18px;background:var(--red-bg);color:var(--red);border:1px solid rgba(255,218,214,0.3);border-radius:var(--r-full);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;text-decoration:none;}
+.btn-danger:hover{background:#b01822;}
+
+/* Stat Grid */
+.stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.stat-card{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);padding:18px 16px;position:relative;transition:all 0.15s;display:flex;flex-direction:column;justify-content:space-between;min-width:0;}
+.stat-card:hover{border-color:var(--primary);transform:translateY(-2px);}
+.stat-card.priority{border:1.5px solid var(--amber);background:var(--surface-low);}
+.stat-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:6px;}
+.stat-icon-wrap{width:42px;height:42px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.stat-icon-wrap.blue{background:var(--surface-mid);color:var(--primary);}
+.stat-icon-wrap.green{background:var(--green-bg);color:var(--green);}
+.stat-icon-wrap.purple{background:var(--purple-bg);color:var(--purple);}
+.stat-icon-wrap.teal{background:var(--teal-bg);color:var(--teal);}
+.stat-icon-wrap.amber{background:var(--amber-bg);color:var(--amber-soft);}
+.stat-icon-wrap.red{background:var(--red-bg);color:var(--red);}
+.mini-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:var(--r-full);background:var(--surface-mid);color:var(--muted);border:1px solid var(--surface-high);white-space:nowrap;}
+.mini-badge.amber{background:var(--amber);color:var(--on-amber);border-color:var(--amber);}
+.mini-badge.red{background:var(--red-bg);color:var(--red);border-color:rgba(255,218,214,0.25);}
+.stat-lbl{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;}
+.stat-lbl.amber{color:var(--amber-soft);}
+.stat-value{font-size:28px;font-weight:700;color:var(--text);line-height:1.1;letter-spacing:-0.02em;}
+.stat-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+.stat-sub{font-size:11px;margin-top:10px;padding-top:8px;border-top:1px solid var(--surface-high);display:flex;align-items:center;gap:5px;font-weight:600;color:var(--faint);}
+.stat-sub i{font-size:13px;}
+.stat-sub.blue{color:var(--primary);}
+.stat-sub.green{color:var(--green);}
+.stat-sub.amber{color:var(--amber-soft);}
+.stat-sub.red{color:var(--red);}
+.stat-sub.purple{color:var(--purple);}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.section-title{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-0.01em;}
+.section-subtitle{font-size:12px;color:var(--faint);margin-top:2px;}
+
+/* Table Card & Filter Bar */
+.table-card{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;}
+.filter-bar{padding:16px 20px;border-bottom:1px solid var(--surface-high);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.filter-pills-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pill{padding:6px 14px;border-radius:var(--r-full);font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px;}
+.pill:hover{border-color:var(--primary);color:var(--text);}
+.pill.active{background:var(--amber);color:var(--on-amber);border-color:var(--amber);font-weight:700;}
+.pill .count-badge{font-size:10.5px;padding:1px 7px;border-radius:var(--r-full);background:var(--surface-low);color:var(--text);}
+.pill.active .count-badge{background:rgba(0,0,0,0.18);color:var(--on-amber);}
+.filter-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.table-input-search{position:relative;}
+.table-input-search i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);}
+.table-input-search input{padding:7px 12px 7px 32px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12px;outline:none;width:210px;transition:all 0.15s;background:var(--surface-lowest);color:var(--text);}
+.table-input-search input::placeholder{color:var(--faint);}
+.table-input-search input:focus{border-color:var(--primary);width:235px;}
+.filter-select{padding:7px 12px;border:1px solid var(--surface-high);border-radius:var(--r-full);font-size:12px;color:var(--text);background:var(--surface-lowest);outline:none;cursor:pointer;max-width:160px;}
+.filter-select:focus{border-color:var(--primary);}
+.btn-clear{padding:7px 12px;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);border-radius:var(--r-full);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.15s;}
+.btn-clear:hover{background:var(--red-bg);color:var(--red);border-color:rgba(255,218,214,0.3);}
+
+/* Table */
+.responsive-table-wrap{overflow-x:auto;width:100%;}
+table{width:100%;border-collapse:collapse;text-align:left;}
+.user-table{min-width:1020px;}
+thead tr{background:var(--surface-mid);border-bottom:1px solid var(--surface-high);}
+th{padding:11px 10px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap;}
+th.sortable{cursor:pointer;user-select:none;}
+th.sortable:hover,th.sorted{color:var(--primary);}
+.sort-icon{font-size:12px;margin-left:3px;color:var(--muted);opacity:1;}
+th.sorted .sort-icon{color:var(--amber);}
+tbody tr{border-bottom:1px solid var(--surface-high);transition:background 0.12s;cursor:pointer;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:rgba(30,58,95,0.55);}
+td{padding:11px 10px;font-size:12.5px;color:var(--text);vertical-align:middle;}
+.user-cell{display:flex;align-items:center;gap:9px;}
+.user-avatar-sm{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;border:1px solid var(--surface-high);object-fit:cover;}
+.user-info{display:flex;flex-direction:column;min-width:0;}
+.user-name-cell{font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;}
+.user-meta-cell{font-size:10.5px;color:var(--faint);margin-top:1px;white-space:nowrap;}
+.id-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);font-weight:600;background:var(--surface-mid);border:1px solid var(--surface-high);padding:3px 7px;border-radius:var(--r);display:inline-block;white-space:nowrap;}
+.email-cell,.phone-cell,.date-cell{font-size:12px;color:var(--muted);white-space:nowrap;}
+.email-cell{max-width:190px;overflow:hidden;text-overflow:ellipsis;}
+.role-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--r-full);font-size:11px;font-weight:700;white-space:nowrap;}
+.role-pill.admin{background:var(--purple-bg);color:var(--purple);border:1px solid rgba(208,188,255,0.25);}
+.role-pill.teacher{background:var(--surface-mid);color:var(--primary);border:1px solid var(--surface-high);}
+.role-pill.parent{background:var(--teal-bg);color:var(--teal);border:1px solid rgba(111,247,217,0.25);}
+.role-pill i,.status-pill i{font-size:13px;}
+.tag-list{display:flex;gap:4px;flex-wrap:wrap;max-width:170px;}
+.tag{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:var(--r-full);background:var(--surface-mid);color:var(--muted);border:1px solid var(--surface-high);white-space:nowrap;}
+.tag.more{background:var(--amber-bg);color:var(--amber-soft);border:1px solid rgba(254,166,25,0.28);}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--r-full);font-size:11px;font-weight:700;white-space:nowrap;}
+.status-pill.active,.status-pill.accepted{background:var(--green-bg);color:var(--green);border:1px solid rgba(127,252,151,0.25);}
+.status-pill.inactive,.status-pill.expired{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,218,214,0.25);}
+.status-pill.pending{background:var(--amber-bg);color:var(--amber-soft);border:1px solid rgba(254,166,25,0.28);}
+.status-pill.cancelled{background:var(--surface-mid);color:var(--muted);border:1px solid var(--surface-high);}
+.action-btns{display:flex;align-items:center;gap:2px;justify-content:flex-end;}
+.act-btn{width:28px;height:28px;border-radius:50%;border:1px solid transparent;background:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all 0.12s;color:var(--muted);}
+.act-btn:hover{background:var(--surface-mid);border-color:var(--surface-high);color:var(--primary);}
+.empty-state{padding:48px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.empty-state-icon{width:56px;height:56px;border-radius:50%;background:var(--surface-mid);border:1px solid var(--surface-high);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:4px;}
+.empty-state h3{font-size:16px;font-weight:700;color:var(--text);}
+.empty-state p{font-size:12.5px;color:var(--muted);max-width:430px;line-height:1.5;}
+.table-footer{padding:12px 20px;border-top:1px solid var(--surface-high);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;}
+.page-info{color:var(--faint);}
+.page-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.page-btn{min-width:30px;height:30px;padding:0 8px;border-radius:var(--r-full);border:1px solid var(--surface-high);background:var(--surface-mid);font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all 0.12s;}
+.page-btn:hover:not(:disabled){border-color:var(--primary);color:var(--text);}
+.page-btn.active{background:var(--amber);color:var(--on-amber);border-color:var(--amber);}
+.page-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.page-btn i{font-size:16px;}
+
+/* Role & Permission Management + Invitations */
+.management-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+.mgmt-card{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);padding:18px 20px;min-width:0;}
+.mgmt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.role-tabs,.invite-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.role-tab{padding:5px 12px;border-radius:var(--r-full);border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.role-tab:hover{border-color:var(--primary);color:var(--text);}
+.role-tab.active{background:var(--amber);color:var(--on-amber);border-color:var(--amber);}
+.perm-table{width:100%;border:1px solid var(--surface-high);border-radius:var(--r);overflow:hidden;font-size:11.5px;}
+.perm-table th,.perm-table td{padding:7px 8px;border-bottom:1px solid var(--surface-high);text-align:left;vertical-align:middle;}
+.perm-table th{background:var(--surface-mid);font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);}
+.perm-table tr:last-child td{border-bottom:none;}
+.perm-table td:first-child{font-weight:600;color:var(--text);min-width:145px;}
+.perm-table th.highlight{background:var(--surface-high);color:var(--amber);}
+.perm-table td.highlight{background:rgba(173,200,245,0.08);}
+.perm-select{width:100%;padding:5px 8px;border:1px solid var(--surface-high);border-radius:var(--r);font-size:11px;background:var(--surface-lowest);color:var(--text);outline:none;cursor:pointer;}
+.perm-select:focus{border-color:var(--primary);}
+.matrix-note{font-size:11px;color:var(--amber-soft);background:var(--amber-bg);border:1px solid rgba(254,166,25,0.28);border-radius:var(--r);padding:10px 12px;line-height:1.5;margin-top:12px;display:flex;align-items:flex-start;gap:7px;}
+.matrix-note i{font-size:15px;flex-shrink:0;margin-top:1px;}
+.invite-row{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--surface-high);}
+.invite-row:last-child{border-bottom:none;}
+.invite-icon{width:36px;height:36px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--surface-mid);color:var(--primary);border:1px solid var(--surface-high);}
+.invite-body{flex:1;min-width:0;}
+.invite-title{font-size:12.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.invite-sub{font-size:11px;color:var(--faint);margin-top:3px;}
+.invite-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.mini-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--text);border-radius:var(--r-full);font-size:11px;font-weight:600;cursor:pointer;transition:all 0.12s;}
+.mini-btn:hover{border-color:var(--primary);color:var(--primary-fixed);}
+.mini-btn.danger:hover{border-color:rgba(255,218,214,0.35);color:var(--red);background:var(--red-bg);}
+.link-chip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--primary);background:var(--surface-lowest);border:1px solid var(--surface-high);border-radius:6px;padding:3px 7px;margin-top:5px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;}
+.error-box{background:var(--red-bg);border:1px solid rgba(255,218,214,0.28);border-radius:var(--r);padding:10px 12px;font-size:12px;color:var(--red);line-height:1.5;margin-bottom:12px;}
+
+/* Footer */
+.footer{padding:14px 28px;border-top:1px solid var(--surface-high);background:var(--surface-lowest);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap;}
+.footer-left{display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--faint);flex-wrap:wrap;}
+.footer-left span{display:flex;align-items:center;gap:6px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
+.footer-right{font-size:11.5px;color:var(--faint);}
+
+/* Drawer */
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,12,28,0.72);z-index:300;justify-content:flex-end;}
+.drawer-overlay.open{display:flex;}
+.drawer{width:480px;max-width:94vw;background:var(--surface-low);border-left:1px solid var(--surface-high);height:100%;display:flex;flex-direction:column;box-shadow:-12px 0 36px rgba(0,0,0,0.45);overflow:hidden;transform:translateX(100%);transition:transform 0.26s cubic-bezier(.4,0,.2,1);}
+.drawer-overlay.open .drawer{transform:translateX(0);}
+.drawer-hero{background:linear-gradient(135deg,var(--surface-lowest) 0%,var(--surface-mid) 100%);border-bottom:1px solid var(--surface-high);padding:24px;color:var(--text);position:relative;flex-shrink:0;}
+.drawer-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:border-color 0.15s;}
+.drawer-close:hover{border-color:var(--primary);color:var(--primary);}
+.drawer-av{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;border:2px solid var(--amber-soft);margin-bottom:12px;object-fit:cover;}
+.drawer-name{font-size:19px;font-weight:700;color:var(--text);}
+.drawer-meta-row{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--primary);flex-wrap:wrap;}
+.drawer-meta-row .status-pill{font-size:10px;padding:3px 8px;}
+.tabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--surface-high);background:var(--surface-lowest);flex-shrink:0;overflow-x:auto;}
+.tab{padding:12px;font-size:12px;font-weight:700;color:var(--muted);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--amber);border-bottom-color:var(--amber);}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px;}
+.drawer-body::-webkit-scrollbar{width:5px;}
+.drawer-body::-webkit-scrollbar-thumb{background:var(--surface-high);border-radius:10px;}
+.tab-panel{display:none;flex-direction:column;gap:18px;}
+.tab-panel.active{display:flex;}
+.drawer-section-title{font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.07em;padding-bottom:6px;border-bottom:1px solid var(--surface-high);margin-bottom:10px;}
+.drawer-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.info-block{display:flex;flex-direction:column;}
+.info-label{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.info-val{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;line-height:1.4;word-break:break-word;}
+.info-block.wide{grid-column:1/-1;}
+.activity-list{display:flex;flex-direction:column;gap:9px;}
+.activity-item{display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border:1px solid var(--surface-high);border-radius:var(--r);background:var(--surface-lowest);}
+.activity-icon{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--surface-mid);color:var(--primary);}
+.activity-title{font-size:12px;font-weight:600;color:var(--text);}
+.activity-time{font-size:10.5px;color:var(--faint);margin-top:3px;}
+.drawer-actions{padding:15px 24px;border-top:1px solid var(--surface-high);background:var(--surface-lowest);display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;}
+.drawer-actions button{flex:1;min-width:120px;}
+
+/* Modals */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,12,28,0.72);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.sheet{background:var(--surface-low);border:1px solid var(--surface-high);border-radius:var(--r-lg);width:520px;max-width:100%;max-height:921px;overflow-y:auto;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.5);animation:sheetIn 0.2s cubic-bezier(.4,0,.2,1);color:var(--text);}
+.sheet.wide{width:760px;}
+.sheet.narrow{width:460px;}
+@keyframes sheetIn{from{opacity:0;transform:scale(0.96);}to{opacity:1;transform:scale(1);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--surface-high);gap:12px;}
+.sheet-title{font-size:17px;font-weight:700;color:var(--text);}
+.sheet-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--surface-high);background:var(--surface-mid);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all 0.12s;flex-shrink:0;}
+.sheet-close:hover{border-color:var(--primary);color:var(--text);}
+.form-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--primary);margin:18px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--surface-high);}
+.form-section-title:first-child{margin-top:0;}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.field.span-2{grid-column:span 2;}
+.field.span-3{grid-column:1/-1;}
+.field label{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:0.05em;}
+.field label .req{color:var(--red);}
+.field input,.field select,.field textarea{width:100%;padding:9px 12px;border:1px solid var(--surface-high);border-radius:var(--r);font-size:13px;color:var(--text);background:var(--surface-lowest);outline:none;transition:border 0.15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);}
+.field textarea{min-height:70px;resize:vertical;}
+.field input[readonly]{background:var(--surface-mid);color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;cursor:default;}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);background:rgba(147,0,10,0.22);}
+.field .err{font-size:11px;color:var(--red);font-weight:600;min-height:0;}
+.field .hint{font-size:10.5px;color:var(--faint);}
+.field select[multiple]{min-height:92px;padding:6px;}
+.photo-row{display:flex;align-items:center;gap:12px;}
+.avatar-preview{width:52px;height:52px;border-radius:50%;background:var(--surface-mid);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;object-fit:cover;flex-shrink:0;border:1px solid var(--surface-high);}
+.photo-actions{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.photo-actions input[type=file]{padding:6px;font-size:11px;}
+.photo-clear{align-self:flex-start;background:transparent;border:none;color:var(--red);font-size:11px;font-weight:600;cursor:pointer;padding:0;}
+.sheet-actions{display:flex;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--surface-high);flex-wrap:wrap;}
+.sheet-actions button,.sheet-actions a{flex:1;min-width:130px;}
+.role-block{display:none;}
+.role-block.visible{display:block;}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.check-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--surface-high);border-radius:var(--r);font-size:12px;color:var(--muted);background:var(--surface-lowest);cursor:pointer;}
+.check-item input{accent-color:var(--amber);}
+.radio-row{display:flex;gap:10px;flex-wrap:wrap;}
+.radio-option{flex:1;min-width:160px;display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--surface-high);border-radius:var(--r);cursor:pointer;font-size:12.5px;color:var(--text);background:var(--surface-lowest);}
+.radio-option:has(input:checked){border-color:var(--amber);background:var(--surface-mid);}
+.radio-option input{margin-top:2px;accent-color:var(--amber);}
+.radio-option strong{display:block;color:var(--text);font-size:13px;}
+.radio-option span{display:block;color:var(--faint);font-size:11px;margin-top:2px;}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface-lowest);color:var(--text);border:1px solid var(--amber);padding:12px 20px;border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,0.45);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;z-index:1000;transform:translateY(80px);opacity:0;transition:all 0.25s cubic-bezier(.4,0,.2,1);pointer-events:none;max-width:min(420px,calc(100vw - 40px));}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+.toast i{font-size:18px;flex-shrink:0;color:var(--amber);}
+
+@media(max-width:1440px){.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:1100px){.management-grid{grid-template-columns:1fr;}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.field.span-3{grid-column:1/-1;}}
+@media(max-width:960px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.topbar-chip{display:none;}}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);width:var(--sidebar-w);box-shadow:0 16px 40px rgba(0,0,0,0.5);}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .sidebar.collapsed{width:var(--sidebar-w);}
+  .sidebar.collapsed .brand-text,.sidebar.collapsed .nav-link .nl,.sidebar.collapsed .nav-pill-badge,.sidebar.collapsed .nav-section-title{opacity:1;width:auto;height:auto;pointer-events:auto;padding:initial;margin:initial;}
+  .sidebar.collapsed .school-meta-pill{display:flex;}
+  .sidebar-toggle{display:none;}
+  .mobile-menu-btn{display:flex;}
+  .main,.main.collapsed{margin-left:0;}
+  .topbar{padding:0 14px;gap:10px;}
+  .search-bar{display:none;}
+  .topbar-right{gap:8px;}
+  .topbar-user{padding-left:8px;}
+  .user-name,.user-role,.user-chevron{display:none;}
+  .content-scroll{padding:18px 14px 30px;gap:18px;}
+  .page-header{flex-direction:column;}
+  .header-actions{width:100%;}
+  .header-actions button,.header-actions .count-chip{flex:1;min-width:130px;}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .filter-bar{padding:14px;}
+  .filter-controls{width:100%;}
+  .table-input-search,.table-input-search input,.table-input-search input:focus{width:100%;flex:1;}
+  .filter-select{flex:1;min-width:120px;max-width:none;}
+  .sheet{padding:18px;max-height:962px;}
+  .sheet.wide{width:100%;}
+  .form-grid,.check-grid{grid-template-columns:1fr;}
+  .field.span-2,.field.span-3{grid-column:1/-1;}
+  .drawer{width:100%;max-width:100vw;}
+  .drawer-info-grid{grid-template-columns:1fr;}
+  .drawer-actions button{min-width:100%;}
+  .footer{padding:12px 14px;}
+  .footer-left{gap:10px;flex-wrap:wrap;}
+}
+@media(max-width:480px){.stat-grid{grid-template-columns:1fr;}.page-title{font-size:23px;}.sheet-actions button,.sheet-actions a{min-width:100%;}}
+</style>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar"><i class="ti ti-chevron-left" id="sidebarToggleIcon"></i></button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><span>U</span></div>
+    <div class="brand-text">
+      <div class="brand-name">ubuntu<em>fy</em> <span class="portal-badge">Admin</span></div>
+      <div class="brand-sub">School Management</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+    <a class="nav-link" href="dashboard.html" data-label="Dashboard" data-nav="dashboard"><i class="ti ti-layout-dashboard"></i><span class="nl">Dashboard</span></a>
+    <a class="nav-link" href="students.html" data-label="Students" data-nav="students"><i class="ti ti-school"></i><span class="nl">Students</span></a>
+    <button class="nav-link active" data-label="Teachers &amp; Users" data-nav="teachers" onclick="navClick(&#39;teachers&#39;)"><i class="ti ti-users-group"></i><span class="nl">Teachers &amp; Users</span></button>
+    <button class="nav-link" data-label="Classes &amp; Enrollments" data-nav="classes" onclick="navClick(&#39;classes&#39;)"><i class="ti ti-building-store"></i><span class="nl">Classes &amp; Enrollments</span><span class="nav-pill-badge amber" id="navPendingCount">0</span></button>
+    <div class="nav-section-title">Communication</div>
+    <a class="nav-link" href="announcements.html" data-label="Announcements" data-nav="announcements"><i class="ti ti-megaphone"></i><span class="nl">Announcements</span></a>
+    <a class="nav-link" href="notifications.html" data-label="Notifications" data-nav="notifications"><i class="ti ti-bell"></i><span class="nl">Notifications</span><span class="nav-pill-badge alert" id="navNotifCount">3</span></a>
+    <a class="nav-link" href="sms-logs.html" data-label="SMS Logs" data-nav="sms"><i class="ti ti-message-circle"></i><span class="nl">SMS Logs</span></a>
+    <div class="nav-section-title">School Management</div>
+    <a class="nav-link" href="reports-exports.html" data-label="Reports &amp; Exports" data-nav="reports"><i class="ti ti-chart-bar"></i><span class="nl">Reports &amp; Exports</span></a>
+    <a class="nav-link" href="school-settings.html" data-label="School Settings" data-nav="settings"><i class="ti ti-settings"></i><span class="nl">School Settings</span></a>
+    <a class="nav-link" href="audit-log.html" data-label="Audit Log" data-nav="audit"><i class="ti ti-history"></i><span class="nl">Audit Log</span></a>
+    <div class="nav-section-title">Account</div>
+    <a class="nav-link" href="profile.html" data-label="Profile" data-nav="profile"><i class="ti ti-user"></i><span class="nl">Profile</span></a>
+    <a class="nav-link" href="help-support.html" data-label="Help &amp; Support" data-nav="help"><i class="ti ti-help-circle"></i><span class="nl">Help &amp; Support</span></a>
+    <button class="nav-link" data-label="Logout" data-nav="logout" onclick="navClick(&#39;logout&#39;)"><i class="ti ti-logout"></i><span class="nl">Logout</span></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <a class="start-btn" href="students.html"><i class="ti ti-arrow-right"></i><span class="sb-text">Go to Learners</span></a>
+    <div class="school-meta-pill"><i class="ti ti-building-school"></i><span class="school-meta-text">Greenwood High · 2026</span></div>
+  </div>
+</aside>
+
+<div class="main" id="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" title="Open navigation" aria-label="Open navigation"><i class="ti ti-menu-2"></i></button>
+      <div class="topbar-title-wrap">
+        <span class="topbar-title">Staff &amp; Access</span>
+        <span class="topbar-sub">Directory and account administration</span>
+      </div>
+    </div>
+    <div class="search-bar"><i class="ti ti-search"></i><input id="globalSearch" type="text" placeholder="Search staff, users or employee IDs…" autocomplete="off"><span class="search-shortcut">⌘ K</span></div>
+    <div class="topbar-right">
+      <div class="topbar-chip"><i class="ti ti-calendar-event"></i><span>2026 Academic Year</span></div>
+      <div class="topbar-icon" id="notifBtn" title="Notifications"><i class="ti ti-bell"></i><span class="notif-badge-pill">5</span></div>
+      <div class="topbar-icon" title="School Settings" onclick="navClick(&#39;settings&#39;)"><i class="ti ti-settings"></i></div>
+      <div class="topbar-user" id="userMenuBtn">
+        <div class="user-avatar">AM</div>
+        <div><div class="user-name">A. Mokoena</div><div class="user-role">School Administrator</div></div>
+        <i class="ti ti-chevron-down user-chevron"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-view">
+    <div class="content-scroll">
+      <section class="page-header">
+        <div>
+          <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i class="ti ti-chevron-right"></i><span>Teachers &amp; Users</span></div>
+          <h1 class="page-title">Teachers &amp; Users</h1>
+          <p class="page-subtitle">Manage school staff, user accounts and access permissions.</p>
+        </div>
+        <div class="header-actions">
+          <div class="count-chip"><i class="ti ti-users"></i><strong id="headerUserCount">0</strong> total users</div>
+          <button class="btn-navy" id="addTeacherBtn"><i class="ti ti-user-plus"></i>Add Teacher</button>
+          <button class="btn-outline" id="addUserBtn"><i class="ti ti-plus"></i>Add User</button>
+          <button class="btn-outline" id="exportBtn"><i class="ti ti-download"></i>Export Users</button>
+        </div>
+      </section>
+
+      <section class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-top"><div class="stat-icon-wrap blue"><i class="ti ti-users"></i></div><span class="mini-badge">All roles</span></div>
+          <div><div class="stat-lbl">Total Users</div><div class="stat-value" id="statTotalUsers">0</div><div class="stat-desc">Registered staff and parent accounts</div></div>
+          <div class="stat-sub blue"><i class="ti ti-trending-up"></i><span id="statTotalSub">Across 3 user roles</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top"><div class="stat-icon-wrap green"><i class="ti ti-user-check"></i></div><span class="mini-badge">Active</span></div>
+          <div><div class="stat-lbl">Active Teachers</div><div class="stat-value" id="statActiveTeachers">0</div><div class="stat-desc">Teaching staff with active accounts</div></div>
+          <div class="stat-sub green"><i class="ti ti-circle-check"></i><span id="statTeacherSub">Ready for assignment</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top"><div class="stat-icon-wrap red"><i class="ti ti-user-x"></i></div><span class="mini-badge red">Disabled</span></div>
+          <div><div class="stat-lbl">Inactive Accounts</div><div class="stat-value" id="statInactive">0</div><div class="stat-desc">Accounts currently deactivated</div></div>
+          <div class="stat-sub red"><i class="ti ti-lock"></i><span>Requires administrator review</span></div>
+        </div>
+        <div class="stat-card priority">
+          <div class="stat-card-top"><div class="stat-icon-wrap amber"><i class="ti ti-mail-forward"></i></div><span class="mini-badge amber">Action needed</span></div>
+          <div><div class="stat-lbl amber">Pending Invitations</div><div class="stat-value" id="statPending">0</div><div class="stat-desc">Invitations awaiting acceptance</div></div>
+          <div class="stat-sub amber"><i class="ti ti-clock"></i><span id="statPendingSub">Check expiring links</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top"><div class="stat-icon-wrap purple"><i class="ti ti-shield-check"></i></div><span class="mini-badge">Privileged</span></div>
+          <div><div class="stat-lbl">Administrators</div><div class="stat-value" id="statAdmins">0</div><div class="stat-desc">Users with school-wide access</div></div>
+          <div class="stat-sub purple"><i class="ti ti-lock"></i><span>Role-level permissions only</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div><h2 class="section-title">User Directory</h2><p class="section-subtitle">Search, filter and manage every staff and parent account.</p></div>
+          <span class="mini-badge" id="resultCount">0 results</span>
+        </div>
+        <div class="table-card">
+          <div class="filter-bar">
+            <div class="filter-pills-wrap">
+              <button class="pill active" data-pill="all" id="pillAll">All <span class="count-badge" id="pillAllCount">0</span></button>
+              <button class="pill" data-pill="teacher" id="pillTeachers">Teachers <span class="count-badge" id="pillTeacherCount">0</span></button>
+              <button class="pill" data-pill="admin" id="pillAdmins">Administrators <span class="count-badge" id="pillAdminCount">0</span></button>
+              <button class="pill" data-pill="parent" id="pillParents">Parents <span class="count-badge" id="pillParentCount">0</span></button>
+            </div>
+            <div class="filter-controls">
+              <div class="table-input-search"><i class="ti ti-search"></i><input id="dirSearch" type="text" placeholder="Name, ID or email…" autocomplete="off"></div>
+              <select class="filter-select" id="roleFilter"><option value="all">All roles</option><option value="admin">Administrator</option><option value="teacher">Teacher</option><option value="parent">Parent/Guardian</option></select>
+              <select class="filter-select" id="statusFilter"><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="pending">Pending</option></select>
+              <select class="filter-select" id="classFilter"><option value="all">All classes</option></select>
+              <select class="filter-select" id="subjectFilter"><option value="all">All subjects</option></select>
+              <select class="filter-select" id="sortBy"><option value="name">Sort: Name A–Z</option><option value="name-desc">Sort: Name Z–A</option><option value="login-desc">Sort: Recent login</option><option value="login-asc">Sort: Oldest login</option></select>
+              <button class="btn-clear" id="clearFilters"><i class="ti ti-filter-off"></i>Clear</button>
+            </div>
+          </div>
+          <div class="responsive-table-wrap">
+            <table class="user-table">
+              <thead><tr>
+                <th class="sortable" id="sortName">User <i class="ti ti-arrows-sort sort-icon"></i></th>
+                <th>Employee ID</th><th>Email</th><th>Phone</th><th>Role</th><th>Assigned Classes</th><th>Subjects</th><th>Status</th>
+                <th class="sortable" id="sortLogin">Last Login <i class="ti ti-arrows-sort sort-icon"></i></th>
+                <th style="text-align:right;">Actions</th>
+              </tr></thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><div class="page-info" id="pageInfo">Showing 0–0 of 0 users</div><div class="page-btns" id="pagination"></div></div>
+        </div>
+      </section>
+
+      <section class="management-grid">
+        <div class="mgmt-card">
+          <div class="mgmt-head">
+            <div><h2 class="section-title">Role &amp; Permission Management</h2><p class="section-subtitle">Inspect role-level access. Changes are simulated locally.</p></div>
+            <button class="btn-outline" id="managePermissionsBtn"><i class="ti ti-settings"></i>Manage Matrix</button>
+          </div>
+          <div class="role-tabs">
+            <button class="role-tab active" data-role="admin">Administrator</button>
+            <button class="role-tab" data-role="teacher">Teacher</button>
+            <button class="role-tab" data-role="parent">Parent/Guardian</button>
+          </div>
+          <table class="perm-table" id="matrixBody"></table>
+          <div class="matrix-note"><i class="ti ti-info-circle"></i><span>Role permissions are independent of individual account status. This prototype does not provide real security — all values are mock-only.</span></div>
+        </div>
+        <div class="mgmt-card">
+          <div class="mgmt-head">
+            <div><h2 class="section-title">Invitations &amp; Activation</h2><p class="section-subtitle">Simulated invitations — no emails or SMS are sent.</p></div>
+            <button class="btn-outline" id="newInviteBtn"><i class="ti ti-mail-plus"></i>New Invitation</button>
+          </div>
+          <div class="invite-tabs">
+            <button class="role-tab active" data-invite="pending">Pending</button>
+            <button class="role-tab" data-invite="accepted">Accepted</button>
+            <button class="role-tab" data-invite="expired">Expired</button>
+          </div>
+          <div id="invitationsList"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <span><span class="status-dot"></span> Prototype data saved locally</span>
+        <span><i class="ti ti-shield-lock"></i> No real account permissions</span>
+        <span><i class="ti ti-mail-off"></i> Invitations are simulated</span>
+      </div>
+      <div class="footer-right"><button class="btn-clear" id="resetDemoBtn"><i class="ti ti-refresh"></i>Reset demo data</button></div>
+    </footer>
+  </div>
+</div>
+
+<!-- User Drawer -->
+<div class="drawer-overlay" id="userDrawerOverlay">
+  <div class="drawer" role="dialog" aria-modal="true">
+    <div class="drawer-hero">
+      <button class="drawer-close" id="drawerClose" aria-label="Close"><i class="ti ti-x"></i></button>
+      <div class="drawer-av" id="drawerAvatar">AM</div>
+      <div class="drawer-name" id="drawerName">—</div>
+      <div class="drawer-meta-row"><span id="drawerId">—</span><span id="drawerRole">—</span><span id="drawerStatus" class="status-pill active">—</span></div>
+    </div>
+    <div class="tabs"><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="activity">Activity</button><button class="tab" data-tab="access">Access</button></div>
+    <div class="drawer-body">
+      <div class="tab-panel active" id="tabOverview"></div>
+      <div class="tab-panel" id="tabActivity"></div>
+      <div class="tab-panel" id="tabAccess"></div>
+    </div>
+    <div class="drawer-actions">
+      <button class="btn-outline" id="drawerEdit"><i class="ti ti-edit"></i>Edit User</button>
+      <button class="btn-outline" id="drawerToggle"><i class="ti ti-toggle-left"></i>Toggle Status</button>
+      <button class="btn-outline" id="drawerReset"><i class="ti ti-key"></i>Reset Password</button>
+      <button class="btn-navy" id="drawerResend"><i class="ti ti-mail-forward"></i>Resend Invite</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Teacher Modal -->
+<div class="overlay" id="addTeacherOverlay"><div class="sheet wide" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title">Add Teacher</div><button class="sheet-close" data-close="addTeacherOverlay" aria-label="Close"><i class="ti ti-x"></i></button></div><div id="addTeacherError"></div><form id="addTeacherForm" novalidate>
+  <div class="form-section-title">Personal Information</div><div class="form-grid">
+    <div class="field"><label>First name <span class="req">*</span></label><input id="tFirstName" data-required><span class="err"></span></div>
+    <div class="field"><label>Middle name</label><input id="tMiddleName"><span class="err"></span></div>
+    <div class="field"><label>Surname <span class="req">*</span></label><input id="tSurname" data-required><span class="err"></span></div>
+    <div class="field"><label>Gender <span class="req">*</span></label><select id="tGender" data-required><option value>Select gender</option><option>Female</option><option>Male</option><option>Other</option></select><span class="err"></span></div>
+    <div class="field"><label>Date of birth <span class="req">*</span></label><input type="date" id="tDob" data-required><span class="err"></span></div>
+    <div class="field"><label>Profile photograph</label><div class="photo-row"><div class="avatar-preview" id="tPhotoPreview">—</div><div class="photo-actions"><input type="file" id="tPhoto" accept="image/*"><button type="button" class="photo-clear" id="tClearPhoto">Remove photo</button></div></div><span class="err"></span></div>
+  </div>
+  <div class="form-section-title">Employment Information</div><div class="form-grid">
+    <div class="field"><label>Employee ID</label><input id="tEmployeeId" readonly><span class="hint">Generated automatically.</span></div>
+    <div class="field"><label>Employment date <span class="req">*</span></label><input type="date" id="tEmploymentDate" data-required><span class="err"></span></div>
+    <div class="field"><label>Employment type</label><select id="tEmploymentType"><option>Permanent</option><option>Contract</option><option>Temporary</option><option>Locum</option></select><span class="err"></span></div>
+    <div class="field"><label>Department</label><select id="tDepartment"><option>General Education</option><option>Sciences</option><option>Humanities</option><option>Arts &amp; Culture</option><option>Sport</option></select><span class="err"></span></div>
+    <div class="field"><label>Position</label><select id="tPosition"><option>Teacher</option><option>Senior Teacher</option><option>Head of Department</option><option>Class Teacher</option></select><span class="err"></span></div>
+    <div class="field"><label>Employment status</label><select id="tEmploymentStatus"><option>Employed</option><option>Probation</option><option>On leave</option></select><span class="err"></span></div>
+  </div>
+  <div class="form-section-title">Contact Information</div><div class="form-grid">
+    <div class="field span-2"><label>Email address <span class="req">*</span></label><input type="email" id="tEmail" data-required data-email><span class="err"></span></div>
+    <div class="field"><label>Phone number <span class="req">*</span></label><input id="tPhone" placeholder="082 123 4567" data-required data-phone><span class="err"></span></div>
+    <div class="field"><label>Alternative contact</label><input id="tAltPhone" placeholder="021 123 4567"><span class="err"></span></div>
+    <div class="field span-3"><label>Residential address</label><textarea id="tAddress"></textarea><span class="err"></span></div>
+  </div>
+  <div class="form-section-title">Academic Assignment</div><div class="form-grid">
+    <div class="field span-2"><label>Assigned grades</label><select id="tGrades" multiple></select><span class="hint">Hold Ctrl/Cmd to select multiple.</span></div>
+    <div class="field span-2"><label>Assigned classes</label><select id="tClasses" multiple></select><span class="err"></span></div>
+    <div class="field span-2"><label>Teaching subjects</label><select id="tSubjects" multiple></select><span class="err"></span></div>
+    <div class="field"><label>Class teacher designation</label><select id="tClassTeacher"><option value>None</option></select><span class="err"></span></div>
+  </div>
+  <div class="form-section-title">Account Information</div><div class="form-grid">
+    <div class="field span-2"><label>Login email <span class="req">*</span></label><input type="email" id="tLoginEmail" data-required data-email><span class="err"></span></div>
+    <div class="field"><label>Assigned role</label><input value="Teacher" readonly><span class="err"></span></div>
+    <div class="field"><label>Account status</label><select id="tAccountStatus"><option value="active">Active</option><option value="pending">Pending</option><option value="inactive">Inactive</option></select><span class="err"></span></div>
+    <div class="field"><label>Invitation status</label><select id="tInvitation"><option value="accepted">Accepted</option><option value="pending">Pending</option><option value="expired">Expired</option></select><span class="err"></span></div>
+  </div>
+  <div class="sheet-actions"><button type="button" class="btn-outline" data-close="addTeacherOverlay">Cancel</button><button type="submit" class="btn-navy"><i class="ti ti-device-floppy"></i>Save Teacher</button></div>
+</form></div></div>
+
+<!-- Add User Modal -->
+<div class="overlay" id="addUserOverlay"><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title">Add User</div><button class="sheet-close" data-close="addUserOverlay" aria-label="Close"><i class="ti ti-x"></i></button></div><div id="addUserError"></div><form id="addUserForm" novalidate>
+  <div class="form-grid">
+    <div class="field span-2"><label>Full name <span class="req">*</span></label><input id="uFullName" data-required><span class="err"></span></div>
+    <div class="field"><label>Phone number <span class="req">*</span></label><input id="uPhone" data-required data-phone><span class="err"></span></div>
+    <div class="field span-2"><label>Email <span class="req">*</span></label><input type="email" id="uEmail" data-required data-email><span class="err"></span></div>
+    <div class="field"><label>Account status</label><select id="uStatus"><option value="active">Active</option><option value="pending">Pending</option><option value="inactive">Inactive</option></select><span class="err"></span></div>
+    <div class="field span-3"><label>Role <span class="req">*</span></label><select id="uRole" data-required><option value>Select role</option><option value="admin">School Administrator</option><option value="teacher">Teacher</option><option value="parent">Parent/Guardian</option></select><span class="err"></span></div>
+  </div>
+  <div class="role-block" id="uAdminBlock"><div class="form-section-title">Administrative Permissions</div><div class="check-grid" id="uAdminPerms"></div></div>
+  <div class="role-block" id="uTeacherBlock"><div class="form-section-title">Teacher Assignment</div><div class="form-grid"><div class="field span-2"><label>Assigned classes</label><select id="uTeacherClasses" multiple></select></div><div class="field span-2"><label>Teaching subjects</label><select id="uTeacherSubjects" multiple></select></div></div></div>
+  <div class="role-block" id="uParentBlock"><div class="form-section-title">Linked Students</div><div class="field"><label>Link to one or more students</label><select id="uLinkedStudents" multiple></select><span class="hint">Optional for this prototype.</span></div></div>
+  <div class="sheet-actions"><button type="button" class="btn-outline" data-close="addUserOverlay">Cancel</button><button type="submit" class="btn-navy"><i class="ti ti-user-plus"></i>Create User</button></div>
+</form></div></div>
+
+<!-- Edit User Modal -->
+<div class="overlay" id="editUserOverlay"><div class="sheet wide" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title">Edit User</div><button class="sheet-close" data-close="editUserOverlay" aria-label="Close"><i class="ti ti-x"></i></button></div><div id="editUserError"></div><form id="editUserForm" novalidate><input type="hidden" id="eId">
+  <div class="form-section-title">Personal &amp; Contact Information</div><div class="form-grid">
+    <div class="field"><label>First name <span class="req">*</span></label><input id="eFirstName" data-required><span class="err"></span></div>
+    <div class="field"><label>Middle name</label><input id="eMiddleName"><span class="err"></span></div>
+    <div class="field"><label>Surname <span class="req">*</span></label><input id="eSurname" data-required><span class="err"></span></div>
+    <div class="field"><label>Email <span class="req">*</span></label><input type="email" id="eEmail" data-required data-email><span class="err"></span></div>
+    <div class="field"><label>Phone number <span class="req">*</span></label><input id="ePhone" data-required data-phone><span class="err"></span></div>
+    <div class="field"><label>Alternative contact</label><input id="eAltPhone"><span class="err"></span></div>
+    <div class="field span-3"><label>Residential address</label><textarea id="eAddress"></textarea><span class="err"></span></div>
+  </div>
+  <div class="form-section-title">Employment, Assignment &amp; Account</div><div class="form-grid">
+    <div class="field"><label>Employee ID</label><input id="eEmployeeId" readonly></div>
+    <div class="field"><label>Employment date</label><input type="date" id="eEmploymentDate"></div>
+    <div class="field"><label>Employment type</label><select id="eEmploymentType"><option>Permanent</option><option>Contract</option><option>Temporary</option><option>Locum</option><option>Not applicable</option></select></div>
+    <div class="field"><label>Department</label><select id="eDepartment"><option>General Education</option><option>Sciences</option><option>Humanities</option><option>Arts &amp; Culture</option><option>Sport</option><option>Administration</option><option>Not applicable</option></select></div>
+    <div class="field"><label>Position</label><input id="ePosition"></div>
+    <div class="field"><label>Employment status</label><select id="eEmploymentStatus"><option>Employed</option><option>Probation</option><option>On leave</option><option>Not applicable</option></select></div>
+    <div class="field span-2"><label>Assigned classes</label><select id="eClasses" multiple></select></div>
+    <div class="field span-2"><label>Subjects</label><select id="eSubjects" multiple></select></div>
+    <div class="field"><label>Role <span class="req">*</span></label><select id="eRole" data-required><option value="admin">School Administrator</option><option value="teacher">Teacher</option><option value="parent">Parent/Guardian</option></select><span class="err"></span></div>
+    <div class="field"><label>Account status</label><select id="eStatus"><option value="active">Active</option><option value="pending">Pending</option><option value="inactive">Inactive</option></select><span class="err"></span></div>
+    <div class="field"><label>Invitation status</label><select id="eInvitation"><option value="accepted">Accepted</option><option value="pending">Pending</option><option value="expired">Expired</option></select><span class="err"></span></div>
+    <div class="field span-2"><label>Linked students</label><select id="eLinkedStudents" multiple></select></div>
+  </div>
+  <div class="sheet-actions"><button type="button" class="btn-outline" data-close="editUserOverlay">Cancel</button><button type="submit" class="btn-navy"><i class="ti ti-device-floppy"></i>Save Changes</button></div>
+</form></div></div>
+
+<!-- Permission Matrix Modal -->
+<div class="overlay" id="permissionOverlay"><div class="sheet wide" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title">Manage Permission Matrix</div><button class="sheet-close" data-close="permissionOverlay" aria-label="Close"><i class="ti ti-x"></i></button></div><div class="matrix-note"><i class="ti ti-info-circle"></i><span>Mock-only simulation. Adjusting a value here changes the local prototype matrix; it does not create real access control.</span></div><table class="perm-table" id="permissionEditBody" style="margin-top:14px;"></table><div class="sheet-actions"><button type="button" class="btn-outline" data-close="permissionOverlay">Cancel</button><button type="button" class="btn-navy" id="savePermissions"><i class="ti ti-device-floppy"></i>Save Matrix</button></div></div></div>
+
+<!-- Export Modal -->
+<div class="overlay" id="exportOverlay"><div class="sheet narrow" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title">Export Users</div><button class="sheet-close" data-close="exportOverlay" aria-label="Close"><i class="ti ti-x"></i></button></div><div class="radio-row" id="exportOptions">
+  <label class="radio-option"><input type="radio" name="exportScope" value="all" checked><span><strong>All users</strong><span>Every account in the directory</span></span></label>
+  <label class="radio-option"><input type="radio" name="exportScope" value="filtered"><span><strong>Filtered users</strong><span>Current search and filter results</span></span></label>
+  <label class="radio-option"><input type="radio" name="exportScope" value="teacher"><span><strong>Teachers only</strong><span>Teaching staff accounts</span></span></label>
+  <label class="radio-option"><input type="radio" name="exportScope" value="admin"><span><strong>Administrators only</strong><span>School-wide access accounts</span></span></label>
+  <label class="radio-option"><input type="radio" name="exportScope" value="parent"><span><strong>Parent accounts only</strong><span>Linked parent/guardian users</span></span></label>
+</div><div class="sheet-actions"><button type="button" class="btn-outline" data-close="exportOverlay">Cancel</button><button type="button" class="btn-navy" id="confirmExport"><i class="ti ti-file-download"></i>Download CSV</button></div></div></div>
+
+<!-- New Invitation Modal -->
+<div class="overlay" id="inviteOverlay"><div class="sheet narrow" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title">New Invitation</div><button class="sheet-close" data-close="inviteOverlay" aria-label="Close"><i class="ti ti-x"></i></button></div><div id="inviteError"></div><form id="inviteForm" novalidate><div class="form-grid">
+  <div class="field span-2"><label>Full name <span class="req">*</span></label><input id="iName" data-required><span class="err"></span></div>
+  <div class="field span-2"><label>Email address <span class="req">*</span></label><input type="email" id="iEmail" data-required data-email><span class="err"></span></div>
+  <div class="field"><label>Role <span class="req">*</span></label><select id="iRole" data-required><option value>Select role</option><option value="admin">School Administrator</option><option value="teacher">Teacher</option><option value="parent">Parent/Guardian</option></select><span class="err"></span></div>
+  <div class="field"><label>Status</label><select id="iStatus"><option value="pending">Pending</option><option value="expired">Expired</option><option value="accepted">Accepted</option></select></div>
+</div><div class="sheet-actions"><button type="button" class="btn-outline" data-close="inviteOverlay">Cancel</button><button type="submit" class="btn-navy"><i class="ti ti-mail-plus"></i>Create Invitation</button></div></form></div></div>
+
+<!-- Confirm Action Modal -->
+<div class="overlay" id="confirmOverlay"><div class="sheet narrow" role="dialog" aria-modal="true"><div class="sheet-hd"><div class="sheet-title" id="confirmTitle">Confirm action</div><button class="sheet-close" data-close="confirmOverlay" aria-label="Close"><i class="ti ti-x"></i></button></div><p id="confirmMessage" style="font-size:13px;color:var(--muted);line-height:1.6;"></p><div class="sheet-actions"><button type="button" class="btn-outline" data-close="confirmOverlay">Cancel</button><button type="button" class="btn-danger" id="confirmAction">Confirm</button></div></div></div>
+
+<!-- Logout Confirmation Modal -->
+<div class="overlay" id="logout-modal">
+  <div class="sheet narrow" role="dialog" aria-modal="true">
+    <div class="sheet-hd"><span class="sheet-title">Sign Out of Admin Portal</span><button class="sheet-close" data-close="logout-modal" title="Close" aria-label="Close"><i class="ti ti-x"></i></button></div>
+    <p style="font-size:13.5px;color:var(--muted);line-height:1.6;">Are you sure you want to sign out of <strong style="color:var(--text);">Greenwood High · Admin Suite</strong>? Any unsaved prototype changes in this browser session will be cleared.</p>
+    <div class="sheet-actions">
+      <button type="button" class="btn-outline" data-close="logout-modal">Stay Signed In</button>
+      <a href="../../portalselection.html" class="btn-danger"><i class="ti ti-logout"></i> Sign Out</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-circle-check" id="toastIcon"></i><span id="toastMsg">Saved</span></div>
+
+<script>
+const CLASSES=['Grade 8A','Grade 8B','Grade 9A','Grade 9B','Grade 10A','Grade 10B','Grade 11A','Grade 11B','Grade 12A','Grade 12B'];
+const GRADES=['Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'];
+const SUBJECTS=['Mathematics','English','Physical Science','Life Science','History','Geography','Accounting','Business Studies','isiZulu','Afrikaans','Physical Education','Life Orientation','Computer Applications Technology'];
+const STUDENTS=['Ayanda Dlamini (Grade 9A)','Sipho Ngcobo (Grade 10B)','Lerato Mokoena (Grade 11A)','Thabo Molefe (Grade 8B)','Naledi Sithole (Grade 12A)','Dineo Khumalo (Grade 10A)','Katlego Botha (Grade 11B)','Amogelang Joyi (Grade 12B)'];
+const PERMISSION_OPTIONS=['Yes','No','Assigned classes','Assigned classes (view)','Assigned classes (limited)','Linked children'];
+const PERMISSION_DEFS=[
+  {key:'viewStudents',label:'View students',admin:'Yes',teacher:'Assigned classes',parent:'Linked children'},
+  {key:'manageStudents',label:'Manage students',admin:'Yes',teacher:'No',parent:'No'},
+  {key:'manageTeachers',label:'Manage teachers',admin:'Yes',teacher:'No',parent:'No'},
+  {key:'manageClasses',label:'Manage classes',admin:'Yes',teacher:'Assigned classes (view)',parent:'No'},
+  {key:'enterMarks',label:'Enter marks',admin:'Yes',teacher:'Assigned classes',parent:'No'},
+  {key:'viewMarks',label:'View marks',admin:'Yes',teacher:'Assigned classes',parent:'Linked children'},
+  {key:'viewAttendance',label:'View attendance',admin:'Yes',teacher:'Assigned classes',parent:'Linked children'},
+  {key:'manageAnnouncements',label:'Manage announcements',admin:'Yes',teacher:'No',parent:'No'},
+  {key:'viewAnnouncements',label:'View announcements',admin:'Yes',teacher:'Yes',parent:'Yes'},
+  {key:'manageSettings',label:'Manage school settings',admin:'Yes',teacher:'No',parent:'No'},
+  {key:'viewReports',label:'View reports',admin:'Yes',teacher:'Assigned classes (limited)',parent:'No'}
+];
+const DEFAULT_PERMISSIONS=(()=>{const out={};PERMISSION_DEFS.forEach(d=>{out[d.key]={admin:d.admin,teacher:d.teacher,parent:d.parent};});return out;})();
+const STORAGE_USERS='ubuntify_teachers_users_v1';
+const STORAGE_PERMS='ubuntify_teacher_permissions_v1';
+const SEED_USERS=[
+  {id:'EMP-2026-001',firstName:'Nomsa',middleName:'',surname:'Dlamini',gender:'Female',dob:'1978-03-14',photo:'',employeeId:'EMP-2026-001',employmentDate:'2008-01-15',employmentType:'Permanent',department:'Administration',position:'Principal',employmentStatus:'Employed',email:'nomsa.dlamini@greenwood.edu.za',phone:'082 555 0101',altPhone:'021 465 0101',address:'18 Kirstenbosch Drive, Cape Town',grades:[],classes:[],subjects:[],classTeacher:'',role:'admin',status:'active',invitation:'accepted',linkedStudents:[],permissions:PERMISSION_DEFS.map(d=>d.key),lastLogin:'2026-11-17T07:42:00',activity:[{title:'Signed in to admin portal',time:'17 Nov 2026 · 07:42'},{title:'Approved staff leave request',time:'16 Nov 2026 · 14:20'},{title:'Reviewed November reports',time:'15 Nov 2026 · 11:05'}]},
+  {id:'EMP-2026-002',firstName:'Pieter',middleName:'J',surname:'van Wyk',gender:'Male',dob:'1982-09-02',photo:'',employeeId:'EMP-2026-002',employmentDate:'2013-07-01',employmentType:'Permanent',department:'Administration',position:'Vice Principal',employmentStatus:'Employed',email:'pieter.vanwyk@greenwood.edu.za',phone:'083 402 1188',altPhone:'021 465 1188',address:'7 Protea Road, Rondebosch',grades:[],classes:[],subjects:[],classTeacher:'',role:'admin',status:'active',invitation:'accepted',linkedStudents:[],permissions:PERMISSION_DEFS.map(d=>d.key),lastLogin:'2026-11-16T16:15:00',activity:[{title:'Updated school timetable',time:'16 Nov 2026 · 16:15'},{title:'Signed in to admin portal',time:'16 Nov 2026 · 08:03'}]},
+  {id:'EMP-2026-003',firstName:'Thandiwe',middleName:'',surname:'Ngcobo',gender:'Female',dob:'1985-12-19',photo:'',employeeId:'EMP-2026-003',employmentDate:'2017-01-12',employmentType:'Permanent',department:'Administration',position:'Head of Academics',employmentStatus:'Employed',email:'thandiwe.ngcobo@greenwood.edu.za',phone:'072 881 2043',altPhone:'021 465 2043',address:'44 Main Road, Claremont',grades:[],classes:[],subjects:[],classTeacher:'',role:'admin',status:'active',invitation:'accepted',linkedStudents:[],permissions:PERMISSION_DEFS.map(d=>d.key),lastLogin:'2026-11-17T08:10:00',activity:[{title:'Viewed role permissions',time:'17 Nov 2026 · 08:10'},{title:'Signed in to admin portal',time:'17 Nov 2026 · 08:09'}]},
+  {id:'EMP-2026-004',firstName:'Sibusiso',middleName:'T',surname:'Mahlangu',gender:'Male',dob:'1979-06-30',photo:'',employeeId:'EMP-2026-004',employmentDate:'2019-04-08',employmentType:'Contract',department:'Administration',position:'IT & Data Administrator',employmentStatus:'Employed',email:'sibusiso.mahlangu@greenwood.edu.za',phone:'060 512 3390',altPhone:'021 465 3390',address:'9 Belvedere Road, Athlone',grades:[],classes:[],subjects:[],classTeacher:'',role:'admin',status:'inactive',invitation:'accepted',linkedStudents:[],permissions:PERMISSION_DEFS.map(d=>d.key),lastLogin:'2026-10-28T10:31:00',activity:[{title:'Account deactivated by administrator',time:'28 Oct 2026 · 10:31'},{title:'Signed in to admin portal',time:'28 Oct 2026 · 09:14'}]},
+  {id:'EMP-2026-005',firstName:'Lerato',middleName:'',surname:'Mokoena',gender:'Female',dob:'1988-01-22',photo:'',employeeId:'EMP-2026-005',employmentDate:'2016-01-18',employmentType:'Permanent',department:'Sciences',position:'Senior Teacher',employmentStatus:'Employed',email:'lerato.mokoena@greenwood.edu.za',phone:'082 340 7781',altPhone:'021 465 7781',address:'12 Alpine Road, Constantia',grades:['Grade 10','Grade 11','Grade 12'],classes:['Grade 10A','Grade 11A','Grade 12A'],subjects:['Physical Science','Life Science'],classTeacher:'Grade 11A',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-17T07:55:00',activity:[{title:'Captured Grade 11 science marks',time:'17 Nov 2026 · 07:55'},{title:'Opened assigned class view',time:'16 Nov 2026 · 13:12'}]},
+  {id:'EMP-2026-006',firstName:'Johan',middleName:'P',surname:'Pretorius',gender:'Male',dob:'1974-11-05',photo:'',employeeId:'EMP-2026-006',employmentDate:'2010-08-16',employmentType:'Permanent',department:'General Education',position:'Teacher',employmentStatus:'Employed',email:'johan.pretorius@greenwood.edu.za',phone:'083 226 4501',altPhone:'021 465 4501',address:'3 Durbanville Avenue, Durbanville',grades:['Grade 8','Grade 9'],classes:['Grade 8A','Grade 9A'],subjects:['Mathematics','Computer Applications Technology'],classTeacher:'Grade 8A',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-16T15:20:00',activity:[{title:'Uploaded Mathematics worksheet',time:'16 Nov 2026 · 15:20'},{title:'Signed in to admin portal',time:'16 Nov 2026 · 07:41'}]},
+  {id:'EMP-2026-007',firstName:'Fatima',middleName:'',surname:'Abrahams',gender:'Female',dob:'1990-04-17',photo:'',employeeId:'EMP-2026-007',employmentDate:'2018-02-01',employmentType:'Permanent',department:'Humanities',position:'Teacher',employmentStatus:'Employed',email:'fatima.abrahams@greenwood.edu.za',phone:'081 334 9920',altPhone:'021 465 9920',address:'22 Athlone Road, Athlone',grades:['Grade 9','Grade 10','Grade 11'],classes:['Grade 9B','Grade 10B','Grade 11B'],subjects:['English','History'],classTeacher:'Grade 9B',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-17T08:02:00',activity:[{title:'Viewed attendance for Grade 9B',time:'17 Nov 2026 · 08:02'}]},
+  {id:'EMP-2026-008',firstName:'Zanele',middleName:'N',surname:'Khumalo',gender:'Female',dob:'1992-07-11',photo:'',employeeId:'EMP-2026-008',employmentDate:'2020-01-13',employmentType:'Permanent',department:'General Education',position:'Class Teacher',employmentStatus:'Employed',email:'zanele.khumalo@greenwood.edu.za',phone:'076 118 6677',altPhone:'021 465 6677',address:'15 Bishopscourt Road, Bishopscourt',grades:['Grade 8','Grade 9'],classes:['Grade 8B','Grade 9B'],subjects:['isiZulu','Life Orientation'],classTeacher:'Grade 8B',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-15T12:44:00',activity:[{title:'Updated class teacher designation',time:'15 Nov 2026 · 12:44'}]},
+  {id:'EMP-2026-009',firstName:'Michael',middleName:'',surname:'Sithole',gender:'Male',dob:'1986-02-28',photo:'',employeeId:'EMP-2026-009',employmentDate:'2015-06-15',employmentType:'Permanent',department:'Sciences',position:'Head of Department',employmentStatus:'Employed',email:'michael.sithole@greenwood.edu.za',phone:'082 901 3344',altPhone:'021 465 3344',address:'31 Meadowridge Road, Meadowridge',grades:['Grade 11','Grade 12'],classes:['Grade 11A','Grade 12B'],subjects:['Physical Science','Mathematics'],classTeacher:'',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-16T17:05:00',activity:[{title:'Reviewed Grade 12 science reports',time:'16 Nov 2026 · 17:05'}]},
+  {id:'EMP-2026-010',firstName:'Anja',middleName:'M',surname:'du Plessis',gender:'Female',dob:'1994-10-09',photo:'',employeeId:'EMP-2026-010',employmentDate:'2021-01-11',employmentType:'Contract',department:'Arts & Culture',position:'Teacher',employmentStatus:'Employed',email:'anja.duplessis@greenwood.edu.za',phone:'079 442 1208',altPhone:'021 465 1208',address:'6 Cavendish Road, Claremont',grades:['Grade 8','Grade 9','Grade 10'],classes:['Grade 8A','Grade 9A','Grade 10A'],subjects:['Afrikaans','Physical Education'],classTeacher:'',role:'teacher',status:'pending',invitation:'pending',linkedStudents:[],permissions:[],lastLogin:'2026-11-01T09:30:00',activity:[{title:'Invitation resent',time:'10 Nov 2026 · 10:12'},{title:'Invitation created',time:'01 Nov 2026 · 09:30'}]},
+  {id:'EMP-2026-011',firstName:'Sanele',middleName:'',surname:'Mthembu',gender:'Male',dob:'1989-08-25',photo:'',employeeId:'EMP-2026-011',employmentDate:'2019-03-04',employmentType:'Permanent',department:'Humanities',position:'Teacher',employmentStatus:'Employed',email:'sanele.mthembu@greenwood.edu.za',phone:'084 550 7812',altPhone:'021 465 7812',address:'27 Kenilworth Road, Kenilworth',grades:['Grade 10','Grade 11'],classes:['Grade 10B','Grade 11B'],subjects:['Geography','History'],classTeacher:'Grade 10B',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-14T11:18:00',activity:[{title:'Viewed Geography assignments',time:'14 Nov 2026 · 11:18'}]},
+  {id:'EMP-2026-012',firstName:'Ntando',middleName:'A',surname:'Joyi',gender:'Female',dob:'1996-05-03',photo:'',employeeId:'EMP-2026-012',employmentDate:'2023-01-16',employmentType:'Temporary',department:'General Education',position:'Teacher',employmentStatus:'Employed',email:'ntando.joyi@greenwood.edu.za',phone:'061 770 2245',altPhone:'021 465 2245',address:'10 Retreat Road, Retreat',grades:['Grade 12'],classes:['Grade 12A','Grade 12B'],subjects:['Accounting','Business Studies'],classTeacher:'',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-13T13:26:00',activity:[{title:'Captured Accounting marks',time:'13 Nov 2026 · 13:26'}]},
+  {id:'EMP-2026-013',firstName:'Karabo',middleName:'',surname:'Molefe',gender:'Female',dob:'1991-12-12',photo:'',employeeId:'EMP-2026-013',employmentDate:'2017-09-01',employmentType:'Permanent',department:'Sciences',position:'Teacher',employmentStatus:'On leave',email:'karabo.molefe@greenwood.edu.za',phone:'072 609 4418',altPhone:'021 465 4418',address:'5 Constantia Road, Constantia',grades:['Grade 8','Grade 9'],classes:['Grade 8B','Grade 9A'],subjects:['Life Science','Life Orientation'],classTeacher:'',role:'teacher',status:'inactive',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-10-30T08:50:00',activity:[{title:'Account deactivated by administrator',time:'30 Oct 2026 · 08:50'}]},
+  {id:'EMP-2026-014',firstName:'David',middleName:'R',surname:'Naidoo',gender:'Male',dob:'1984-03-08',photo:'',employeeId:'EMP-2026-014',employmentDate:'2014-02-10',employmentType:'Permanent',department:'Arts & Culture',position:'Teacher',employmentStatus:'Employed',email:'david.naidoo@greenwood.edu.za',phone:'083 778 2210',altPhone:'021 465 2210',address:'14 Woodstock Road, Woodstock',grades:['Grade 10','Grade 11','Grade 12'],classes:['Grade 10A','Grade 11B','Grade 12A'],subjects:['English','isiZulu'],classTeacher:'Grade 11B',role:'teacher',status:'active',invitation:'accepted',linkedStudents:[],permissions:[],lastLogin:'2026-11-16T09:12:00',activity:[{title:'Viewed linked class attendance',time:'16 Nov 2026 · 09:12'}]},
+  {id:'PAR-2026-015',firstName:'Phumzile',middleName:'',surname:'Ndlovu',gender:'Female',dob:'1981-07-19',photo:'',employeeId:'PAR-2026-015',employmentDate:'',employmentType:'Not applicable',department:'Not applicable',position:'Parent/Guardian',employmentStatus:'Not applicable',email:'phumzile.ndlovu@example.co.za',phone:'082 445 9003',altPhone:'021 690 9003',address:'29 Gugulethu Avenue, Cape Town',grades:[],classes:[],subjects:[],classTeacher:'',role:'parent',status:'active',invitation:'accepted',linkedStudents:['Ayanda Dlamini (Grade 9A)','Sipho Ngcobo (Grade 10B)'],permissions:[],lastLogin:'2026-11-12T18:31:00',activity:[{title:'Viewed linked learner marks',time:'12 Nov 2026 · 18:31'}]},
+  {id:'PAR-2026-016',firstName:'Willem',middleName:'',surname:'Botha',gender:'Male',dob:'1976-05-24',photo:'',employeeId:'PAR-2026-016',employmentDate:'',employmentType:'Not applicable',department:'Not applicable',position:'Parent/Guardian',employmentStatus:'Not applicable',email:'willem.botha@example.co.za',phone:'083 265 7714',altPhone:'021 883 7714',address:'3 Durbanville Avenue, Durbanville',grades:[],classes:[],subjects:[],classTeacher:'',role:'parent',status:'active',invitation:'accepted',linkedStudents:['Katlego Botha (Grade 11B)'],permissions:[],lastLogin:'2026-11-10T20:04:00',activity:[{title:'Viewed linked learner attendance',time:'10 Nov 2026 · 20:04'}]},
+  {id:'PAR-2026-017',firstName:'Aisha',middleName:'',surname:'Jacobs',gender:'Female',dob:'1987-09-30',photo:'',employeeId:'PAR-2026-017',employmentDate:'',employmentType:'Not applicable',department:'Not applicable',position:'Parent/Guardian',employmentStatus:'Not applicable',email:'aisha.jacobs@example.co.za',phone:'071 338 5620',altPhone:'021 638 5620',address:'18 Mitchells Plain Road, Mitchells Plain',grades:[],classes:[],subjects:[],classTeacher:'',role:'parent',status:'pending',invitation:'pending',linkedStudents:['Dineo Khumalo (Grade 10A)'],permissions:[],lastLogin:'2026-11-02T14:15:00',activity:[{title:'Invitation created',time:'02 Nov 2026 · 14:15'}]},
+  {id:'PAR-2026-018',firstName:'Mandla',middleName:'',surname:'Zulu',gender:'Male',dob:'1979-12-06',photo:'',employeeId:'PAR-2026-018',employmentDate:'',employmentType:'Not applicable',department:'Not applicable',position:'Parent/Guardian',employmentStatus:'Not applicable',email:'mandla.zulu@example.co.za',phone:'060 944 1028',altPhone:'021 744 1028',address:'52 KwaLanga Street, Langa',grades:[],classes:[],subjects:[],classTeacher:'',role:'parent',status:'inactive',invitation:'expired',linkedStudents:['Amogelang Joyi (Grade 12B)'],permissions:[],lastLogin:'2026-09-21T10:45:00',activity:[{title:'Invitation expired',time:'15 Oct 2026 · 09:00'},{title:'Account deactivated by administrator',time:'21 Sep 2026 · 10:45'}]}
+];
+let users=loadJSON(STORAGE_USERS,SEED_USERS);
+let permissions=loadJSON(STORAGE_PERMS,DEFAULT_PERMISSIONS);
+const state={page:1,pageSize:8,pill:'all',search:'',role:'all',status:'all',class:'all',subject:'all',sort:'name',inviteTab:'pending',roleTab:'admin',drawerId:null,confirmAction:null,photoData:''};
+function $(id){return document.getElementById(id);}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function loadJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):JSON.parse(JSON.stringify(fallback));}catch(e){return JSON.parse(JSON.stringify(fallback));}}
+function saveUsers(){localStorage.setItem(STORAGE_USERS,JSON.stringify(users));}
+function savePermissions(){localStorage.setItem(STORAGE_PERMS,JSON.stringify(permissions));}
+function nameOf(u){return [u.firstName,u.middleName,u.surname].filter(Boolean).join(' ').trim();}
+function initials(u){const parts=[u.firstName,u.surname].filter(Boolean);return parts.length?parts.map(p=>p[0]).join('').toUpperCase():'U';}
+function roleName(role){return role==='admin'?'Administrator':role==='teacher'?'Teacher':'Parent/Guardian';}
+function statusClass(s){return s==='active'?'active':s==='pending'?'pending':'inactive';}
+function inviteClass(s){return s==='accepted'?'accepted':s==='pending'?'pending':s==='expired'?'expired':'cancelled';}
+function formatDate(iso){if(!iso)return '—';const d=new Date(iso);if(isNaN(d))return '—';return d.toLocaleDateString('en-ZA',{day:'2-digit',month:'short',year:'numeric'});}
+function avatarStyle(u){
+  const pairs=[
+    ['var(--surface-mid)','var(--primary)'],
+    ['var(--green-bg)','var(--green)'],
+    ['var(--amber-bg)','var(--amber-soft)'],
+    ['var(--purple-bg)','var(--purple)'],
+    ['var(--teal-bg)','var(--teal)'],
+    ['var(--red-bg)','var(--red)']
+  ];
+  let sum=0;const s=u.id||'';
+  for(let i=0;i<s.length;i++)sum+=s.charCodeAt(i);
+  const p=pairs[sum%pairs.length];
+  return 'background:'+p[0]+';color:'+p[1];
+}
+function avatarHTML(u,cls){if(u.photo)return '<img class="'+cls+'" src="'+esc(u.photo)+'" alt="">';return '<div class="'+cls+'" style="'+avatarStyle(u)+'">'+esc(initials(u))+'</div>';}
+function multiValues(id){const el=$(id);return el?Array.from(el.selectedOptions).map(o=>o.value):[];}
+function setMulti(id,values){const el=$(id);if(!el)return;const set=new Set(values||[]);Array.from(el.options).forEach(o=>{o.selected=set.has(o.value);});}
+function fillMulti(id,values){const el=$(id);if(!el)return;el.innerHTML=values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');}
+function showToast(msg,icon){
+  $('toastMsg').textContent=msg;
+  const cls=icon?(icon.startsWith('ti ')?icon:'ti ti-'+icon):'ti ti-circle-check';
+  $('toastIcon').className=cls;
+  $('toast').classList.add('show');
+  clearTimeout(showToast.t);
+  showToast.t=setTimeout(()=>$('toast').classList.remove('show'),3200);
+}
+function openOverlay(id){$(id).classList.add('open');}
+function closeOverlay(id){$(id).classList.remove('open');}
+function confirmAction(title,message,fn){$('confirmTitle').textContent=title;$('confirmMessage').textContent=message;state.confirmAction=fn;openOverlay('confirmOverlay');}
+function validateForm(form,errorBox){
+  let ok=true;
+  Array.from(form.querySelectorAll('[data-required]')).forEach(el=>{
+    const field=el.closest('.field');
+    if(field)field.classList.remove('invalid');
+    if(field&&field.querySelector('.err'))field.querySelector('.err').textContent='';
+    const val=el.value.trim();
+    if(!val){ok=false;if(field){field.classList.add('invalid');field.querySelector('.err').textContent='This field is required.';}}
+  });
+  if(!ok){errorBox.innerHTML='<div class="error-box">Please complete all required fields before saving.</div>';return false;}
+  const emailEl=form.querySelector('[data-email]');
+  if(emailEl&&emailEl.value.trim()){
+    const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!re.test(emailEl.value.trim())){const field=emailEl.closest('.field');field.classList.add('invalid');field.querySelector('.err').textContent='Enter a valid email address.';errorBox.innerHTML='<div class="error-box">Enter a valid email address.</div>';return false;}
+  }
+  const phoneEl=form.querySelector('[data-phone]');
+  if(phoneEl&&phoneEl.value.trim()){
+    const re=/^[0-9 +()-]{7,20}$/;
+    if(!re.test(phoneEl.value.trim())){const field=phoneEl.closest('.field');field.classList.add('invalid');field.querySelector('.err').textContent='Enter a valid phone number.';errorBox.innerHTML='<div class="error-box">Enter a valid phone number.</div>';return false;}
+  }
+  errorBox.innerHTML='';return true;
+}
+function duplicateEmail(email,exceptId){return users.some(u=>u.email.toLowerCase()===String(email).toLowerCase()&&u.id!==exceptId);}
+function generateEmployeeId(role){const year=2026;const prefix=role==='parent'?'PAR':'EMP';let n=1;let id=prefix+'-'+year+'-'+String(n).padStart(3,'0');while(users.some(u=>u.id===id||u.employeeId===id)){n++;id=prefix+'-'+year+'-'+String(n).padStart(3,'0');}return id;}
+function logActivity(u,title){if(!u.activity)u.activity=[];u.activity.unshift({title:title,time:new Date().toLocaleString('en-ZA',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})});if(u.activity.length>12)u.activity.length=12;}
+function renderStats(){
+  const activeTeachers=users.filter(u=>u.role==='teacher'&&u.status==='active').length;
+  const inactive=users.filter(u=>u.status==='inactive').length;
+  const pending=users.filter(u=>u.invitation==='pending').length;
+  const admins=users.filter(u=>u.role==='admin').length;
+  $('statTotalUsers').textContent=users.length;
+  $('statActiveTeachers').textContent=activeTeachers;
+  $('statInactive').textContent=inactive;
+  $('statPending').textContent=pending;
+  $('statAdmins').textContent=admins;
+  $('headerUserCount').textContent=users.length;
+  $('pillAllCount').textContent=users.length;
+  $('pillTeacherCount').textContent=users.filter(u=>u.role==='teacher').length;
+  $('pillAdminCount').textContent=admins;
+  $('pillParentCount').textContent=users.filter(u=>u.role==='parent').length;
+  $('statTotalSub').textContent='Across '+new Set(users.map(u=>u.role)).size+' user roles';
+  $('statTeacherSub').textContent=activeTeachers+' ready for assignment';
+  $('statPendingSub').textContent=pending?('Check '+pending+' invitation'+(pending===1?'':'s')):'All invitations resolved';
+  if($('navPendingCount'))$('navPendingCount').textContent=pending;
+}
+function renderFilterOptions(){
+  const classes=Array.from(new Set(users.flatMap(u=>u.classes||[]))).sort();
+  const subjects=Array.from(new Set(users.flatMap(u=>u.subjects||[]))).sort();
+  const c=$('classFilter'),s=$('subjectFilter');
+  const cv=c.value,sv=s.value;
+  c.innerHTML='<option value="all">All classes</option>'+classes.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+  s.innerHTML='<option value="all">All subjects</option>'+subjects.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+  c.value=classes.includes(cv)?cv:'all';s.value=subjects.includes(sv)?sv:'all';
+  state.class=c.value;state.subject=s.value;
+}
+function getFilteredUsers(){
+  const q=state.search.trim().toLowerCase();
+  let list=users.filter(u=>{
+    if(state.role!=='all'&&u.role!==state.role)return false;
+    if(state.status!=='all'&&u.status!==state.status)return false;
+    if(state.class!=='all'&&!(u.classes||[]).includes(state.class))return false;
+    if(state.subject!=='all'&&!(u.subjects||[]).includes(state.subject))return false;
+    if(q){const hay=[nameOf(u),u.employeeId,u.email,u.phone].join(' ').toLowerCase();if(!hay.includes(q))return false;}
+    return true;
+  });
+  const collator=new Intl.Collator('en',{sensitivity:'base'});
+  list.sort((a,b)=>{
+    if(state.sort==='name')return collator.compare(nameOf(a),nameOf(b));
+    if(state.sort==='name-desc')return collator.compare(nameOf(b),nameOf(a));
+    if(state.sort==='login-desc')return new Date(b.lastLogin||0)-new Date(a.lastLogin||0);
+    return new Date(a.lastLogin||0)-new Date(b.lastLogin||0);
+  });
+  return list;
+}
+function tagsHTML(values,max){const arr=values||[];if(!arr.length)return '<span style="color:var(--faint);">—</span>';const shown=arr.slice(0,max||2);return '<div class="tag-list">'+shown.map(v=>'<span class="tag">'+esc(v)+'</span>').join('')+(arr.length>shown.length?'<span class="tag more">+'+(arr.length-shown.length)+'</span>':'')+'</div>';}
+function userRowHTML(u){
+  return '<tr data-id="'+esc(u.id)+'">'+
+    '<td><div class="user-cell">'+avatarHTML(u,'user-avatar-sm')+'<div class="user-info"><span class="user-name-cell">'+esc(nameOf(u))+'</span><span class="user-meta-cell">'+esc(u.position||roleName(u.role))+'</span></div></div></td>'+
+    '<td><span class="id-chip">'+esc(u.employeeId)+'</span></td>'+
+    '<td class="email-cell" title="'+esc(u.email)+'">'+esc(u.email)+'</td>'+
+    '<td class="phone-cell">'+esc(u.phone)+'</td>'+
+    '<td><span class="role-pill '+esc(u.role)+'"><i class="ti ti-'+(u.role==='admin'?'shield-check':u.role==='teacher'?'school':'users')+'"></i>'+esc(roleName(u.role))+'</span></td>'+
+    '<td>'+tagsHTML(u.classes,2)+'</td>'+
+    '<td>'+tagsHTML(u.subjects,2)+'</td>'+
+    '<td><span class="status-pill '+statusClass(u.status)+'"><i class="ti ti-'+(u.status==='active'?'circle-check':u.status==='pending'?'clock':'circle-x')+'"></i>'+esc(u.status[0].toUpperCase()+u.status.slice(1))+'</span></td>'+
+    '<td class="date-cell">'+esc(formatDate(u.lastLogin))+'</td>'+
+    '<td><div class="action-btns">'+
+      '<button class="act-btn" data-act="view" data-id="'+esc(u.id)+'" title="View profile" aria-label="View profile"><i class="ti ti-eye"></i></button>'+
+      '<button class="act-btn" data-act="edit" data-id="'+esc(u.id)+'" title="Edit user" aria-label="Edit user"><i class="ti ti-edit"></i></button>'+
+      '<button class="act-btn" data-act="access" data-id="'+esc(u.id)+'" title="Manage access" aria-label="Manage access"><i class="ti ti-shield-cog"></i></button>'+
+    '</div></td></tr>';
+}
+function renderPagination(total,pages){
+  $('pageInfo').textContent=total?('Showing '+((state.page-1)*state.pageSize+1)+'–'+Math.min(state.page*state.pageSize,total)+' of '+total+' users'):'Showing 0–0 of 0 users';
+  let html='<button class="page-btn" data-page="prev" '+(state.page<=1?'disabled':'')+' aria-label="Previous page"><i class="ti ti-chevron-left"></i></button>';
+  for(let i=1;i<=pages;i++)html+='<button class="page-btn '+(i===state.page?'active':'')+'" data-page="'+i+'">'+i+'</button>';
+  html+='<button class="page-btn" data-page="next" '+(state.page>=pages?'disabled':'')+' aria-label="Next page"><i class="ti ti-chevron-right"></i></button>';
+  $('pagination').innerHTML=html;
+}
+function renderDirectory(){
+  const list=getFilteredUsers();
+  const pages=Math.max(1,Math.ceil(list.length/state.pageSize));
+  if(state.page>pages)state.page=pages;
+  const start=(state.page-1)*state.pageSize;
+  const rows=list.slice(start,start+state.pageSize);
+  $('resultCount').textContent=list.length+' result'+(list.length===1?'':'s');
+  $('sortName').classList.toggle('sorted',state.sort==='name'||state.sort==='name-desc');
+  $('sortLogin').classList.toggle('sorted',state.sort==='login-desc'||state.sort==='login-asc');
+  if(!list.length){
+    const filtered=state.search||state.role!=='all'||state.status!=='all'||state.class!=='all'||state.subject!=='all';
+    $('userTableBody').innerHTML='<tr><td colspan="10"><div class="empty-state"><div class="empty-state-icon"><i class="ti ti-'+(filtered?'search-off':'users-off')+'"></i></div><h3>'+(filtered?'No matching users':'No users registered')+'</h3><p>'+(filtered?'Try a different search term or clear the active filters to see more accounts.':'Add your first teacher or user to begin building the directory.')+'</p></div></td></tr>';
+  }else{
+    $('userTableBody').innerHTML=rows.map(userRowHTML).join('');
+  }
+  renderPagination(list.length,pages);
+}
+function renderMatrix(){
+  const role=state.roleTab;
+  const cols=['admin','teacher','parent'];
+  const labels={admin:'Admin',teacher:'Teacher',parent:'Parent'};
+  const cellHTML=(def,r)=>{
+    const val=permissions[def.key][r];
+    return '<td class="'+(r===role?'highlight':'')+'"><span class="mini-badge">'+esc(val)+'</span></td>';
+  };
+  let html='<thead><tr><th>Permission</th>'+cols.map(c=>'<th class="'+(c===role?'highlight':'')+'">'+labels[c]+'</th>').join('')+'</tr></thead><tbody>';
+  PERMISSION_DEFS.forEach(def=>{
+    html+='<tr><td>'+esc(def.label)+'</td>'+cols.map(c=>cellHTML(def,c)).join('')+'</tr>';
+  });
+  $('matrixBody').innerHTML=html+'</tbody>';
+}
+function renderPermissionEditor(){
+  const cols=[{key:'admin',label:'Admin'},{key:'teacher',label:'Teacher'},{key:'parent',label:'Parent'}];
+  let html='<thead><tr><th>Permission</th>'+cols.map(c=>'<th>'+c.label+'</th>').join('')+'</tr></thead><tbody>';
+  PERMISSION_DEFS.forEach(def=>{
+    html+='<tr><td>'+esc(def.label)+'</td>';
+    cols.forEach(c=>{
+      if(c.key==='admin'){html+='<td><span class="mini-badge">Yes</span></td>';}
+      else{
+        html+='<td><select class="perm-select" data-key="'+esc(def.key)+'" data-role="'+c.key+'">'+PERMISSION_OPTIONS.map(opt=>'<option '+(permissions[def.key][c.key]===opt?'selected':'')+'>'+esc(opt)+'</option>').join('')+'</select></td>';
+      }
+    });
+    html+='</tr>';
+  });
+  $('permissionEditBody').innerHTML=html+'</tbody>';
+}
+function inviteLink(u){return 'https://invite.greenwood.edu.za/join/'+encodeURIComponent(u.id.toLowerCase());}
+function renderInvitations(){
+  const tab=state.inviteTab;
+  const list=users.filter(u=>u.invitation===tab);
+  if(!list.length){
+    $('invitationsList').innerHTML='<div class="empty-state"><div class="empty-state-icon"><i class="ti ti-mail-off"></i></div><h3>No '+tab+' invitations</h3><p>'+(tab==='pending'?'All invitations have been resolved. Create a new invitation to invite a staff member or parent.':'There are no '+tab+' invitations to display right now.')+'</p></div>';
+    return;
+  }
+  $('invitationsList').innerHTML=list.map(u=>{
+    const canResend=u.invitation!=='accepted';
+    const canCancel=u.invitation==='pending';
+    return '<div class="invite-row"><div class="invite-icon"><i class="ti ti-'+(u.role==='parent'?'users':u.role==='admin'?'shield-check':'school')+'"></i></div><div class="invite-body"><div class="invite-title">'+esc(nameOf(u))+' <span class="status-pill '+inviteClass(u.invitation)+'">'+esc(u.invitation[0].toUpperCase()+u.invitation.slice(1))+'</span></div><div class="invite-sub">'+esc(roleName(u.role))+' · '+esc(u.email)+' · '+esc(formatDate(u.lastLogin))+'</div><span class="link-chip" title="'+esc(inviteLink(u))+'">'+esc(inviteLink(u))+'</span><div class="invite-actions">'+(canResend?'<button class="mini-btn" data-invite-act="resend" data-id="'+esc(u.id)+'"><i class="ti ti-mail-forward"></i>Resend</button>':'')+(canCancel?'<button class="mini-btn danger" data-invite-act="cancel" data-id="'+esc(u.id)+'"><i class="ti ti-x"></i>Cancel</button>':'')+'<button class="mini-btn" data-invite-act="copy" data-id="'+esc(u.id)+'"><i class="ti ti-link"></i>Copy link</button></div></div></div>';
+  }).join('');
+}
+function renderAll(){renderStats();renderFilterOptions();renderDirectory();renderMatrix();renderInvitations();}
+function infoBlock(label,value,wide){return '<div class="info-block'+(wide?' wide':'')+'"><span class="info-label">'+esc(label)+'</span><span class="info-val">'+esc(value||'—')+'</span></div>';}
+function drawerOverview(u){
+  let h='<div><div class="drawer-section-title">Personal Details</div><div class="drawer-info-grid">'+infoBlock('Full name',nameOf(u))+infoBlock('Gender',u.gender)+infoBlock('Date of birth',formatDate(u.dob))+infoBlock('Employee ID',u.employeeId)+'</div></div>';
+  h+='<div><div class="drawer-section-title">Contact Information</div><div class="drawer-info-grid">'+infoBlock('Email',u.email,true)+infoBlock('Phone',u.phone)+infoBlock('Alternative',u.altPhone)+infoBlock('Address',u.address,true)+'</div></div>';
+  if(u.role==='teacher'){
+    h+='<div><div class="drawer-section-title">Employment Information</div><div class="drawer-info-grid">'+infoBlock('Employment date',formatDate(u.employmentDate))+infoBlock('Employment type',u.employmentType)+infoBlock('Department',u.department)+infoBlock('Position',u.position)+infoBlock('Employment status',u.employmentStatus)+infoBlock('Class teacher',u.classTeacher)+'</div></div>';
+    h+='<div><div class="drawer-section-title">Teaching Subjects &amp; Classes</div><div class="drawer-info-grid">'+infoBlock('Teaching subjects',(u.subjects||[]).join(', '),true)+infoBlock('Assigned classes',(u.classes||[]).join(', '),true)+'</div></div>';
+  }else if(u.role==='parent'){
+    h+='<div><div class="drawer-section-title">Linked Children</div><div class="drawer-info-grid">'+infoBlock('Linked students',(u.linkedStudents||[]).join(', ')||'None linked',true)+'</div></div>';
+  }else{
+    h+='<div><div class="drawer-section-title">Administrative Role</div><div class="drawer-info-grid">'+infoBlock('Position',u.position)+infoBlock('Department',u.department)+infoBlock('Permissions','School-wide role-level access',true)+'</div></div>';
+  }
+  h+='<div><div class="drawer-section-title">Account Status</div><div class="drawer-info-grid">'+infoBlock('Role',roleName(u.role))+infoBlock('Account status',u.status)+infoBlock('Invitation status',u.invitation)+infoBlock('Last login',formatDate(u.lastLogin))+'</div></div>';
+  return h;
+}
+function drawerActivity(u){
+  const acts=(u.activity&&u.activity.length)?u.activity:[{title:'No recent activity recorded',time:'—'}];
+  return '<div><div class="drawer-section-title">Recent Activity</div><div class="activity-list">'+acts.map(a=>'<div class="activity-item"><div class="activity-icon"><i class="ti ti-history"></i></div><div><div class="activity-title">'+esc(a.title)+'</div><div class="activity-time">'+esc(a.time)+'</div></div></div>').join('')+'</div></div>';
+}
+function drawerAccess(u){
+  let rows=PERMISSION_DEFS.map(def=>'<tr><td>'+esc(def.label)+'</td><td><span class="mini-badge">'+esc(permissions[def.key][u.role])+'</span></td></tr>').join('');
+  return '<div><div class="drawer-section-title">Role-Level Permissions · '+esc(roleName(u.role))+'</div><table class="perm-table"><thead><tr><th>Permission</th><th>Access</th></tr></thead><tbody>'+rows+'</tbody></table><div class="matrix-note"><i class="ti ti-info-circle"></i><span>Account status is separate from role permissions. An active role does not imply real security in this prototype.</span></div></div>';
+}
+function openDrawer(id,tab){
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  state.drawerId=id;
+  const av=$('drawerAvatar');
+  if(u.photo){av.innerHTML='<img src="'+esc(u.photo)+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';av.style.background='transparent';}
+  else{av.textContent=initials(u);av.style.cssText=avatarStyle(u)+';border:2px solid var(--amber-soft);';}
+  $('drawerName').textContent=nameOf(u);
+  $('drawerId').textContent=u.employeeId;
+  $('drawerRole').textContent=roleName(u.role);
+  $('drawerStatus').className='status-pill '+statusClass(u.status);
+  $('drawerStatus').textContent=u.status[0].toUpperCase()+u.status.slice(1);
+  $('tabOverview').innerHTML=drawerOverview(u);
+  $('tabActivity').innerHTML=drawerActivity(u);
+  $('tabAccess').innerHTML=drawerAccess(u);
+  setDrawerTab(tab||'overview');
+  $('userDrawerOverlay').classList.add('open');
+}
+function closeDrawer(){$('userDrawerOverlay').classList.remove('open');state.drawerId=null;}
+function setDrawerTab(tab){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));$('tabOverview').classList.toggle('active',tab==='overview');$('tabActivity').classList.toggle('active',tab==='activity');$('tabAccess').classList.toggle('active',tab==='access');}
+function toggleAccount(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  const activating=u.status!=='active';
+  confirmAction(activating?'Activate account?':'Deactivate account?',(activating?'Activate':'Deactivate')+' '+nameOf(u)+'? This updates the local mock account status only.',()=>{
+    u.status=activating?'active':'inactive';
+    if(activating)u.lastLogin=new Date().toISOString();
+    logActivity(u,activating?'Account activated by administrator':'Account deactivated by administrator');
+    saveUsers();renderAll();if(state.drawerId===id)openDrawer(id);showToast(nameOf(u)+' '+(activating?'activated':'deactivated'));
+  });
+}
+function resetPassword(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  confirmAction('Reset password?','Simulate a password reset for '+nameOf(u)+'? No actual password is created, changed or displayed.',()=>{
+    logActivity(u,'Password reset simulated by administrator');
+    saveUsers();renderAll();if(state.drawerId===id)openDrawer(id);showToast('Password reset simulated for '+nameOf(u));
+  });
+}
+function resendInvite(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  if(u.invitation==='accepted'){showToast('This invitation has already been accepted','alert-circle');return;}
+  u.invitation='pending';
+  logActivity(u,'Invitation resent (simulated)');
+  saveUsers();renderAll();if(state.drawerId===id)openDrawer(id);showToast('Invitation resent to '+u.email+' (simulated)');
+}
+function cancelInvite(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  confirmAction('Cancel invitation?','Cancel the invitation for '+nameOf(u)+'? The mock invitation state will be marked as expired.',()=>{
+    u.invitation='expired';
+    logActivity(u,'Invitation cancelled by administrator');
+    saveUsers();renderAll();showToast('Invitation cancelled for '+nameOf(u));
+  });
+}
+function copyInvite(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  const link=inviteLink(u);
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(()=>showToast('Invitation link copied')).catch(()=>showToast('Copy failed — select the link manually','alert-circle'));}
+  else{const ta=document.createElement('textarea');ta.value=link;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast('Invitation link copied');}catch(e){showToast('Copy failed — select the link manually','alert-circle');}document.body.removeChild(ta);}
+}
+function fillFormMulti(){fillMulti('tGrades',GRADES);fillMulti('tClasses',CLASSES);fillMulti('tSubjects',SUBJECTS);fillMulti('tClassTeacher',[''].concat(CLASSES));fillMulti('uTeacherClasses',CLASSES);fillMulti('uTeacherSubjects',SUBJECTS);fillMulti('uLinkedStudents',STUDENTS);fillMulti('eClasses',CLASSES);fillMulti('eSubjects',SUBJECTS);fillMulti('eLinkedStudents',STUDENTS);}
+function resetPhoto(){state.photoData='';$('tPhoto').value='';$('tPhotoPreview').textContent='—';$('tPhotoPreview').style.background='var(--surface-mid)';$('tPhotoPreview').style.color='var(--primary)';}
+function openAddTeacher(){
+  const form=$('addTeacherForm');form.reset();clearFormErrors(form);$('addTeacherError').innerHTML='';
+  $('tEmployeeId').value=generateEmployeeId('teacher');
+  $('tAccountStatus').value='active';$('tInvitation').value='accepted';$('tEmploymentDate').value=new Date().toISOString().slice(0,10);
+  setMulti('tGrades',['Grade 10']);setMulti('tClasses',['Grade 10A']);setMulti('tSubjects',['Mathematics']);
+  resetPhoto();openOverlay('addTeacherOverlay');
+}
+function clearFormErrors(form){Array.from(form.querySelectorAll('.field')).forEach(f=>{f.classList.remove('invalid');const e=f.querySelector('.err');if(e)e.textContent='';});}
+function setFormError(box,msg){box.innerHTML='<div class="error-box">'+esc(msg)+'</div>';}
+function addTeacher(e){
+  e.preventDefault();
+  if(!validateForm($('addTeacherForm'),$('addTeacherError')))return;
+  const email=$('tEmail').value.trim(),loginEmail=$('tLoginEmail').value.trim();
+  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRe.test(loginEmail)){setFormError($('addTeacherError'),'Enter a valid login email address.');return;}
+  if(duplicateEmail(email)||duplicateEmail(loginEmail)){setFormError($('addTeacherError'),'A user with this email address already exists.');return;}
+  const id=generateEmployeeId('teacher');
+  const status=$('tAccountStatus').value;
+  const invitation=$('tInvitation').value;
+  const u={id:id,firstName:$('tFirstName').value.trim(),middleName:$('tMiddleName').value.trim(),surname:$('tSurname').value.trim(),gender:$('tGender').value,dob:$('tDob').value,photo:state.photoData,employeeId:id,employmentDate:$('tEmploymentDate').value,employmentType:$('tEmploymentType').value,department:$('tDepartment').value,position:$('tPosition').value,employmentStatus:$('tEmploymentStatus').value,email:email,phone:$('tPhone').value.trim(),altPhone:$('tAltPhone').value.trim(),address:$('tAddress').value.trim(),grades:multiValues('tGrades'),classes:multiValues('tClasses'),subjects:multiValues('tSubjects'),classTeacher:$('tClassTeacher').value,role:'teacher',status:status,invitation:invitation,linkedStudents:[],permissions:[],lastLogin:status==='active'?new Date().toISOString():'',activity:[{title:'Teacher account created',time:new Date().toLocaleString('en-ZA',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}]};
+  users.unshift(u);saveUsers();renderAll();closeOverlay('addTeacherOverlay');showToast(nameOf(u)+' added to the directory');
+}
+function updateUserRoleFields(){
+  const role=$('uRole').value;
+  $('uAdminBlock').classList.toggle('visible',role==='admin');
+  $('uTeacherBlock').classList.toggle('visible',role==='teacher');
+  $('uParentBlock').classList.toggle('visible',role==='parent');
+}
+function openAddUser(){
+  const form=$('addUserForm');form.reset();clearFormErrors(form);$('addUserError').innerHTML='';
+  $('uStatus').value='active';
+  $('uAdminPerms').innerHTML=PERMISSION_DEFS.map(d=>'<label class="check-item"><input type="checkbox" value="'+esc(d.key)+'" checked><span>'+esc(d.label)+'</span></label>').join('');
+  updateUserRoleFields();openOverlay('addUserOverlay');
+}
+function addUserSubmit(e){
+  e.preventDefault();
+  if(!validateForm($('addUserForm'),$('addUserError')))return;
+  const email=$('uEmail').value.trim(),role=$('uRole').value;
+  if(!role){setFormError($('addUserError'),'Select a supported role.');return;}
+  if(duplicateEmail(email)){setFormError($('addUserError'),'A user with this email address already exists.');return;}
+  const parts=$('uFullName').value.trim().split(/\s+/);
+  const firstName=parts.shift()||'',surname=parts.pop()||'',middleName=parts.join(' ');
+  const status=$('uStatus').value;
+  const id=generateEmployeeId(role);
+  const teacher=role==='teacher';
+  const parent=role==='parent';
+  const admin=role==='admin';
+  const u={id:id,firstName:firstName,middleName:middleName,surname:surname,gender:'',dob:'',photo:'',employeeId:id,employmentDate:teacher?new Date().toISOString().slice(0,10):'',employmentType:teacher?'Permanent':'Not applicable',department:admin?'Administration':teacher?'General Education':'Not applicable',position:admin?'School Administrator':teacher?'Teacher':'Parent/Guardian',employmentStatus:teacher?'Employed':'Not applicable',email:email,phone:$('uPhone').value.trim(),altPhone:'',address:'',grades:[],classes:teacher?multiValues('uTeacherClasses'):[],subjects:teacher?multiValues('uTeacherSubjects'):[],classTeacher:'',role:role,status:status,invitation:status==='pending'?'pending':'accepted',linkedStudents:parent?multiValues('uLinkedStudents'):[],permissions:admin?Array.from($('uAdminPerms').querySelectorAll('input:checked')).map(x=>x.value):[],lastLogin:status==='active'?new Date().toISOString():'',activity:[{title:'User account created',time:new Date().toLocaleString('en-ZA',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}]};
+  users.unshift(u);saveUsers();renderAll();closeOverlay('addUserOverlay');showToast(roleName(role)+' account created for '+nameOf(u));
+}
+function openEditUser(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  const form=$('editUserForm');form.reset();clearFormErrors(form);$('editUserError').innerHTML='';
+  $('eId').value=u.id;$('eFirstName').value=u.firstName||'';$('eMiddleName').value=u.middleName||'';$('eSurname').value=u.surname||'';$('eEmail').value=u.email||'';$('ePhone').value=u.phone||'';$('eAltPhone').value=u.altPhone||'';$('eAddress').value=u.address||'';
+  $('eEmployeeId').value=u.employeeId||'';$('eEmploymentDate').value=u.employmentDate||'';$('eEmploymentType').value=u.employmentType||'Not applicable';$('eDepartment').value=u.department||'Not applicable';$('ePosition').value=u.position||'';$('eEmploymentStatus').value=u.employmentStatus||'Not applicable';
+  $('eRole').value=u.role;$('eStatus').value=u.status;$('eInvitation').value=u.invitation;
+  setMulti('eClasses',u.classes||[]);setMulti('eSubjects',u.subjects||[]);setMulti('eLinkedStudents',u.linkedStudents||[]);
+  openOverlay('editUserOverlay');
+}
+function editUserSubmit(e){
+  e.preventDefault();
+  if(!validateForm($('editUserForm'),$('editUserError')))return;
+  const id=$('eId').value;
+  const u=users.find(x=>x.id===id);if(!u)return;
+  const email=$('eEmail').value.trim();
+  if(duplicateEmail(email,id)){setFormError($('editUserError'),'Another user already uses this email address.');return;}
+  u.firstName=$('eFirstName').value.trim();u.middleName=$('eMiddleName').value.trim();u.surname=$('eSurname').value.trim();u.email=email;u.phone=$('ePhone').value.trim();u.altPhone=$('eAltPhone').value.trim();u.address=$('eAddress').value.trim();
+  u.employmentDate=$('eEmploymentDate').value;u.employmentType=$('eEmploymentType').value;u.department=$('eDepartment').value;u.position=$('ePosition').value.trim();u.employmentStatus=$('eEmploymentStatus').value;
+  u.classes=multiValues('eClasses');u.subjects=multiValues('eSubjects');u.linkedStudents=multiValues('eLinkedStudents');u.role=$('eRole').value;u.status=$('eStatus').value;u.invitation=$('eInvitation').value;
+  logActivity(u,'Profile updated by administrator');
+  saveUsers();renderAll();closeOverlay('editUserOverlay');if(state.drawerId===id)openDrawer(id);showToast('Changes saved for '+nameOf(u));
+}
+function exportCSV(rows,label){
+  const headers=['Full Name','Employee ID','Email','Phone','Role','Assigned Classes','Subjects','Status','Invitation','Last Login'];
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lines=[headers.map(cell).join(',')];
+  rows.forEach(u=>lines.push([nameOf(u),u.employeeId,u.email,u.phone,roleName(u.role),(u.classes||[]).join('; '),(u.subjects||[]).join('; '),u.status,u.invitation,formatDate(u.lastLogin)].map(cell).join(',')));
+  const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='ubuntify-users-'+label+'-2026-11-17.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showToast(rows.length+' user'+(rows.length===1?'':'s')+' exported');
+}
+function syncPills(role){state.pill=role;document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active',p.dataset.pill===role));}
+function clearAllFilters(){
+  state.search='';state.role='all';state.status='all';state.class='all';state.subject='all';state.sort='name';state.page=1;
+  $('dirSearch').value='';$('globalSearch').value='';$('roleFilter').value='all';$('statusFilter').value='all';$('classFilter').value='all';$('subjectFilter').value='all';$('sortBy').value='name';
+  syncPills('all');renderDirectory();
+}
+function navClick(name){
+  $('sidebar').classList.remove('mobile-open');
+  if(name==='teachers'){
+    document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+    const target=document.querySelector('.nav-link[data-nav="teachers"]');
+    if(target)target.classList.add('active');
+    return;
+  }
+  if(name==='logout'){
+    openOverlay('logout-modal');
+    return;
+  }
+  const link=document.querySelector('.nav-link[data-nav="'+name+'"]');
+  const label=link?link.dataset.label:name;
+  showToast('The '+label+' area is not part of this prototype','info-circle');
+}
+window.navClick=navClick;
+function inviteSubmit(e){
+  e.preventDefault();
+  if(!validateForm($('inviteForm'),$('inviteError')))return;
+  const email=$('iEmail').value.trim();
+  if(duplicateEmail(email)){setFormError($('inviteError'),'A user with this email already exists. Invitations must use a unique email.');return;}
+  const role=$('iRole').value;
+  const parts=$('iName').value.trim().split(/\s+/);
+  const firstName=parts.shift()||'',surname=parts.pop()||'',middleName=parts.join(' ');
+  const status=$('iStatus').value;
+  const id=generateEmployeeId(role);
+  const u={id:id,firstName:firstName,middleName:middleName,surname:surname,gender:'',dob:'',photo:'',employeeId:id,employmentDate:'',employmentType:'Not applicable',department:role==='admin'?'Administration':role==='teacher'?'General Education':'Not applicable',position:roleName(role),employmentStatus:'Not applicable',email:email,phone:'',altPhone:'',address:'',grades:[],classes:[],subjects:[],classTeacher:'',role:role,status:status==='accepted'?'active':'pending',invitation:status,linkedStudents:[],permissions:[],lastLogin:'',activity:[{title:'Invitation created (simulated)',time:new Date().toLocaleString('en-ZA',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}]};
+  users.unshift(u);saveUsers();renderAll();closeOverlay('inviteOverlay');showToast('Invitation created for '+nameOf(u)+' (simulated)');
+}
+function init(){
+  fillFormMulti();
+  renderAll();
+  $('sidebarToggle').addEventListener('click',()=>{
+    const collapsed=$('sidebar').classList.toggle('collapsed');
+    $('main').classList.toggle('collapsed',collapsed);
+    $('sidebarToggle').classList.toggle('collapsed',collapsed);
+    $('sidebarToggleIcon').className='ti ti-'+(collapsed?'chevron-right':'chevron-left');
+  });
+  $('mobileMenuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('mobile-open'));
+  $('notifBtn').addEventListener('click',()=>showToast('5 prototype notifications','bell'));
+  $('userMenuBtn').addEventListener('click',()=>showToast('Signed in as A. Mokoena · School Administrator','shield-check'));
+  $('globalSearch').addEventListener('input',e=>{state.search=e.target.value;state.page=1;$('dirSearch').value=e.target.value;renderDirectory();});
+  $('addTeacherBtn').addEventListener('click',openAddTeacher);
+  $('addUserBtn').addEventListener('click',openAddUser);
+  $('exportBtn').addEventListener('click',()=>openOverlay('exportOverlay'));
+  document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',()=>closeOverlay(btn.dataset.close)));
+  document.querySelectorAll('.overlay').forEach(ov=>ov.addEventListener('click',e=>{if(e.target===ov)closeOverlay(ov.id);}));
+  document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{syncPills(p.dataset.pill);$('roleFilter').value=p.dataset.pill;state.role=p.dataset.pill;state.page=1;renderDirectory();}));
+  $('dirSearch').addEventListener('input',e=>{state.search=e.target.value;state.page=1;$('globalSearch').value=e.target.value;renderDirectory();});
+  $('roleFilter').addEventListener('change',e=>{state.role=e.target.value;state.page=1;syncPills(e.target.value);renderDirectory();});
+  $('statusFilter').addEventListener('change',e=>{state.status=e.target.value;state.page=1;renderDirectory();});
+  $('classFilter').addEventListener('change',e=>{state.class=e.target.value;state.page=1;renderDirectory();});
+  $('subjectFilter').addEventListener('change',e=>{state.subject=e.target.value;state.page=1;renderDirectory();});
+  $('sortBy').addEventListener('change',e=>{state.sort=e.target.value;state.page=1;renderDirectory();});
+  $('clearFilters').addEventListener('click',clearAllFilters);
+  $('sortName').addEventListener('click',()=>{state.sort=state.sort==='name'?'name-desc':'name';$('sortBy').value=state.sort;state.page=1;renderDirectory();});
+  $('sortLogin').addEventListener('click',()=>{state.sort=state.sort==='login-desc'?'login-asc':'login-desc';$('sortBy').value=state.sort;state.page=1;renderDirectory();});
+  $('userTableBody').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-act]');
+    if(btn){e.stopPropagation();const id=btn.dataset.id;if(btn.dataset.act==='view')openDrawer(id);if(btn.dataset.act==='edit')openEditUser(id);if(btn.dataset.act==='access')openDrawer(id,'access');return;}
+    const row=e.target.closest('tr[data-id]');if(row)openDrawer(row.dataset.id);
+  });
+  $('pagination').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-page]');if(!btn||btn.disabled)return;
+    const list=getFilteredUsers();const pages=Math.max(1,Math.ceil(list.length/state.pageSize));
+    if(btn.dataset.page==='prev')state.page=Math.max(1,state.page-1);
+    else if(btn.dataset.page==='next')state.page=Math.min(pages,state.page+1);
+    else state.page=Number(btn.dataset.page);
+    renderDirectory();
+  });
+  document.querySelectorAll('.role-tab[data-role]').forEach(t=>t.addEventListener('click',()=>{state.roleTab=t.dataset.role;document.querySelectorAll('.role-tab[data-role]').forEach(x=>x.classList.toggle('active',x===t));renderMatrix();}));
+  document.querySelectorAll('.role-tab[data-invite]').forEach(t=>t.addEventListener('click',()=>{state.inviteTab=t.dataset.invite;document.querySelectorAll('.role-tab[data-invite]').forEach(x=>x.classList.toggle('active',x===t));renderInvitations();}));
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setDrawerTab(t.dataset.tab)));
+  $('drawerClose').addEventListener('click',closeDrawer);
+  $('userDrawerOverlay').addEventListener('click',e=>{if(e.target===$('userDrawerOverlay'))closeDrawer();});
+  $('drawerEdit').addEventListener('click',()=>{if(state.drawerId)openEditUser(state.drawerId);});
+  $('drawerToggle').addEventListener('click',()=>{if(state.drawerId)toggleAccount(state.drawerId);});
+  $('drawerReset').addEventListener('click',()=>{if(state.drawerId)resetPassword(state.drawerId);});
+  $('drawerResend').addEventListener('click',()=>{if(state.drawerId)resendInvite(state.drawerId);});
+  $('addTeacherForm').addEventListener('submit',addTeacher);
+  $('tPhoto').addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;
+    if(file.size>2*1024*1024){showToast('Image must be smaller than 2 MB','alert-circle');e.target.value='';return;}
+    const reader=new FileReader();reader.onload=()=>{state.photoData=reader.result;const p=$('tPhotoPreview');p.innerHTML='<img src="'+esc(state.photoData)+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';};reader.readAsDataURL(file);
+  });
+  $('tClearPhoto').addEventListener('click',resetPhoto);
+  $('addUserForm').addEventListener('submit',addUserSubmit);
+  $('uRole').addEventListener('change',updateUserRoleFields);
+  $('editUserForm').addEventListener('submit',editUserSubmit);
+  $('managePermissionsBtn').addEventListener('click',()=>{renderPermissionEditor();openOverlay('permissionOverlay');});
+  $('savePermissions').addEventListener('click',()=>{
+    document.querySelectorAll('.perm-select').forEach(sel=>{if(!permissions[sel.dataset.key])permissions[sel.dataset.key]={};permissions[sel.dataset.key][sel.dataset.role]=sel.value;});
+    savePermissions();renderMatrix();closeOverlay('permissionOverlay');showToast('Permission matrix updated locally');
+  });
+  $('newInviteBtn').addEventListener('click',()=>{$('inviteForm').reset();clearFormErrors($('inviteForm'));$('inviteError').innerHTML='';$('iStatus').value='pending';openOverlay('inviteOverlay');});
+  $('inviteForm').addEventListener('submit',inviteSubmit);
+  $('invitationsList').addEventListener('click',e=>{
+    const btn=e.target.closest('[data-invite-act]');if(!btn)return;
+    if(btn.dataset.inviteAct==='resend')resendInvite(btn.dataset.id);
+    if(btn.dataset.inviteAct==='cancel')cancelInvite(btn.dataset.id);
+    if(btn.dataset.inviteAct==='copy')copyInvite(btn.dataset.id);
+  });
+  $('confirmAction').addEventListener('click',()=>{const fn=state.confirmAction;state.confirmAction=null;closeOverlay('confirmOverlay');if(typeof fn==='function')fn();});
+  $('confirmExport').addEventListener('click',()=>{
+    const scope=document.querySelector('input[name="exportScope"]:checked').value;
+    let rows=users.slice(),label=scope;
+    if(scope==='filtered'){rows=getFilteredUsers();}
+    else if(scope==='teacher'||scope==='admin'||scope==='parent')rows=users.filter(u=>u.role===scope);
+    closeOverlay('exportOverlay');exportCSV(rows,label);
+  });
+  $('resetDemoBtn').addEventListener('click',()=>{
+    confirmAction('Reset demo data?','Restore the original 18 mock user records and permission matrix? Any local changes will be removed.',()=>{
+      users=JSON.parse(JSON.stringify(SEED_USERS));permissions=JSON.parse(JSON.stringify(DEFAULT_PERMISSIONS));saveUsers();savePermissions();renderAll();showToast('Demo data restored');
+    });
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('globalSearch').focus();}
+    if(e.key==='Escape'){$('userDrawerOverlay').classList.remove('open');document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));}
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+</script>
+
+
+</body></html>

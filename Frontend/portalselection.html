@@ -1,108 +1,553 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Select Portal | Ubuntufy</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        primary: "#0B2D4D",
-        gold: "#F4B400",
-        background: "#F7F9FC"
-      }
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Portal — Ubuntufy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#001c3b',
+            'surface-dim': '#022448',
+            'surface-bright': '#1e3a5f',
+            'surface-container-lowest': '#00152d',
+            'surface-container-low': '#022448',
+            'surface-container': '#1e3a5f',
+            'surface-container-high': '#2d486d',
+            'surface-container-highest': '#455f87',
+            'on-surface': '#f1f0f4',
+            'on-surface-variant': '#c4c6cf',
+            'inverse-surface': '#faf9fc',
+            'inverse-on-surface': '#1a1c1e',
+            'outline': '#8aa4cf',
+            'outline-variant': '#2d486d',
+            'surface-tint': '#adc8f5',
+            'primary': '#adc8f5',
+            'on-primary': '#001c3b',
+            'primary-container': '#1e3a5f',
+            'on-primary-container': '#d5e3ff',
+            'inverse-primary': '#022448',
+            'secondary': '#ffb95f',
+            'on-secondary': '#2a1700',
+            'secondary-container': '#fea619',
+            'on-secondary-container': '#2a1700',
+            'tertiary': '#7ffc97',
+            'on-tertiary': '#002109',
+            'tertiary-container': '#004319',
+            'on-tertiary-container': '#7ffc97',
+            'error': '#ffdad6',
+            'on-error': '#93000a',
+            'error-container': '#93000a',
+            'on-error-container': '#ffdad6',
+            'primary-fixed': '#d5e3ff',
+            'primary-fixed-dim': '#adc8f5',
+            'on-primary-fixed': '#001c3b',
+            'on-primary-fixed-variant': '#2d486d',
+            'secondary-fixed': '#ffddb8',
+            'secondary-fixed-dim': '#ffb95f',
+            'on-secondary-fixed': '#2a1700',
+            'on-secondary-fixed-variant': '#653e00',
+            'tertiary-fixed': '#7ffc97',
+            'tertiary-fixed-dim': '#62df7d',
+            'on-tertiary-fixed': '#002109',
+            'on-tertiary-fixed-variant': '#005320',
+            'background': '#001c3b',
+            'on-background': '#f1f0f4',
+            'surface-variant': '#1e3a5f',
+          },
+          borderRadius: {
+            'sm': '0.25rem',
+            'DEFAULT': '0.5rem',
+            'md': '0.75rem',
+            'lg': '1rem',
+            'xl': '1.5rem',
+            '2xl': '2rem',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'h1': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'h1-mobile': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'h2': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'body-lg': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'body-md': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'label-caps': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'button': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+            'h1': ['30px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '700' }],
+            'h1-mobile': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+            'h2': ['22px', { lineHeight: '30px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '700' }],
+            'button': ['16px', { lineHeight: '20px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
-  }
-}
-</script>
-
-<style>
-body {
-  font-family: system-ui, sans-serif;
-}
-</style>
-
+    [hidden] { display: none !important; }
+    .ubuntu-hero-gradient-dark {
+      background: linear-gradient(135deg, #001c3b 0%, #022448 52%, #1e3a5f 100%);
+    }
+    .portal-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+    }
+    .portal-card:focus-visible {
+      outline: 3px solid #fea619;
+      outline-offset: 3px;
+    }
+  </style>
 </head>
+<body class="bg-background text-on-background font-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col ubuntu-hero-gradient-dark" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<body class="bg-background min-h-screen flex items-center justify-center px-6">
+    <!-- EdClub + Code.org Inspired Dark Navbar (matching UbuntufyHomeDark) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-outline-variant bg-surface-container text-primary hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-h1-mobile" aria-hidden="true">menu</span>
+          </button>
 
-<div class="w-full max-w-4xl text-center">
+          <a href="homepage/home.html" class="flex items-center gap-2.5 shrink-0" aria-label="Ubuntufy home">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-fixed">
+              <span class="material-symbols-outlined text-h2" aria-hidden="true">diversity_3</span>
+            </span>
+            <span class="font-h1 text-h1-mobile font-bold text-on-surface tracking-tight">ubuntufy</span>
+          </a>
 
-  <!-- HEADER -->
-  <h1 class="text-3xl md:text-4xl font-bold text-primary mb-3">
-    Choose Your Portal
-  </h1>
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-2">
+            <!-- Features Dropdown -->
+            <div class="relative">
+              <button type="button" data-dropdown-toggle="nav-features-menu" aria-expanded="false" class="inline-flex items-center gap-1 min-h-[48px] px-3.5 py-2 rounded-full font-button text-button font-bold text-on-surface hover:bg-surface-container hover:text-primary transition-colors whitespace-nowrap">
+                <span>Features</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="nav-features-menu" hidden class="absolute left-0 mt-2 w-60 rounded-2xl border border-outline-variant bg-surface-container shadow-xl p-2 z-40">
+                <a href="homepage/home.html#features" class="block rounded-xl px-4 py-2.5 font-body-md text-body-md font-semibold text-on-surface hover:bg-surface-container-high hover:text-primary">Real-time Presence</a>
+                <a href="homepage/home.html#features" class="block rounded-xl px-4 py-2.5 font-body-md text-body-md font-semibold text-on-surface hover:bg-surface-container-high hover:text-primary">Digital Notes</a>
+                <a href="homepage/home.html#philosophy" class="block rounded-xl px-4 py-2.5 font-body-md text-body-md font-semibold text-on-surface hover:bg-surface-container-high hover:text-primary">Direct SMS Outreach</a>
+              </div>
+            </div>
 
-  <p class="text-gray-600 mb-12">
-    Select how you’re accessing Ubuntufy today
-  </p>
+            <!-- Portals Dropdown -->
+            <div class="relative">
+              <button type="button" data-dropdown-toggle="nav-portals-menu" aria-expanded="false" class="inline-flex items-center gap-1 min-h-[48px] px-3.5 py-2 rounded-full font-button text-button font-bold text-primary bg-surface-container transition-colors whitespace-nowrap">
+                <span>Portals</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="nav-portals-menu" hidden class="absolute left-0 mt-2 w-56 rounded-2xl border border-outline-variant bg-surface-container shadow-xl p-2 z-40">
+                <button type="button" data-open-login="Parent Login" class="w-full text-left rounded-xl px-4 py-2.5 font-body-md text-body-md font-semibold text-on-surface hover:bg-surface-container-high hover:text-primary">Parent Login</button>
+                <button type="button" data-open-login="Teacher Login" class="w-full text-left rounded-xl px-4 py-2.5 font-body-md text-body-md font-semibold text-on-surface hover:bg-surface-container-high hover:text-primary">Teacher Login</button>
+                <button type="button" data-open-login="Admin Portal" class="w-full text-left rounded-xl px-4 py-2.5 font-body-md text-body-md font-semibold text-on-surface hover:bg-surface-container-high hover:text-primary">Admin Portal</button>
+              </div>
+            </div>
 
-  <!-- PORTAL CARDS -->
-  <div class="grid md:grid-cols-3 gap-6">
+            <a href="homepage/home.html#philosophy" class="inline-flex items-center min-h-[48px] px-3.5 py-2 rounded-full font-button text-button font-bold text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors whitespace-nowrap">Our Philosophy</a>
+            <a href="homepage/home.html#story" class="inline-flex items-center min-h-[48px] px-3.5 py-2 rounded-full font-button text-button font-bold text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors whitespace-nowrap">Our Story</a>
+            <a href="homepage/home.html#contact" class="inline-flex items-center min-h-[48px] px-3.5 py-2 rounded-full font-button text-button font-bold text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors whitespace-nowrap">Contact</a>
+          </nav>
+        </div>
 
-    <!-- PARENT -->
-    <button onclick="goToOTP('parent')" class="bg-white rounded-2xl shadow p-8 hover:scale-105 transition border hover:border-gold text-left">
+        <!-- Right Cluster: Language Selector, Log in, Sign up -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="relative hidden sm:block">
+            <button id="lang-menu-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu-list" class="inline-flex items-center justify-center gap-1.5 min-h-[48px] rounded-full px-3.5 py-2 font-button text-button font-bold text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">language</span>
+              <span id="current-lang-label">English</span>
+              <span class="material-symbols-outlined text-body-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <ul id="lang-menu-list" role="listbox" hidden class="absolute right-0 mt-2 w-44 rounded-2xl border border-outline-variant bg-surface-container shadow-xl py-2 z-40">
+              <li><button type="button" role="option" data-lang-option="English" class="w-full text-left px-4 py-2.5 font-body-md text-body-md text-primary font-bold hover:bg-surface-container-high">English</button></li>
+              <li><button type="button" role="option" data-lang-option="isiZulu" class="w-full text-left px-4 py-2.5 font-body-md text-body-md text-on-surface hover:bg-surface-container-high">isiZulu</button></li>
+              <li><button type="button" role="option" data-lang-option="isiXhosa" class="w-full text-left px-4 py-2.5 font-body-md text-body-md text-on-surface hover:bg-surface-container-high">isiXhosa</button></li>
+              <li><button type="button" role="option" data-lang-option="Sesotho" class="w-full text-left px-4 py-2.5 font-body-md text-body-md text-on-surface hover:bg-surface-container-high">Sesotho</button></li>
+              <li><button type="button" role="option" data-lang-option="Afrikaans" class="w-full text-left px-4 py-2.5 font-body-md text-body-md text-on-surface hover:bg-surface-container-high">Afrikaans</button></li>
+            </ul>
+          </div>
 
-      <div class="text-4xl mb-4">👨‍👩‍👧</div>
+          <button type="button" data-open-login="Parent Login" class="inline-flex items-center justify-center min-h-[48px] rounded-full px-4 py-2 font-button text-button font-bold text-primary hover:bg-surface-container transition-colors whitespace-nowrap">
+            Log in
+          </button>
 
-      <h2 class="text-xl font-bold text-primary mb-2">
-        Parent Portal
-      </h2>
+          <button type="button" data-open-signup class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-secondary-container text-on-secondary-fixed px-5 py-2.5 font-button text-button font-bold hover:bg-secondary-fixed-dim transition-colors whitespace-nowrap">
+            Sign up
+          </button>
+        </div>
+      </div>
 
-      <p class="text-gray-600 text-sm">
-        View attendance, marks, and school updates.
-      </p>
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-low px-6 py-4 flex flex-col gap-2">
+        <a href="homepage/home.html" class="mobile-nav-link min-h-[48px] flex items-center px-3 rounded-xl font-button text-button font-bold text-on-surface hover:bg-surface-container">Back to Home</a>
+        <a href="homepage/home.html#features" class="mobile-nav-link min-h-[48px] flex items-center px-3 rounded-xl font-button text-button font-bold text-on-surface hover:bg-surface-container">Features</a>
+        <a href="homepage/home.html#philosophy" class="mobile-nav-link min-h-[48px] flex items-center px-3 rounded-xl font-button text-button font-bold text-on-surface hover:bg-surface-container">Our Philosophy</a>
+        <a href="homepage/home.html#story" class="mobile-nav-link min-h-[48px] flex items-center px-3 rounded-xl font-button text-button font-bold text-on-surface hover:bg-surface-container">Our Story</a>
+        <a href="homepage/home.html#contact" class="mobile-nav-link min-h-[48px] flex items-center px-3 rounded-xl font-button text-button font-bold text-on-surface hover:bg-surface-container">Contact</a>
+      </div>
+    </header>
 
-    </button>
+    <!-- Main Portal Selection Content -->
+    <main class="flex-1 flex flex-col justify-center py-14 px-6">
+      <div class="max-w-7xl w-full mx-auto">
 
-    <!-- TEACHER -->
-    <button onclick="goToOTP('teacher')" class="bg-white rounded-2xl shadow p-8 hover:scale-105 transition border hover:border-gold text-left">
+        <!-- Top Back Link + Centered Heading -->
+        <div class="mb-8 flex items-center justify-between">
+          <a href="homepage/home.html" class="inline-flex items-center gap-2 min-h-[48px] px-4 py-2 rounded-full border border-outline-variant bg-surface-container/70 text-primary font-button text-button font-bold hover:bg-surface-container hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            <span>Back to home</span>
+          </a>
+          <span class="hidden sm:inline-flex items-center gap-2 rounded-full bg-tertiary-container border border-tertiary-fixed/30 px-4 py-2 font-label-caps text-label-caps uppercase text-tertiary-fixed font-bold">
+            <span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
+            Secure connection
+          </span>
+        </div>
 
-      <div class="text-4xl mb-4">🍎</div>
+        <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center gap-4">
+          <span class="inline-flex items-center gap-2 rounded-full bg-secondary-container px-4 py-1.5 font-label-caps text-label-caps uppercase text-on-secondary-fixed font-bold">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span>Secure sign in</span>
+          </span>
+          <h1 class="font-h1 text-display-lg-mobile md:text-display-lg font-bold text-on-surface tracking-tight">
+            Choose your portal
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+            Select how you’re accessing Ubuntufy today. <span class="text-on-surface font-semibold">We’ll guide you</span> to a quick, secure sign-in.
+          </p>
+        </div>
 
-      <h2 class="text-xl font-bold text-primary mb-2">
-        Teacher Portal
-      </h2>
+        <!-- 3 Portal Selection Cards (Ubuntu Ethos Dark Mode Surface Tokens) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
 
-      <p class="text-gray-600 text-sm">
-        Manage classes, attendance, and student notes.
-      </p>
+          <!-- Parent Portal -->
+          <button type="button" onclick="goToOTP(&#39;parent&#39;)" class="portal-card group rounded-2xl bg-surface-container border border-outline-variant p-8 text-left shadow-xl hover:border-primary hover:bg-surface-container-high flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary text-on-primary shadow-sm">
+                  <span class="material-symbols-outlined text-h1" aria-hidden="true">family_restroom</span>
+                </span>
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant text-primary group-hover:bg-secondary-container group-hover:text-on-secondary-fixed group-hover:border-secondary-container transition-colors">
+                  <span class="material-symbols-outlined text-h2" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+              <h2 class="mt-8 font-h1 text-h1-mobile font-bold text-on-surface">Parent Portal</h2>
+              <p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+                View attendance, marks, and school updates for your child.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-primary font-bold">
+              <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+              <span>For parents &amp; guardians</span>
+            </div>
+          </button>
 
-    </button>
+          <!-- Teacher Portal -->
+          <button type="button" onclick="goToOTP(&#39;teacher&#39;)" class="portal-card group rounded-2xl bg-surface-container border border-outline-variant p-8 text-left shadow-xl hover:border-secondary-container hover:bg-surface-container-high flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-secondary-container text-on-secondary-fixed shadow-sm">
+                  <span class="material-symbols-outlined text-h1" aria-hidden="true">school</span>
+                </span>
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant text-secondary group-hover:bg-secondary-container group-hover:text-on-secondary-fixed group-hover:border-secondary-container transition-colors">
+                  <span class="material-symbols-outlined text-h2" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+              <h2 class="mt-8 font-h1 text-h1-mobile font-bold text-on-surface">Teacher Portal</h2>
+              <p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+                Manage classes, take attendance, and share student notes.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-secondary font-bold">
+              <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+              <span>For teachers &amp; staff</span>
+            </div>
+          </button>
 
-    <!-- ADMIN -->
-    <button onclick="goToOTP('admin')" class="bg-white rounded-2xl shadow p-8 hover:scale-105 transition border hover:border-gold text-left">
+          <!-- Admin Portal -->
+          <button type="button" onclick="goToOTP(&#39;admin&#39;)" class="portal-card group rounded-2xl bg-surface-container border border-outline-variant p-8 text-left shadow-xl hover:border-tertiary-fixed hover:bg-surface-container-high flex flex-col justify-between gap-8">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-tertiary-fixed text-on-tertiary-fixed shadow-sm">
+                  <span class="material-symbols-outlined text-h1" aria-hidden="true">admin_panel_settings</span>
+                </span>
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant text-tertiary-fixed group-hover:bg-secondary-container group-hover:text-on-secondary-fixed group-hover:border-secondary-container transition-colors">
+                  <span class="material-symbols-outlined text-h2" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+              <h2 class="mt-8 font-h1 text-h1-mobile font-bold text-on-surface">Admin Portal</h2>
+              <p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+                Manage school data, users, and reports in one place.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-tertiary-fixed font-bold">
+              <span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
+              <span>For school administrators</span>
+            </div>
+          </button>
 
-      <div class="text-4xl mb-4">🏫</div>
+        </div>
 
-      <h2 class="text-xl font-bold text-primary mb-2">
-        Admin Portal
-      </h2>
+        <!-- Helper Guidance Banner -->
+        <div class="mt-10 max-w-2xl mx-auto rounded-2xl bg-surface-container-low border border-outline-variant px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Not sure which one? <span class="text-on-surface font-semibold">Ask your school office</span> for the right portal.
+          </p>
+          <button type="button" data-open-login="Parent Login" class="inline-flex items-center gap-1.5 min-h-[48px] px-4 py-2 rounded-full text-primary font-button text-button font-bold hover:bg-surface-container transition-colors whitespace-nowrap">
+            <span>Need help?</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">help</span>
+          </button>
+        </div>
 
-      <p class="text-gray-600 text-sm">
-        Manage school data, users, and reports.
-      </p>
+      </div>
+    </main>
 
-    </button>
+    <!-- Footer (matching UbuntufyHomeDark) -->
+    <footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body-md text-body-md text-on-surface-variant">
+        <p>© 2026 ubuntufy. Built on the philosophy of Ubuntu.</p>
+        <div class="flex items-center gap-5">
+          <span class="inline-flex items-center gap-2 text-tertiary-fixed font-semibold">
+            <span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
+            Secure connection
+          </span>
+          <a href="homepage/home.html" class="hover:text-on-surface transition-colors">Home</a>
+        </div>
+      </div>
+    </footer>
 
   </div>
 
-</div>
+  <!-- Working Login Modal -->
+  <div id="login-modal" hidden class="fixed inset-0 z-50 bg-surface-container-lowest/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-8 shadow-xl flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-h2" aria-hidden="true">lock</span>
+          </span>
+          <h2 id="login-modal-title" class="font-h2 text-h2 font-bold text-on-surface">Parent Login</h2>
+        </div>
+        <button type="button" data-close-modal="login-modal" aria-label="Close login modal" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">close</span>
+        </button>
+      </div>
 
-<script>
-function goToOTP(role) {
-  // store selected role locally (MVP state management)
-  localStorage.setItem("ubuntufy_role", role);
+      <form id="login-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="font-label-caps text-label-caps uppercase text-primary font-bold">Email or School ID</span>
+          <input type="text" required placeholder="e.g. parent@school.co.za" class="min-h-[48px] rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label-caps text-label-caps uppercase text-primary font-bold">Password</span>
+          <input type="password" required placeholder="Enter your password" class="min-h-[48px] rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <button type="submit" class="mt-2 min-h-[48px] inline-flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-fixed px-6 py-3 font-button text-button font-bold hover:bg-secondary-fixed-dim transition-colors">
+          Sign in to Portal
+        </button>
+      </form>
+      <p id="login-feedback" hidden class="rounded-xl bg-primary text-on-primary px-4 py-3 font-body-md text-body-md font-semibold"></p>
+    </div>
+  </div>
 
-  // go to OTP page
-  window.location.href = "phonenumberform.html";
-}
-</script>
+  <!-- Working Sign Up Modal -->
+  <div id="signup-modal" hidden class="fixed inset-0 z-50 bg-surface-container-lowest/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="signup-modal-title">
+    <div class="w-full max-w-md rounded-2xl bg-surface-container border border-outline-variant p-8 shadow-xl flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed">
+            <span class="material-symbols-outlined text-h2" aria-hidden="true">person_add</span>
+          </span>
+          <h2 id="signup-modal-title" class="font-h2 text-h2 font-bold text-on-surface">Create an Account</h2>
+        </div>
+        <button type="button" data-close-modal="signup-modal" aria-label="Close sign up modal" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">close</span>
+        </button>
+      </div>
 
-</body>
-</html>
+      <form id="signup-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1">
+          <span class="font-label-caps text-label-caps uppercase text-primary font-bold">Full Name</span>
+          <input type="text" required placeholder="e.g. Nomsa Dlamini" class="min-h-[48px] rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label-caps text-label-caps uppercase text-primary font-bold">Email or Mobile Number</span>
+          <input type="text" required placeholder="e.g. nomsa@family.co.za" class="min-h-[48px] rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label-caps text-label-caps uppercase text-primary font-bold">Role</span>
+          <select class="min-h-[48px] rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Parent / Guardian">Parent / Guardian</option>
+            <option value="Educator / Teacher">Educator / Teacher</option>
+            <option value="School Administrator">School Administrator</option>
+          </select>
+        </label>
+        <button type="submit" class="mt-2 min-h-[48px] inline-flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-fixed px-6 py-3 font-button text-button font-bold hover:bg-secondary-fixed-dim transition-colors">
+          Sign up
+        </button>
+      </form>
+      <p id="signup-feedback" hidden class="rounded-xl bg-primary text-on-primary px-4 py-3 font-body-md text-body-md font-semibold"></p>
+    </div>
+  </div>
+
+  <script>
+    function goToOTP(role) {
+      localStorage.setItem("ubuntufy_role", role);
+      window.location.href = "phonenumberform.html";
+    }
+
+    (function () {
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-dropdown-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var targetId = btn.getAttribute('data-dropdown-toggle');
+          var targetMenu = document.getElementById(targetId);
+          document.querySelectorAll('[id^="nav-"][id$="-menu"]').forEach(function (m) {
+            if (m.id !== targetId) m.setAttribute('hidden', '');
+          });
+          if (targetMenu) {
+            var isHidden = targetMenu.hasAttribute('hidden');
+            if (isHidden) {
+              targetMenu.removeAttribute('hidden');
+              btn.setAttribute('aria-expanded', 'true');
+            } else {
+              targetMenu.setAttribute('hidden', '');
+              btn.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+      });
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.removeAttribute('hidden');
+      }
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.querySelectorAll('[data-open-login]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var role = btn.getAttribute('data-open-login');
+          var title = document.getElementById('login-modal-title');
+          var feedback = document.getElementById('login-feedback');
+          if (title) title.textContent = role;
+          if (feedback) feedback.setAttribute('hidden', '');
+          openModal('login-modal');
+        });
+      });
+
+      document.querySelectorAll('[data-open-signup]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var feedback = document.getElementById('signup-feedback');
+          if (feedback) feedback.setAttribute('hidden', '');
+          openModal('signup-modal');
+        });
+      });
+
+      var loginForm = document.getElementById('login-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var title = document.getElementById('login-modal-title');
+          var feedback = document.getElementById('login-feedback');
+          if (feedback) {
+            feedback.textContent = 'Signed in to ' + (title ? title.textContent : 'Portal') + ' (demo session active).';
+            feedback.removeAttribute('hidden');
+          }
+        });
+      }
+
+      var signupForm = document.getElementById('signup-form');
+      if (signupForm) {
+        signupForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var feedback = document.getElementById('signup-feedback');
+          if (feedback) {
+            feedback.textContent = 'Account created! Welcome to the Ubuntufy community.';
+            feedback.removeAttribute('hidden');
+          }
+        });
+      }
+
+      var langBtn = document.getElementById('lang-menu-btn');
+      var langList = document.getElementById('lang-menu-list');
+      var langLabel = document.getElementById('current-lang-label');
+      if (langBtn && langList && langLabel) {
+        langBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = langList.hasAttribute('hidden');
+          if (isHidden) {
+            langList.removeAttribute('hidden');
+            langBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            langList.setAttribute('hidden', '');
+            langBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.querySelectorAll('[data-lang-option]').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            langLabel.textContent = opt.getAttribute('data-lang-option');
+            langList.setAttribute('hidden', '');
+            langBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.addEventListener('click', function () {
+        if (langList && !langList.hasAttribute('hidden')) {
+          langList.setAttribute('hidden', '');
+          if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+        }
+        document.querySelectorAll('[id^="nav-"][id$="-menu"]').forEach(function (m) {
+          m.setAttribute('hidden', '');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

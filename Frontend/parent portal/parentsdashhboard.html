@@ -1,289 +1,446 @@
-<!DOCTYPE html><html class="light" lang="en"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Parent Dashboard: Holistic Overview</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-  </style>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ubuntufy — Parent Holistic Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
       theme: {
         extend: {
-          "colors": {
-                  "primary-fixed-dim": "#adc8f5",
-                  "primary": "#022448",
-                  "on-error": "#ffffff",
-                  "inverse-primary": "#adc8f5",
-                  "outline": "#74777f",
-                  "on-primary": "#ffffff",
-                  "on-tertiary-fixed": "#002109",
-                  "on-tertiary-container": "#38b95d",
-                  "secondary": "#855300",
-                  "tertiary-container": "#004319",
-                  "surface-variant": "#e3e2e6",
-                  "on-surface-variant": "#43474e",
-                  "outline-variant": "#c4c6cf",
-                  "on-background": "#1a1c1e",
-                  "on-secondary-container": "#684000",
-                  "on-tertiary": "#ffffff",
-                  "inverse-surface": "#2f3033",
-                  "surface-dim": "#dad9dd",
-                  "surface-tint": "#455f87",
-                  "on-primary-fixed": "#001c3b",
-                  "surface-container-low": "#f4f3f7",
-                  "inverse-on-surface": "#f1f0f4",
-                  "on-tertiary-fixed-variant": "#005320",
-                  "background": "#faf9fc",
-                  "surface-container": "#eeedf1",
-                  "tertiary": "#002a0d",
-                  "on-primary-container": "#8aa4cf",
-                  "error-container": "#ffdad6",
-                  "surface-container-lowest": "#ffffff",
-                  "surface-container-high": "#e9e7eb",
-                  "on-error-container": "#93000a",
-                  "surface": "#faf9fc",
-                  "error": "#ba1a1a",
-                  "on-secondary-fixed-variant": "#653e00",
-                  "secondary-fixed": "#ffddb8",
-                  "on-secondary-fixed": "#2a1700",
-                  "on-surface": "#1a1c1e",
-                  "surface-container-highest": "#e3e2e6",
-                  "tertiary-fixed-dim": "#62df7d",
-                  "secondary-container": "#fea619",
-                  "secondary-fixed-dim": "#ffb95f",
-                  "primary-fixed": "#d5e3ff",
-                  "surface-bright": "#faf9fc",
-                  "on-primary-fixed-variant": "#2d486d",
-                  "tertiary-fixed": "#7ffc97",
-                  "primary-container": "#1e3a5f",
-                  "on-secondary": "#ffffff"
+          colors: {
+            'surface': '#001c3b',
+            'surface-dim': '#022448',
+            'surface-bright': '#1e3a5f',
+            'surface-container-lowest': '#00152d',
+            'surface-container-low': '#022448',
+            'surface-container': '#1e3a5f',
+            'surface-container-high': '#2d486d',
+            'surface-container-highest': '#455f87',
+            'on-surface': '#f1f0f4',
+            'on-surface-variant': '#c4c6cf',
+            'inverse-surface': '#faf9fc',
+            'inverse-on-surface': '#1a1c1e',
+            'outline': '#8aa4cf',
+            'outline-variant': '#2d486d',
+            'surface-tint': '#adc8f5',
+            'primary': '#adc8f5',
+            'on-primary': '#001c3b',
+            'primary-container': '#1e3a5f',
+            'on-primary-container': '#d5e3ff',
+            'inverse-primary': '#022448',
+            'secondary': '#ffb95f',
+            'on-secondary': '#2a1700',
+            'secondary-container': '#fea619',
+            'on-secondary-container': '#2a1700',
+            'tertiary': '#7ffc97',
+            'on-tertiary': '#002109',
+            'tertiary-container': '#004319',
+            'on-tertiary-container': '#7ffc97',
+            'error': '#ffdad6',
+            'on-error': '#93000a',
+            'error-container': '#93000a',
+            'on-error-container': '#ffdad6',
+            'primary-fixed': '#d5e3ff',
+            'primary-fixed-dim': '#adc8f5',
+            'on-primary-fixed': '#001c3b',
+            'on-primary-fixed-variant': '#2d486d',
+            'secondary-fixed': '#ffddb8',
+            'secondary-fixed-dim': '#ffb95f',
+            'on-secondary-fixed': '#2a1700',
+            'on-secondary-fixed-variant': '#653e00',
+            'tertiary-fixed': '#7ffc97',
+            'tertiary-fixed-dim': '#62df7d',
+            'on-tertiary-fixed': '#002109',
+            'on-tertiary-fixed-variant': '#005320',
+            'background': '#001c3b',
+            'on-background': '#f1f0f4',
+            'surface-variant': '#1e3a5f',
           },
-          "borderRadius": {
-                  "DEFAULT": "0.25rem",
-                  "lg": "0.5rem",
-                  "xl": "0.75rem",
-                  "full": "9999px"
+          borderRadius: {
+            'sm': '0.25rem',
+            'DEFAULT': '0.5rem',
+            'md': '0.75rem',
+            'lg': '1rem',
+            'xl': '1.5rem',
+            '2xl': '2rem',
+            'full': '9999px',
           },
-          "spacing": {
-                  "gutter-mobile": "12px",
-                  "md": "16px",
-                  "lg": "24px",
-                  "xs": "4px",
-                  "margin-mobile": "16px",
-                  "sm": "8px",
-                  "base": "8px",
-                  "tap-target-min": "48px",
-                  "xl": "32px"
+          fontFamily: {
+            'h1': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'h1-mobile': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'h2': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'body-lg': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'body-md': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'label-caps': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
+            'button': ['"Atkinson Hyperlegible Next"', 'sans-serif'],
           },
-          "fontFamily": {
-                  "button": ["Atkinson Hyperlegible Next"],
-                  "h1-mobile": ["Atkinson Hyperlegible Next"],
-                  "label-caps": ["Atkinson Hyperlegible Next"],
-                  "h2": ["Atkinson Hyperlegible Next"],
-                  "body-lg": ["Atkinson Hyperlegible Next"],
-                  "h1": ["Atkinson Hyperlegible Next"],
-                  "body-md": ["Atkinson Hyperlegible Next"]
+          fontSize: {
+            'h1': ['30px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '700' }],
+            'h1-mobile': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+            'h2': ['22px', { lineHeight: '30px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'label-caps': ['12px', { lineHeight: '16px', letterSpacing: '0.05em', fontWeight: '700' }],
+            'button': ['16px', { lineHeight: '20px', fontWeight: '600' }],
           },
-          "fontSize": {
-                  "button": ["16px", {"lineHeight": "20px", "fontWeight": "600"}],
-                  "h1-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
-                  "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
-                  "h2": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
-                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
-                  "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
-                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
-          }
         },
       },
-    }
+    };
   </script>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+    .ubuntu-hero-gradient-dark {
+      background: linear-gradient(135deg, #001c3b 0%, #022448 52%, #1e3a5f 100%);
     }
   </style>
-  <style data-stitch-cursor=""></style><style data-stitch-scroll-lock=""></style></head>
-<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
-<!-- TopAppBar -->
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col ubuntu-hero-gradient-dark" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<!-- Main Content Canvas -->
-<main class="flex-grow container mx-auto px-margin-mobile max-w-5xl mb-24 pt-xl pb-lg">
-<header class="mb-lg">
-<h2 class="font-h1 text-primary mb-xs">Parent Dashboard: Holistic Overview</h2>
-<p class="text-on-surface-variant font-body-md">Monitoring Thabo's academic journey and well-being.</p>
-</header>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
-<!-- 1. Student Summary Card & 2. Performance Indicator -->
-<section class="md:col-span-8 space-y-lg">
-<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-sm flex flex-col sm:flex-row gap-lg items-center">
-<div class="w-32 h-32 rounded-xl overflow-hidden shadow-md flex-shrink-0">
-<img alt="Student Photo" class="w-full h-full object-cover" data-alt="A cheerful portrait of a South African school student in a crisp white school uniform. The child is smiling brightly, standing outdoors with blurred greenery and sunlight in the background. The image is clear, high-resolution, and conveys a sense of optimism and educational focus in a warm, humanist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAmmJInxCKpY6uvZNT-063HGqJM2G_fez5pHxBqFXYmjGcM-1uTfWg_s4wixErVIKHsXDMYPI6XAClN832SUle8xyoBSO_D3mS96xqzi4Vzp3Sip_c1So3eLBOB0bYIO5J6mcgdLWsjkGThxo3Az39Lp7hqTIiHtLrh9KWZhbiGELz8b34pknkGA9H4CohJnfoOGOGXQy44x5vkP1ok3A67ZsCIeGgVqgeHI0-hZGTNnB2opgSoRL8z-c-iuBpL8uDN7MEMExa7RA">
-</div>
-<div class="flex-grow text-center sm:text-left">
-<h3 class="font-h1 text-primary">Thabo Mokoena</h3>
-<p class="text-secondary font-bold text-body-lg mb-md">Grade 10-C • Westville High</p>
-<!-- Performance Indicator -->
-<div class="space-y-sm">
-<div class="flex justify-between items-center">
-<span class="font-label-caps text-on-surface-variant uppercase">Overall Performance</span>
-<span class="text-primary font-bold">84%</span>
-</div>
-<div class="w-full bg-surface-container h-3 rounded-full overflow-hidden">
-<div class="bg-secondary-container h-full rounded-full" style="width: 84%"></div>
-</div>
-<p class="text-on-tertiary-container font-button text-xs flex items-center gap-xs">
-<span class="material-symbols-outlined text-[16px]">trending_up</span> Consistent growth this term
-              </p>
-</div>
-</div>
-</div>
-<!-- 5. Teacher Notes Feed -->
-<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-sm">
-<div class="flex items-center justify-between mb-md">
-<h3 class="font-h2 text-primary">Teacher Notes</h3>
-<span class="material-symbols-outlined text-outline">history</span>
-</div>
-<div class="bg-surface-container-low p-md rounded-lg border-l-4 border-secondary">
-<div class="flex gap-md">
-<div class="flex-shrink-0">
-<span class="material-symbols-outlined text-secondary">forum</span>
-</div>
-<div>
-<p class="font-body-md text-on-surface mb-sm">"Thabo has shown exceptional leadership during the Science group project. His grasp of complex biological concepts is improving weekly."</p>
-<div class="flex justify-between items-center">
-<span class="font-label-caps text-on-surface-variant">— Mr. Dlamini, Biology</span>
-<span class="text-xs text-outline">2 hours ago</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Sidebar Sections -->
-<aside class="md:col-span-4 space-y-lg">
-<!-- 3. Attendance Rate -->
-<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-sm text-center">
-<h3 class="font-label-caps text-on-surface-variant mb-md uppercase">Attendance Rate</h3>
-<div class="relative inline-flex items-center justify-center mb-md">
-<svg class="w-32 h-32 transform -rotate-90">
-<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-width="8"></circle>
-<circle class="text-primary" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-dasharray="351.85" stroke-dashoffset="17.59" stroke-width="8"></circle>
-</svg>
-<span class="absolute text-h1 font-bold text-primary">95%</span>
-</div>
-<div class="flex justify-around text-xs font-button">
-<div class="flex flex-col">
-<span class="text-on-surface-variant">Present</span>
-<span class="text-primary font-bold">172 days</span>
-</div>
-<div class="w-[1px] bg-outline-variant h-8"></div>
-<div class="flex flex-col">
-<span class="text-on-surface-variant">Absent</span>
-<span class="text-error font-bold">8 days</span>
-</div>
-</div>
-</div>
-<!-- 4. Recent Marks -->
-<div class="bg-surface-container-lowest rounded-xl p-lg border border-outline-variant shadow-sm">
-<h3 class="font-h2 text-primary mb-md">Recent Marks</h3>
-<div class="space-y-md">
-<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded-lg cursor-pointer">
-<div class="flex items-center gap-md">
-<div class="w-10 h-10 rounded bg-primary-fixed-dim flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">calculate</span>
-</div>
-<div>
-<p class="font-button text-sm">Mathematics</p>
-<p class="text-xs text-outline">Calculus Quiz</p>
-</div>
-</div>
-<span class="bg-tertiary-container text-on-tertiary-container px-sm py-1 rounded font-bold">88%</span>
-</div>
-<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded-lg cursor-pointer">
-<div class="flex items-center gap-md">
-<div class="w-10 h-10 rounded bg-primary-fixed-dim flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">history_edu</span>
-</div>
-<div>
-<p class="font-button text-sm">English HL</p>
-<p class="text-xs text-outline">Essay Review</p>
-</div>
-</div>
-<span class="bg-tertiary-container text-on-tertiary-container px-sm py-1 rounded font-bold">75%</span>
-</div>
-<div class="flex items-center justify-between p-sm hover:bg-surface-container transition-colors rounded-lg cursor-pointer">
-<div class="flex items-center gap-md">
-<div class="w-10 h-10 rounded bg-primary-fixed-dim flex items-center justify-center text-primary">
-<span class="material-symbols-outlined">biotech</span>
-</div>
-<div>
-<p class="font-button text-sm">Physical Science</p>
-<p class="text-xs text-outline">Lab Practical</p>
-</div>
-</div>
-<span class="bg-secondary-container text-on-secondary-container px-sm py-1 rounded font-bold">92%</span>
-</div>
-</div>
-<button class="w-full mt-lg py-sm border-2 border-primary text-primary font-button rounded-lg hover:bg-primary hover:text-on-primary transition-all active:scale-95">View All Grades</button>
-</div>
-<!-- 6. School Announcements -->
-<div class="bg-primary-container text-on-primary-container rounded-xl p-lg shadow-md">
-<div class="flex items-center gap-sm mb-md">
-<span class="material-symbols-outlined">campaign</span>
-<h3 class="font-h2">Announcements</h3>
-</div>
-<div class="space-y-md">
-<div>
-<p class="font-bold text-sm">Parent-Teacher Conference</p>
-<p class="text-xs text-on-primary-container/80 mb-sm">Scheduled for Friday, 24th Oct.</p>
-<a class="text-sm underline font-button hover:text-secondary-fixed transition-colors" href="#">Book your slot →</a>
-</div>
-</div>
-</div>
-</aside>
-</div>
-</main>
-<!-- Footer -->
-<footer class="w-full py-xl mt-auto border-t border-outline-variant bg-surface-container-lowest">
-<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-lg max-w-7xl mx-auto gap-md">
-<div class="flex flex-col items-center md:items-start gap-xs">
-<h2 class="font-h2 text-primary">ubuntufy</h2>
-<p class="font-body-md text-on-surface-variant text-center md:text-left">© 2024 ubuntufy. Supporting South African Schools.</p>
-</div>
-<nav class="flex flex-wrap justify-center gap-lg">
-<a class="text-on-surface-variant font-body-md hover:text-secondary transition-colors inline-block cursor-pointer" href="#">Support</a>
-<a class="text-on-surface-variant font-body-md hover:text-secondary transition-colors inline-block cursor-pointer" href="#">Privacy Policy</a>
-<a class="text-on-surface-variant font-body-md hover:text-secondary transition-colors inline-block cursor-pointer" href="#">Terms of Service</a>
-<a class="text-on-surface-variant font-body-md hover:text-secondary transition-colors inline-block cursor-pointer" href="#">Contact Us</a>
-</nav>
-</div>
-</footer>
-<!-- BottomNavBar (Mobile Only) -->
-<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 pb-safe bg-surface-container dark:bg-surface-container-high border-t border-outline-variant shadow-lg md:hidden z-50 rounded-t-xl">
-<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
-<span class="material-symbols-outlined">dashboard</span>
-<span class="font-label-caps text-label-caps">Dashboard</span>
-</a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 active:scale-90 duration-200 hover:bg-surface-variant transition-all" href="#">
-<span class="material-symbols-outlined">grade</span>
-<span class="font-label-caps text-label-caps">Marks</span>
-</a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 active:scale-90 duration-200 hover:bg-surface-variant transition-all" href="#">
-<span class="material-symbols-outlined">fact_check</span>
-<span class="font-label-caps text-label-caps">Attendance</span>
-</a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 active:scale-90 duration-200 hover:bg-surface-variant transition-all" href="#">
-<span class="material-symbols-outlined">campaign</span>
-<span class="font-label-caps text-label-caps">Announcements</span>
-</a>
-</nav>
+    <!-- TopAppBar -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="../homepage/home.html" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-container font-bold text-lg flex items-center justify-center">U</span>
+            <span class="text-xl font-bold tracking-tight text-on-surface">ubuntufy</span>
+          </a>
+          <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-secondary-container/15 text-secondary border border-secondary-container/35">
+            Parent Portal
+          </span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-2" aria-label="Primary navigation">
+          <a href="#overview" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-secondary-container text-on-secondary-container">Overview</a>
+          <a href="#marks" class="px-4 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">Marks</a>
+          <a href="#attendance" class="px-4 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">Attendance</a>
+          <a href="#announcements" class="px-4 py-1.5 rounded-full text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">Announcements</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="showToast(&#39;All 2 notifications are up to date.&#39;)" class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-primary-fixed hover:bg-surface-container transition-colors flex items-center justify-center relative" aria-label="Notifications">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-secondary-container absolute top-1.5 right-1.5"></span>
+          </button>
+          <div class="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+            <span class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container font-bold text-xs flex items-center justify-center">TM</span>
+            <span class="text-sm font-semibold text-on-surface">Parent</span>
+          </div>
+          <a href="../portalselection.html" class="px-3.5 py-1.5 rounded-full text-sm font-semibold border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+            Sign Out
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <main id="overview" class="flex-grow container mx-auto px-4 sm:px-6 max-w-6xl mb-24 md:mb-12 pt-8 pb-6">
+      <header class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-primary border border-outline-variant text-xs font-bold uppercase tracking-wider mb-3">
+            Term 4 • 2026
+          </span>
+          <h1 class="font-h1-mobile sm:font-h1 text-on-surface mb-1">Parent Dashboard: Holistic Overview</h1>
+          <p class="text-on-surface-variant font-body-md">Monitoring Thabo&#39;s academic journey and well-being.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-tertiary-container text-tertiary border border-tertiary/30 text-xs font-bold">
+          <span class="material-symbols-outlined text-[16px]">check_circle</span>
+          Active Learner
+        </span>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- 1. Student Summary Card & 2. Performance Indicator + 5. Teacher Notes -->
+        <section class="md:col-span-8 space-y-6">
+          <div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant flex flex-col sm:flex-row gap-6 items-center">
+            <div class="w-32 h-32 rounded-2xl overflow-hidden border border-outline-variant flex-shrink-0 bg-surface-container-lowest">
+              <img alt="Thabo Mokoena" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida/ALJJyrBxXuVVoUlNkNBCrpEWYnfmMbtDkHTaCg8Vk9GHyiQQEkOU8TGdDiTrl5icQboy6cmH9yFi7OKyheD3ZFBMPKS78QfQ-CEAhhGQsgzdlGaZnJzahPM2jpNh-JVq5JOAtmS_OYflvzB-gDRzloupITSB2zuPN2OJ8o3dqZG13O_nSCinkiiwI1OCjvyniH2gBmveYnUdpgX-rEtMQAnJrodVZZtVWeEMxrs81uOD67B2kLEAegk4k6h2ogwls0VLSg" data-stitch-original-src="a64a02d5ba1ffc01===../../images/ubuntufy_hero_students.jpg">
+            </div>
+            <div class="flex-grow w-full text-center sm:text-left">
+              <h2 class="font-h1-mobile sm:font-h1 text-on-surface">Thabo Mokoena</h2>
+              <p class="text-secondary font-bold text-body-lg mb-4">Grade 10-C • Westville High</p>
+              <!-- Performance Indicator -->
+              <div class="space-y-2.5">
+                <div class="flex justify-between items-center">
+                  <span class="font-label-caps text-on-surface-variant uppercase">Overall Performance</span>
+                  <span class="text-primary font-bold text-lg">84%</span>
+                </div>
+                <div class="w-full bg-surface-container-lowest border border-outline-variant h-3 rounded-full overflow-hidden">
+                  <div class="bg-secondary-container h-full rounded-full" style="width: 84%"></div>
+                </div>
+                <p class="text-tertiary font-semibold text-sm flex items-center justify-center sm:justify-start gap-1.5 pt-0.5">
+                  <span class="material-symbols-outlined text-[18px]">trending_up</span> Consistent growth this term
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Teacher Notes Feed -->
+          <div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-h2 text-on-surface">Teacher Notes</h2>
+              <span class="material-symbols-outlined text-outline text-[22px]">history</span>
+            </div>
+            <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant border-l-4 border-l-secondary-container">
+              <div class="flex gap-3.5 items-start">
+                <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-secondary-container/15 text-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]">forum</span>
+                </div>
+                <div class="flex-grow">
+                  <p class="font-body-md text-on-surface mb-3 leading-relaxed">
+                    &#34;Thabo has shown exceptional leadership during the Science group project. His grasp of complex biological concepts is improving weekly.&#34;
+                  </p>
+                  <div class="flex flex-wrap justify-between items-center gap-2">
+                    <span class="font-label-caps text-on-surface-variant uppercase">— Mr. Dlamini, Biology</span>
+                    <span class="text-xs text-outline font-semibold">2 hours ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sidebar Sections -->
+        <aside class="md:col-span-4 space-y-6">
+          <!-- 3. Attendance Rate -->
+          <div id="attendance" class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant text-center">
+            <h2 class="font-label-caps text-on-surface-variant mb-4 uppercase">Attendance Rate</h2>
+            <div class="relative inline-flex items-center justify-center mb-4">
+              <svg class="w-32 h-32 transform -rotate-90" viewBox="0 0 128 128">
+                <circle class="text-surface-container-lowest" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-width="9"></circle>
+                <circle class="text-primary" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-dasharray="351.85" stroke-dashoffset="17.59" stroke-linecap="round" stroke-width="9"></circle>
+              </svg>
+              <span class="absolute text-h1 font-bold text-on-surface">95%</span>
+            </div>
+            <div class="flex justify-around items-center text-xs font-button pt-2 border-t border-outline-variant">
+              <div class="flex flex-col gap-0.5 pt-2">
+                <span class="text-on-surface-variant">Present</span>
+                <span class="text-tertiary font-bold text-sm">172 days</span>
+              </div>
+              <div class="w-[1px] bg-outline-variant h-8 mt-2"></div>
+              <div class="flex flex-col gap-0.5 pt-2">
+                <span class="text-on-surface-variant">Absent</span>
+                <span class="text-error font-bold text-sm">8 days</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Recent Marks -->
+          <div id="marks" class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant">
+            <h2 class="font-h2 text-on-surface mb-4">Recent Marks</h2>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/70 transition-colors rounded-xl cursor-pointer" onclick="openGradesModal()">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center border border-outline-variant">
+                    <span class="material-symbols-outlined text-[20px]">calculate</span>
+                  </div>
+                  <div>
+                    <p class="font-button text-sm text-on-surface">Mathematics</p>
+                    <p class="text-xs text-outline">Calculus Quiz</p>
+                  </div>
+                </div>
+                <span class="bg-tertiary-container text-tertiary border border-tertiary/25 px-2.5 py-1 rounded-full text-xs font-bold">88%</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/70 transition-colors rounded-xl cursor-pointer" onclick="openGradesModal()">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center border border-outline-variant">
+                    <span class="material-symbols-outlined text-[20px]">history_edu</span>
+                  </div>
+                  <div>
+                    <p class="font-button text-sm text-on-surface">English HL</p>
+                    <p class="text-xs text-outline">Essay Review</p>
+                  </div>
+                </div>
+                <span class="bg-tertiary-container text-tertiary border border-tertiary/25 px-2.5 py-1 rounded-full text-xs font-bold">75%</span>
+              </div>
+
+              <div class="flex items-center justify-between p-3 bg-surface-container-lowest hover:bg-surface-container border border-outline-variant/70 transition-colors rounded-xl cursor-pointer" onclick="openGradesModal()">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center border border-outline-variant">
+                    <span class="material-symbols-outlined text-[20px]">biotech</span>
+                  </div>
+                  <div>
+                    <p class="font-button text-sm text-on-surface">Physical Science</p>
+                    <p class="text-xs text-outline">Lab Practical</p>
+                  </div>
+                </div>
+                <span class="bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full text-xs font-bold">92%</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="openGradesModal()" class="w-full mt-5 py-2.5 border border-primary/60 text-primary font-button text-sm rounded-full hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+              View All Grades
+            </button>
+          </div>
+
+          <!-- 6. School Announcements -->
+          <div id="announcements" class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant">
+            <div class="flex items-center gap-2.5 mb-3">
+              <span class="w-9 h-9 rounded-lg bg-secondary-container/15 text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">campaign</span>
+              </span>
+              <h2 class="font-h2 text-on-surface">Announcements</h2>
+            </div>
+            <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant space-y-2">
+              <p class="font-bold text-sm text-on-surface">Parent-Teacher Conference</p>
+              <p class="text-xs text-on-surface-variant">Scheduled for Friday, 24th Oct.</p>
+              <button type="button" onclick="openBookingModal()" class="inline-flex items-center gap-1 text-sm font-button text-secondary hover:text-secondary-fixed transition-colors pt-1">
+                Book your slot →
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-8 mt-auto border-t border-outline-variant bg-surface-container-lowest hidden md:block">
+      <div class="flex flex-col md:flex-row justify-between items-center px-6 max-w-6xl mx-auto gap-4">
+        <div class="flex flex-col items-center md:items-start gap-1">
+          <span class="font-h2 text-on-surface font-bold">ubuntufy</span>
+          <p class="text-sm text-on-surface-variant text-center md:text-left">© 2026 ubuntufy. Supporting South African Schools.</p>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-6 text-sm" aria-label="Footer navigation">
+          <a class="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#overview">Support</a>
+          <a class="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#overview">Privacy Policy</a>
+          <a class="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#overview">Terms of Service</a>
+          <a class="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" href="#overview">Contact Us</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- BottomNavBar (Mobile Only) -->
+    <nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 bg-surface-container-lowest border-t border-outline-variant md:hidden z-50" aria-label="Mobile navigation">
+      <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 text-xs font-bold" href="#overview">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1 text-xs font-semibold" href="#marks">
+        <span class="material-symbols-outlined text-[20px]">grade</span>
+        <span>Marks</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1 text-xs font-semibold" href="#attendance">
+        <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        <span>Attendance</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-on-surface px-3 py-1 text-xs font-semibold" href="#announcements">
+        <span class="material-symbols-outlined text-[20px]">campaign</span>
+        <span>Notices</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- All Grades Modal -->
+  <div id="gradesModal" hidden class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-surface-container-low border border-outline-variant rounded-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-h2 text-on-surface">Term 4 Grades — Thabo Mokoena</h3>
+          <p class="text-xs text-on-surface-variant">Grade 10-C • Westville High</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;gradesModal&#39;)" class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center" aria-label="Close">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+          <div>
+            <p class="font-semibold text-sm text-on-surface">Physical Science</p>
+            <p class="text-xs text-outline">Lab Practical</p>
+          </div>
+          <span class="bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full text-xs font-bold">92%</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+          <div>
+            <p class="font-semibold text-sm text-on-surface">Mathematics</p>
+            <p class="text-xs text-outline">Calculus Quiz</p>
+          </div>
+          <span class="bg-tertiary-container text-tertiary px-2.5 py-1 rounded-full text-xs font-bold">88%</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+          <div>
+            <p class="font-semibold text-sm text-on-surface">Life Sciences (Biology)</p>
+            <p class="text-xs text-outline">Group Project</p>
+          </div>
+          <span class="bg-tertiary-container text-tertiary px-2.5 py-1 rounded-full text-xs font-bold">85%</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant">
+          <div>
+            <p class="font-semibold text-sm text-on-surface">English HL</p>
+            <p class="text-xs text-outline">Essay Review</p>
+          </div>
+          <span class="bg-tertiary-container text-tertiary px-2.5 py-1 rounded-full text-xs font-bold">75%</span>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal(&#39;gradesModal&#39;)" class="w-full py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-button text-sm hover:opacity-95 transition-opacity">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Book Slot Modal -->
+  <div id="bookingModal" hidden class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-surface-container-low border border-outline-variant rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-h2 text-on-surface">Book Conference Slot</h3>
+          <p class="text-xs text-on-surface-variant">Friday, 24th Oct • Mr. Dlamini &amp; Form Teacher</p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;bookingModal&#39;)" class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center" aria-label="Close">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="confirmSlot(&#39;14:15&#39;)" class="py-2.5 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm font-semibold text-on-surface hover:border-secondary-container hover:text-secondary transition-colors">14:15 – 14:30</button>
+        <button type="button" onclick="confirmSlot(&#39;14:45&#39;)" class="py-2.5 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm font-semibold text-on-surface hover:border-secondary-container hover:text-secondary transition-colors">14:45 – 15:00</button>
+        <button type="button" onclick="confirmSlot(&#39;15:30&#39;)" class="py-2.5 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm font-semibold text-on-surface hover:border-secondary-container hover:text-secondary transition-colors">15:30 – 15:45</button>
+        <button type="button" onclick="confirmSlot(&#39;16:00&#39;)" class="py-2.5 px-3 rounded-xl bg-surface-container-lowest border border-outline-variant text-sm font-semibold text-on-surface hover:border-secondary-container hover:text-secondary transition-colors">16:00 – 16:15</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-surface-container-lowest border border-secondary-container text-on-surface text-sm font-semibold shadow-lg"></div>
+
+  <script>
+    function openGradesModal() {
+      document.getElementById('gradesModal').hidden = false;
+    }
+    function openBookingModal() {
+      document.getElementById('bookingModal').hidden = false;
+    }
+    function closeModal(id) {
+      document.getElementById(id).hidden = true;
+    }
+    function confirmSlot(time) {
+      closeModal('bookingModal');
+      showToast('Parent-Teacher Conference slot booked for ' + time + ' on Friday, 24th Oct.');
+    }
+    var toastTimer;
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { el.hidden = true; }, 3200);
+    }
+  </script>
 
 
 </body></html>
