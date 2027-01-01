@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
+  /* Ubuntufy palette — matches Frontend/homepage/home.html */
   --color-surface: #001c3b;
   --color-surface-dim: #022448;
+  --color-surface-bright: #1e3a5f;
   --color-surface-lowest: #00152d;
   --color-surface-container-lowest: #00152d;
   --color-surface-container-low: #022448;
@@ -13,28 +15,81 @@
   --color-on-surface-variant: #c4c6cf;
   --color-outline: #8aa4cf;
   --color-outline-variant: #2d486d;
+  --color-surface-tint: #adc8f5;
   --color-inverse-surface: #faf9fc;
   --color-inverse-on-surface: #1a1c1e;
   --color-primary: #adc8f5;
   --color-on-primary: #001c3b;
   --color-primary-container: #1e3a5f;
+  --color-on-primary-container: #d5e3ff;
+  --color-inverse-primary: #022448;
   --color-primary-fixed: #d5e3ff;
+  --color-primary-fixed-dim: #adc8f5;
   --color-secondary: #ffb95f;
-  --color-secondary-container: #fea619;
   --color-on-secondary: #2a1700;
+  --color-secondary-container: #fea619;
+  --color-on-secondary-container: #2a1700;
   --color-secondary-fixed: #ffddb8;
   --color-secondary-fixed-dim: #ffb95f;
-  --color-tertiary-fixed: #7ffc97;
+  --color-on-secondary-fixed: #2a1700;
+  --color-on-secondary-fixed-variant: #653e00;
+  --color-tertiary: #7ffc97;
+  --color-on-tertiary: #002109;
   --color-tertiary-container: #004319;
+  --color-on-tertiary-container: #7ffc97;
+  --color-tertiary-fixed: #7ffc97;
+  --color-tertiary-fixed-dim: #62df7d;
   --color-on-tertiary-fixed: #002109;
-  --color-error: #ffdad6;
-  --color-error-container: #93000a;
+  --color-on-tertiary-fixed-variant: #005320;
+  --color-error: #f2cac5;
+  --color-error-container: #572531;
   --color-background: #001c3b;
   --color-on-background: #f1f0f4;
   --color-purple-soft: #d0bcff;
   --color-teal-soft: #6ff7d9;
 
+  /* Typography scale from DESIGN_REFERENCE.md */
   --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif;
+  --font-h1: "Atkinson Hyperlegible Next", sans-serif;
+  --font-h1-mobile: "Atkinson Hyperlegible Next", sans-serif;
+  --font-h2: "Atkinson Hyperlegible Next", sans-serif;
+  --font-body-lg: "Atkinson Hyperlegible Next", sans-serif;
+  --font-body-md: "Atkinson Hyperlegible Next", sans-serif;
+  --font-label-caps: "Atkinson Hyperlegible Next", sans-serif;
+  --font-button: "Atkinson Hyperlegible Next", sans-serif;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--letter-spacing: -0.015em;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-h1: 30px;
+  --text-h1--line-height: 38px;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 700;
+  --text-h1-mobile: 24px;
+  --text-h1-mobile--line-height: 32px;
+  --text-h1-mobile--font-weight: 700;
+  --text-h2: 22px;
+  --text-h2--line-height: 30px;
+  --text-h2--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-label-caps: 12px;
+  --text-label-caps--line-height: 16px;
+  --text-label-caps--letter-spacing: 0.05em;
+  --text-label-caps--font-weight: 700;
+  --text-button: 16px;
+  --text-button--line-height: 20px;
+  --text-button--font-weight: 600;
+
   --radius-sm: 0.25rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
@@ -68,6 +123,8 @@ textarea {
 }
 
 .material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-feature-settings: "liga";
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -81,6 +138,527 @@ textarea {
 
 .ubuntu-hero-gradient-dark {
   background: linear-gradient(135deg, #001c3b 0%, #022448 52%, #1e3a5f 100%);
+}
+
+/* Ambient depth for full-screen feature chapters */
+.ub-feature-canvas {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ub-feature-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(65% 60% at 12% 18%, rgba(173, 200, 245, 0.14) 0%, transparent 70%),
+    radial-gradient(55% 55% at 88% 82%, rgba(254, 166, 25, 0.12) 0%, transparent 72%),
+    linear-gradient(155deg, #00152d 0%, #022448 48%, #001c3b 100%);
+}
+
+.ub-feature-canvas-gold::before {
+  background:
+    radial-gradient(60% 60% at 82% 22%, rgba(254, 166, 25, 0.2) 0%, transparent 70%),
+    radial-gradient(50% 50% at 12% 85%, rgba(127, 252, 151, 0.12) 0%, transparent 72%),
+    linear-gradient(150deg, #00152d 0%, #022448 55%, #142f4f 100%);
+}
+
+.ub-feature-canvas-green::before {
+  background:
+    radial-gradient(58% 58% at 18% 25%, rgba(127, 252, 151, 0.16) 0%, transparent 70%),
+    radial-gradient(55% 55% at 85% 78%, rgba(173, 200, 245, 0.14) 0%, transparent 72%),
+    linear-gradient(160deg, #00152d 0%, #022448 50%, #003024 100%);
+}
+
+.ub-feature-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(173, 200, 245, 0.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, transparent, black 25%, black 75%, transparent);
+}
+
+.ub-visual-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(173, 200, 245, 0.55), rgba(45, 72, 109, 0.35) 45%, rgba(254, 166, 25, 0.55));
+  box-shadow: 0 28px 70px rgba(0, 12, 28, 0.55);
+}
+
+.ub-visual-frame-inner {
+  border-radius: calc(1.5rem - 1px);
+  background: linear-gradient(160deg, rgba(30, 58, 95, 0.75), rgba(0, 21, 45, 0.92));
+  overflow: hidden;
+}
+
+/* Premium next-chapter navigation card */
+.ub-next-feature {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  border-radius: 9999px;
+  padding: 0.65rem 0.75rem 0.65rem 1.5rem;
+  border: 1px solid rgba(173, 200, 245, 0.28);
+  background: linear-gradient(110deg, rgba(30, 58, 95, 0.55), rgba(0, 21, 45, 0.72));
+  box-shadow: 0 12px 36px rgba(0, 12, 28, 0.35), inset 0 1px 0 rgba(241, 240, 244, 0.08);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ub-next-feature:hover {
+  transform: translateY(-3px);
+  border-color: rgba(254, 166, 25, 0.7);
+  box-shadow: 0 18px 44px rgba(0, 12, 28, 0.5), 0 0 28px rgba(254, 166, 25, 0.16);
+}
+
+.ub-next-feature-badge {
+  display: inline-flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #fea619, #ffb95f);
+  color: #2a1700;
+  box-shadow: 0 6px 18px rgba(254, 166, 25, 0.32);
+  transition: transform 0.25s ease;
+}
+
+.ub-next-feature:hover .ub-next-feature-badge {
+  transform: translateY(2px) rotate(-8deg);
+}
+
+/* ── Admin portal theme (matches Frontend/admin pages/redesigned/audit-log.html) ── */
+.ub-dash {
+  color-scheme: dark;
+  --color-surface: #00152d;
+  --color-surface-dim: #022448;
+  --color-surface-bright: #1e3a5f;
+  --color-surface-lowest: #00152d;
+  --color-surface-container-lowest: #00152d;
+  --color-surface-container-low: #022448;
+  --color-surface-container: #1e3a5f;
+  --color-surface-container-high: #2d486d;
+  --color-surface-container-highest: #2d486d;
+  --color-on-surface: #f1f0f4;
+  --color-on-surface-variant: #c4c6cf;
+  --color-outline: #8aa4cf;
+  --color-outline-variant: #2d486d;
+  --color-inverse-surface: #f1f0f4;
+  --color-inverse-on-surface: #001c3b;
+  --color-primary: #adc8f5;
+  --color-on-primary: #001c3b;
+  --color-primary-container: #1e3a5f;
+  --color-on-primary-container: #d5e3ff;
+  --color-primary-fixed: #d5e3ff;
+  --color-primary-fixed-dim: #adc8f5;
+  --color-secondary: #ffb95f;
+  --color-on-secondary: #2a1700;
+  --color-secondary-container: #fea619;
+  --color-on-secondary-container: #2a1700;
+  --color-secondary-fixed: #ffb95f;
+  --color-secondary-fixed-dim: #fea619;
+  --color-on-secondary-fixed: #2a1700;
+  --color-tertiary: #7ffc97;
+  --color-on-tertiary: #004319;
+  --color-tertiary-container: #004319;
+  --color-on-tertiary-container: #7ffc97;
+  --color-tertiary-fixed: #7ffc97;
+  --color-tertiary-fixed-dim: #62df7d;
+  --color-on-tertiary-fixed: #004319;
+  --color-on-tertiary-fixed-variant: #004319;
+  --color-error: #f2cac5;
+  --color-error-container: #572531;
+  --color-background: #022448;
+  --color-on-background: #f1f0f4;
+  --color-teal-soft: #6ff7d9;
+  --color-purple-soft: #d0bcff;
+  --ub-lowest: #00152d;
+  --ub-low: #022448;
+  --ub-mid: #1e3a5f;
+  --ub-high: #2d486d;
+  --ub-text: #f1f0f4;
+  --ub-muted: #c4c6cf;
+  --ub-faint: #8aa4cf;
+  --ub-primary: #adc8f5;
+  --ub-amber: #fea619;
+  --ub-amber-soft: #ffb95f;
+  --ub-amber-bg: rgba(254, 166, 25, 0.16);
+  --ub-green: #7ffc97;
+  --ub-green-bg: #004319;
+  --ub-red: #f2cac5;
+  --ub-red-bg: #572531;
+  --ub-purple: #d0bcff;
+  --ub-purple-bg: #362463;
+  --ub-teal: #6ff7d9;
+  --ub-teal-bg: #00382d;
+  background: linear-gradient(135deg, #001c3b 0%, #022448 52%, #1e3a5f 100%);
+  background-attachment: fixed;
+  color: #f1f0f4;
+}
+
+.ub-dash .ub-card {
+  background: #022448;
+  border: 1px solid #2d486d;
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 12, 28, 0.28);
+}
+
+.ub-dash .ub-card-elevated {
+  background: #1e3a5f;
+  border: 1px solid #2d486d;
+  border-radius: 1.25rem;
+}
+
+.ub-dash .ub-input {
+  background: #00152d;
+  border-color: #2d486d;
+  color: #f1f0f4;
+}
+
+.ub-dash .ub-input:focus {
+  border-color: #adc8f5;
+  box-shadow: 0 0 0 2px rgba(173, 200, 245, 0.2);
+}
+
+.ub-dash .ub-pill-gold {
+  background: #fea619;
+  color: #2a1700;
+  box-shadow: 0 3px 12px rgba(254, 166, 25, 0.22);
+}
+
+.ub-dash .ub-pill-gold:hover:not(:disabled) {
+  background: #ffb95f;
+}
+
+.ub-dash .ub-pill-outline {
+  background: #1e3a5f;
+  border-color: #2d486d;
+  color: #f1f0f4;
+}
+
+.ub-dash .ub-pill-outline:hover:not(:disabled) {
+  border-color: #adc8f5;
+  color: #d5e3ff;
+}
+
+.ub-dash [role="dialog"] {
+  background: #022448;
+  border-color: #2d486d;
+  color: #f1f0f4;
+}
+
+.ub-sidebar {
+  background: #00152d;
+  border-right: 1px solid #2d486d;
+}
+
+.ub-topbar {
+  background: #00152d;
+  border-bottom: 1px solid #2d486d;
+}
+
+.ub-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: #fea619;
+  color: #2a1700;
+  border: 1px solid #fea619;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.ub-admin-btn:hover {
+  background: #ffb95f;
+  border-color: #ffb95f;
+}
+
+.ub-admin-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  background: #1e3a5f;
+  color: #f1f0f4;
+  border: 1px solid #2d486d;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ub-admin-btn-ghost:hover {
+  border-color: #adc8f5;
+  color: #d5e3ff;
+}
+
+.ub-pulse-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #00152d 0%, #022448 55%, #1e3a5f 100%);
+  border: 1px solid #2d486d;
+  border-radius: 20px;
+}
+
+.ub-pulse-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 12px;
+  border-right: 1px solid #2d486d;
+}
+
+.ub-pulse-item:last-child {
+  border-right: none;
+}
+
+.ub-stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 18px 16px;
+  background: #022448;
+  border: 1px solid #2d486d;
+  border-radius: 20px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.ub-stat-card:hover {
+  border-color: #adc8f5;
+  transform: translateY(-2px);
+}
+
+.ub-stat-card-priority {
+  border: 1.5px solid #fea619;
+}
+
+.ub-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: #1e3a5f;
+  color: #c4c6cf;
+  border: 1px solid #2d486d;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ub-mini-badge-amber {
+  background: #fea619;
+  color: #2a1700;
+  border-color: #fea619;
+}
+
+.ub-mini-badge-red {
+  background: var(--ub-red-bg);
+  color: var(--ub-red);
+  border-color: rgba(242, 202, 197, 0.24);
+}
+
+.ub-stat-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #2d486d;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8aa4cf;
+}
+
+.ub-donut {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(#d0bcff 0 51%, #adc8f5 51% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.ub-donut::after {
+  content: "";
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #022448;
+}
+
+.ub-grade-track {
+  height: 9px;
+  border-radius: 9999px;
+  background: #1e3a5f;
+  overflow: hidden;
+}
+
+.ub-grade-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: #adc8f5;
+  transition: width 0.3s ease;
+}
+
+.ub-grade-fill-alt {
+  background: #d0bcff;
+}
+
+.ub-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid #2d486d;
+  background: #1e3a5f;
+  color: #c4c6cf;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ub-filter-pill:hover {
+  border-color: #adc8f5;
+  color: #f1f0f4;
+}
+
+.ub-filter-pill-active {
+  background: #fea619;
+  color: #2a1700;
+  border-color: #fea619;
+  font-weight: 700;
+}
+
+.ub-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ub-status-pending {
+  background: rgba(254, 166, 25, 0.16);
+  color: #ffb95f;
+  border: 1px solid rgba(254, 166, 25, 0.28);
+}
+
+.ub-status-approved,
+.ub-status-active {
+  background: #004319;
+  color: #7ffc97;
+  border: 1px solid rgba(127, 252, 151, 0.25);
+}
+
+.ub-status-incomplete {
+  background: var(--ub-red-bg);
+  color: var(--ub-red);
+  border: 1px solid rgba(242, 202, 197, 0.24);
+}
+
+.ub-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ub-admin-table thead tr {
+  background: #1e3a5f;
+  border-bottom: 1px solid #2d486d;
+}
+
+.ub-admin-table th {
+  padding: 11px 18px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8aa4cf;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.ub-admin-table tbody tr {
+  border-bottom: 1px solid #2d486d;
+  transition: background 0.12s;
+}
+
+.ub-admin-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.ub-admin-table tbody tr:hover {
+  background: rgba(30, 58, 95, 0.55);
+}
+
+.ub-admin-table td {
+  padding: 12px 18px;
+  font-size: 12.5px;
+  color: #f1f0f4;
+  vertical-align: middle;
+}
+
+.ub-quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid #2d486d;
+  border-radius: 12px;
+  background: #1e3a5f;
+  color: #f1f0f4;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ub-quick-btn:hover {
+  border-color: #adc8f5;
+  color: #d5e3ff;
+}
+
+.ub-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid #2d486d;
+  border-radius: 16px;
+  background: #022448;
+  transition: border-color 0.12s;
+}
+
+.ub-activity-item:hover {
+  border-color: #adc8f5;
 }
 
 .ub-card {
@@ -167,3 +745,115 @@ textarea {
 .ub-pill-outline:hover:not(:disabled) {
   background: #1e3a5f;
 }
+
+/* ── Shared admin shell refinements (audit-log.html) ── */
+.ub-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #8aa4cf;
+  margin-bottom: 8px;
+}
+
+.ub-breadcrumb a {
+  color: #adc8f5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ub-breadcrumb a:hover {
+  color: #d5e3ff;
+  text-decoration: underline;
+}
+
+.ub-page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #f1f0f4;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ub-page-subtitle {
+  font-size: 13.5px;
+  color: #c4c6cf;
+  margin-top: 5px;
+  max-width: 760px;
+  line-height: 1.5;
+}
+
+.ub-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ub-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid #2d486d;
+  background: #1e3a5f;
+  color: #f1f0f4;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+
+.ub-mini-btn:hover {
+  border-color: #adc8f5;
+  color: #d5e3ff;
+}
+
+.ub-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.ub-stat-icon-blue { background: #1e3a5f; color: #adc8f5; }
+.ub-stat-icon-green { background: #004319; color: #7ffc97; }
+.ub-stat-icon-purple { background: #362463; color: #d0bcff; }
+.ub-stat-icon-teal { background: #00382d; color: #6ff7d9; }
+.ub-stat-icon-amber { background: rgba(254, 166, 25, 0.16); color: #ffb95f; }
+.ub-stat-icon-red { background: var(--ub-red-bg); color: var(--ub-red); }
+
+.ub-notif-soft {
+  background: var(--ub-red-bg);
+  color: var(--ub-red);
+  border: 1px solid rgba(242, 202, 197, 0.24);
+}
+
+.ub-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #00152d;
+  color: #f1f0f4;
+  border: 1px solid #fea619;
+  border-radius: 16px;
+  padding: 12px 20px;
+  box-shadow: 0 10px 28px rgba(0, 12, 28, 0.45);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ub-toast .material-symbols-outlined {
+  color: #fea619;
+  font-size: 18px;
+}
+
+

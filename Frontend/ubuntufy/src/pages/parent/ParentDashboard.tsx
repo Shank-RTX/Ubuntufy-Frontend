@@ -1,387 +1,256 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { clsx } from 'clsx'
-import { notificationApi } from '../../api/notificationApi'
-import EmptyState from '../../components/common/EmptyState'
-import Loader from '../../components/common/Loader'
-import PageHeader from '../../components/common/PageHeader'
-import { useAttendance } from '../../hooks/useAttendance'
-import { useAuth } from '../../hooks/useAuth'
-import { useMarks } from '../../hooks/useMarks'
-import { useNotes } from '../../hooks/useNotes'
-import { useStudents } from '../../hooks/useStudents'
+import { useNavigate } from 'react-router-dom'
 import ParentLayout from '../../layouts/ParentLayout'
-import type { Announcement, Notification } from '../../types/api.types'
-import type { AttendanceStatus } from '../../types/attendance.types'
-import { SCHOOL_NAME } from '../../utils/constants'
-import { gradeLabel, initials } from '../../utils/formatDate'
-
-const STATUS_STYLES: Record<AttendanceStatus, string> = {
-  present: 'bg-tertiary-fixed text-on-tertiary-fixed',
-  late: 'bg-secondary-container text-on-secondary',
-  absent: 'bg-error-container text-error',
-  unmarked: 'bg-surface-container text-on-surface-variant',
-}
-
-const NOTIFICATION_ICONS: Record<Notification['type'], string> = {
-  attendance: 'calendar_check',
-  marks: 'star',
-  notes: 'note',
-  announcement: 'campaign',
-  system: 'info',
-}
-
-function StatusPill({ status }: { status: AttendanceStatus }) {
-  return (
-    <span className={clsx('rounded-full px-3 py-1 text-xs font-bold capitalize', STATUS_STYLES[status])}>
-      {status}
-    </span>
-  )
-}
-
-function GradePill({ score }: { score: number }) {
-  const tone = score >= 80
-    ? 'bg-tertiary-fixed text-on-tertiary-fixed'
-    : score >= 50
-      ? 'bg-primary/20 text-primary'
-      : 'bg-error-container text-error'
-  return <span className={clsx('rounded-full px-3 py-1 text-xs font-bold', tone)}>{gradeLabel(score)}</span>
-}
-
-const QUICK_LINKS = [
-  { to: '/parent/child', label: 'Child Summary', detail: 'Full profile & term record', icon: 'person' },
-  { to: '/parent/marks', label: 'View Marks', detail: 'Assessment results', icon: 'star' },
-  { to: '/parent/notes', label: 'Teacher Notes', detail: 'Homework & feedback', icon: 'note' },
-  { to: '/parent/notifications', label: 'Notifications', detail: 'Latest school alerts', icon: 'notifications' },
-]
+import { CHILDREN } from './parentPortalData'
+import { useParentPortal } from './parentPortalContext'
 
 export default function ParentDashboard() {
-  const { user } = useAuth()
-  const childId = user?.childIds?.[0] ?? 'STU-88291'
-  const { students, loading: loadingStudents } = useStudents()
-  const { registers } = useAttendance()
-  const { marks, loading: loadingMarks } = useMarks()
-  const { notes, loading: loadingNotes } = useNotes()
-  const [notifications, setNotifications] = useState<Notification[]>([])
-  const [announcements, setAnnouncements] = useState<Announcement[]>([])
+  const navigate = useNavigate()
+  const {
+    currentChild,
+    selectedChildId,
+    selectChild,
+    unreadNoticesCount,
+    unreadMessagesCount,
+    openMessageModal,
+    openExportModal,
+    showToast,
+  } = useParentPortal()
 
-  useEffect(() => {
-    let active = true
-    void Promise.all([
-      notificationApi.listNotifications(),
-      notificationApi.listAnnouncements(),
-    ]).then(([nextNotifications, nextAnnouncements]) => {
-      if (!active) return
-      setNotifications(nextNotifications)
-      setAnnouncements(nextAnnouncements)
-    })
-    return () => {
-      active = false
+  const term4Marks = currentChild.marks.filter((m) => m.term === 'Term 4')
+  const top = [...currentChild.marks].sort((a, b) => b.score - a.score)[0]
+  const low = [...term4Marks].sort((a, b) => a.score - b.score)[0]
+  const belowTarget = term4Marks.filter((m) => m.score < 70).length
+
+  const uniqueSubjects: Array<{ subject: string; score: number }> = []
+  currentChild.marks.forEach((m) => {
+    if (!uniqueSubjects.some((x) => x.subject === m.subject)) {
+      uniqueSubjects.push({ subject: m.subject, score: m.score })
     }
-  }, [])
+  })
 
-  const child = students.find((student) => student.id === childId) ?? students[0]
-  const childMarks = marks.filter((mark) => mark.studentId === childId)
-  const childNotes = notes.filter((note) => note.studentId === childId || note.className === child?.className)
-  const registerEntry = registers
-    .flatMap((register) => register.entries)
-    .find((entry) => entry.studentId === childId && entry.status !== 'unmarked')
-  const todayStatus: AttendanceStatus = child?.status ?? registerEntry?.status ?? 'present'
-  const attendanceRate = child?.attendanceRate ?? 0
-  const averageMark = childMarks.length
-    ? Math.round(childMarks.reduce((sum, mark) => sum + mark.score, 0) / childMarks.length)
-    : child?.avgMark ?? 0
-  const latestMark = childMarks[0]?.score ?? child?.recentMark ?? 0
-  const unreadCount = notifications.filter((item) => !item.read).length
+  const dateStr = new Date().toLocaleDateString('en-ZA', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 
-  const stats = [
-    { label: 'Attendance Rate', value: `${attendanceRate}%`, hint: 'Term 4 to date', icon: 'calendar_check', tone: 'text-tertiary-fixed bg-tertiary-fixed/15' },
-    { label: 'Average Mark', value: `${averageMark}%`, hint: `${childMarks.length} assessments`, icon: 'trending_up', tone: 'text-primary bg-primary/15' },
-    { label: 'Latest Mark', value: `${latestMark}%`, hint: childMarks[0]?.subject ?? 'No marks yet', icon: 'star', tone: 'text-secondary bg-secondary-container/15' },
-    { label: 'Teacher Notes', value: String(childNotes.length), hint: 'Shared with parents', icon: 'note', tone: 'text-purple-soft bg-purple-soft/15' },
+  const feed = [
+    { icon: 'ti-star', color: 'green', title: `${top.subject} · ${top.score}%`, desc: `${top.assessment} result shared by ${top.teacher}.`, time: top.date, to: '/parent/marks' },
+    { icon: 'ti-speakerphone', color: 'amber', title: 'Term 4 exam timetable released', desc: 'Official examination schedule now available on the portal.', time: '25m ago', to: '/parent/announcements' },
+    { icon: 'ti-message', color: 'blue', title: `Message from ${currentChild.teacher}`, desc: `Update on ${currentChild.name.split(' ')[0]}’s progress this term.`, time: 'Yesterday', to: '/parent/messages' },
   ]
 
   return (
-    <ParentLayout>
-      <div className="flex flex-col gap-6 sm:gap-8">
-        <PageHeader
-          eyebrow="Term 4 · Parent Portal"
-          title={`Sawubona, ${user?.name?.split(' ')[0] ?? 'Parent'}`}
-          subtitle={child ? `Here is how ${child.name} is doing at ${SCHOOL_NAME} this term.` : `Your child's school progress at ${SCHOOL_NAME}.`}
-        />
+    <ParentLayout showFullFooter>
+      <div className="page-header">
+        <div>
+          <div className="page-title">Sawubona, Mr. Mthembu</div>
+          <div className="page-subtitle">Here is how your children are doing at Westridge High School this term.</div>
+        </div>
+        <div className="header-actions">
+          <div className="date-chip"><i className="ti ti-calendar" /><span>{dateStr}</span></div>
+          <button type="button" className="btn-outline" onClick={openExportModal}><i className="ti ti-download" /> Download Report</button>
+          <button type="button" className="btn-navy" onClick={() => openMessageModal()}><i className="ti ti-message" /> Message Teacher</button>
+        </div>
+      </div>
 
-        {loadingStudents && !child ? (
-          <Loader label="Loading your child's profile…" />
-        ) : !child ? (
-          <EmptyState icon="person_off" title="No learner linked" description="Contact the school office to link your child to this parent account." />
-        ) : (
-          <>
-            <section className="ub-card relative overflow-hidden rounded-2xl p-6 sm:p-8">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/10 blur-2xl" />
-              <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-3xl font-black text-on-secondary">
-                    {initials(child.name)}
-                  </div>
-                  <div>
-                    <p className="ub-label-caps text-secondary">Student Profile · {child.id}</p>
-                    <h2 className="mt-1 text-2xl font-bold text-on-surface">{child.name}</h2>
-                    <p className="text-sm text-on-surface-variant">{child.grade} · {child.className} · {SCHOOL_NAME}</p>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-primary">
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-[16px]">person</span>
-                        Guardian: {child.parentName}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-[16px]">call</span>
-                        {child.phone}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-[16px]">mail</span>
-                        {child.email}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex flex-col items-start gap-3 md:items-end">
-                  <div className="flex items-center gap-2 text-sm text-on-surface-variant">
-                    <span>Today's attendance</span>
-                    <StatusPill status={todayStatus} />
-                  </div>
-                  <Link
-                    to="/parent/child"
-                    className="ub-pill-outline inline-flex min-h-[42px] items-center gap-2 px-5 text-sm"
-                  >
-                    View Child Summary
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                  </Link>
-                </div>
-              </div>
-            </section>
+      <div className="child-switch">
+        {CHILDREN.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            className={`child-chip${selectedChildId === c.id ? ' active' : ''}`}
+            onClick={() => selectChild(c.id)}
+          >
+            {c.name.split(' ')[0]} · Grade {c.stream}
+          </button>
+        ))}
+      </div>
 
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="ub-card flex items-start justify-between gap-4 p-5">
-                  <div>
-                    <p className="ub-label-caps text-outline">{stat.label}</p>
-                    <p className="mt-2 text-3xl font-black text-on-surface">{stat.value}</p>
-                    <p className="mt-1 text-xs text-on-surface-variant">{stat.hint}</p>
-                  </div>
-                  <span className={clsx('flex h-12 w-12 items-center justify-center rounded-2xl', stat.tone)}>
-                    <span className="material-symbols-outlined text-[24px]">{stat.icon}</span>
-                  </span>
-                </div>
-              ))}
-            </section>
+      <div className="pulse-bar">
+        <div className="pulse-item">
+          <div className="pulse-icon"><i className="ti ti-calendar-check" /></div>
+          <div className="pulse-info"><span className="pulse-label">Attendance Rate</span><span className="pulse-val">{currentChild.attendance}%</span></div>
+        </div>
+        <div className="pulse-item">
+          <div className="pulse-icon"><i className="ti ti-star" /></div>
+          <div className="pulse-info"><span className="pulse-label">Term Average</span><span className="pulse-val">{currentChild.average}%</span></div>
+        </div>
+        <div className="pulse-item">
+          <div className="pulse-icon"><i className="ti ti-books" /></div>
+          <div className="pulse-info"><span className="pulse-label">Subjects</span><span className="pulse-val">{currentChild.subjects}</span></div>
+        </div>
+        <div className="pulse-item">
+          <div className="pulse-icon"><i className="ti ti-speakerphone" /></div>
+          <div className="pulse-info">
+            <span className="pulse-label">Unread Notices</span>
+            <span className="pulse-val">{unreadNoticesCount} <small>{unreadNoticesCount === 1 ? 'new notice' : 'new this week'}</small></span>
+          </div>
+        </div>
+      </div>
 
-            <section className="ub-card rounded-2xl p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="ub-label-caps text-primary">Term 4 Progress</p>
-                  <h3 className="mt-1 text-lg font-bold text-on-surface">Attendance Overview</h3>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="text-on-surface-variant">Today:</span>
-                  <StatusPill status={todayStatus} />
-                </div>
-              </div>
-              <div className="mt-5">
-                <div className="flex items-end justify-between">
-                  <span className="text-sm font-semibold text-on-surface-variant">Attendance rate</span>
-                  <span className="text-2xl font-black text-tertiary-fixed">{attendanceRate}%</span>
-                </div>
-                <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-surface-container">
-                  <div
-                    className="h-full rounded-full bg-tertiary-fixed transition-all"
-                    style={{ width: `${Math.min(100, Math.max(0, attendanceRate))}%` }}
-                  />
-                </div>
-                <p className="mt-2 text-xs text-on-surface-variant">Above the 90% school attendance target</p>
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-outline-variant pt-5 sm:grid-cols-4">
-                {(child.termAttendance ?? []).map((rate, index) => (
-                  <div key={`term-${index + 1}`} className="rounded-xl bg-surface-container-low p-3">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-on-surface-variant">Term {index + 1}</span>
-                      <span className="font-black text-primary">{rate}%</span>
-                    </div>
-                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-container">
-                      <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, rate)}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+      <div className="stat-grid-5">
+        <div className="stat-card" onClick={() => navigate('/parent/attendance')}>
+          <div>
+            <div className="stat-card-top"><div className="stat-icon-wrap blue"><i className="ti ti-calendar-check" /></div><span className="mini-badge">Term 4</span></div>
+            <div className="stat-lbl">Attendance</div>
+            <div className="stat-value">{currentChild.attendance}%</div>
+            <div className="stat-desc">Days attended this term</div>
+          </div>
+          <div className="stat-sub green"><i className="ti ti-trending-up" /><span>Above school target</span></div>
+        </div>
 
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <section className="ub-card rounded-2xl p-6 lg:col-span-7">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="ub-label-caps text-primary">Academics</p>
-                    <h3 className="mt-1 text-lg font-bold text-on-surface">Latest Marks</h3>
-                  </div>
-                  <Link to="/parent/marks" className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
-                    All Marks <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                  </Link>
-                </div>
-                {loadingMarks ? (
-                  <Loader label="Loading marks…" />
-                ) : childMarks.length === 0 ? (
-                  <div className="mt-4">
-                    <EmptyState icon="star" title="No marks yet" description="Assessment results shared by teachers will appear here." />
-                  </div>
-                ) : (
-                  <div className="mt-4 overflow-x-auto">
-                    <table className="w-full min-w-[480px] text-left text-sm">
-                      <thead>
-                        <tr className="border-b border-outline-variant text-xs uppercase tracking-wide text-outline">
-                          <th className="pb-3 pr-4 font-bold">Subject</th>
-                          <th className="pb-3 pr-4 font-bold">Assessment</th>
-                          <th className="pb-3 pr-4 font-bold">Date</th>
-                          <th className="pb-3 pr-4 font-bold">Result</th>
-                          <th className="pb-3 font-bold">Grade</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-outline-variant">
-                        {childMarks.slice(0, 5).map((mark) => (
-                          <tr key={mark.id} className="text-on-surface">
-                            <td className="py-3 pr-4 font-semibold">{mark.subject}</td>
-                            <td className="py-3 pr-4 text-on-surface-variant">{mark.type}</td>
-                            <td className="py-3 pr-4 text-on-surface-variant">{mark.date}</td>
-                            <td className="py-3 pr-4 font-black text-primary">{mark.score}%</td>
-                            <td className="py-3"><GradePill score={mark.score} /></td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </section>
+        <div className="stat-card" onClick={() => navigate('/parent/marks')}>
+          <div>
+            <div className="stat-card-top"><div className="stat-icon-wrap green"><i className="ti ti-star" /></div><span className="mini-badge">Latest</span></div>
+            <div className="stat-lbl">Term Average</div>
+            <div className="stat-value">{currentChild.average}%</div>
+            <div className="stat-desc">Across all subjects</div>
+          </div>
+          <div className="stat-sub green"><i className="ti ti-trending-up" /><span>+2.1% from last term</span></div>
+        </div>
 
-              <section className="ub-card rounded-2xl p-6 lg:col-span-5">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="ub-label-caps text-primary">From Teachers</p>
-                    <h3 className="mt-1 text-lg font-bold text-on-surface">Teacher Notes</h3>
-                  </div>
-                  <Link to="/parent/notes" className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
-                    All Notes <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                  </Link>
-                </div>
-                {loadingNotes ? (
-                  <Loader label="Loading notes…" />
-                ) : childNotes.length === 0 ? (
-                  <div className="mt-4">
-                    <EmptyState icon="note" title="No teacher notes" description="Homework, reminders and feedback will show up here." />
-                  </div>
-                ) : (
-                  <div className="mt-4 flex flex-col gap-3">
-                    {childNotes.slice(0, 4).map((note) => (
-                      <article key={note.id} className="rounded-xl border border-outline-variant bg-surface-container-low p-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary">{note.category}</span>
-                          <span className="text-xs text-outline">{note.date}</span>
-                        </div>
-                        <h4 className="mt-2 font-bold text-on-surface">{note.title}</h4>
-                        <p className="mt-1 text-sm text-on-surface-variant">{note.body}</p>
-                        <p className="mt-2 text-xs text-outline">{note.author} · {note.className}</p>
-                      </article>
-                    ))}
-                  </div>
-                )}
-              </section>
+        <div className="stat-card" onClick={() => navigate('/parent/marks')}>
+          <div>
+            <div className="stat-card-top"><div className="stat-icon-wrap purple"><i className="ti ti-trophy" /></div><span className="mini-badge">Best</span></div>
+            <div className="stat-lbl">Top Subject</div>
+            <div className="stat-value" style={{ fontSize: 20 }}>{top.subject}</div>
+            <div className="stat-desc">{top.score}% achieved</div>
+          </div>
+          <div className="stat-sub blue"><i className="ti ti-award" /><span>Consistent performance</span></div>
+        </div>
+
+        <div className="stat-card priority" onClick={() => navigate('/parent/marks')}>
+          <div>
+            <div className="stat-card-top">
+              <div className="stat-icon-wrap amber"><i className="ti ti-alert-triangle" /></div>
+              <span className="mini-badge amber">{belowTarget > 0 ? 'Support' : 'On Track'}</span>
             </div>
-
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <section className="ub-card rounded-2xl p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="ub-label-caps text-primary">Updates</p>
-                    <h3 className="mt-1 text-lg font-bold text-on-surface">Recent Notifications</h3>
-                  </div>
-                  <Link to="/parent/notifications" className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
-                    View all <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                  </Link>
-                </div>
-                <div className="mt-4 flex flex-col gap-2">
-                  {notifications.slice(0, 4).map((item) => (
-                    <div key={item.id} className="flex items-start gap-3 rounded-xl bg-surface-container-low p-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                        <span className="material-symbols-outlined text-[18px]">{NOTIFICATION_ICONS[item.type]}</span>
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <p className="truncate text-sm font-bold text-on-surface">{item.title}</p>
-                          {!item.read && <span className="h-2 w-2 shrink-0 rounded-full bg-secondary-container" />}
-                        </div>
-                        <p className="text-xs text-on-surface-variant">{item.body}</p>
-                        <p className="mt-1 text-[11px] text-outline">{item.date}</p>
-                      </div>
-                    </div>
-                  ))}
-                  {notifications.length === 0 && (
-                    <EmptyState icon="notifications" title="No notifications" description="School alerts will appear here." />
-                  )}
-                </div>
-                {unreadCount > 0 && (
-                  <p className="mt-3 text-xs font-semibold text-secondary">{unreadCount} unread notification{unreadCount === 1 ? '' : 's'}</p>
-                )}
-              </section>
-
-              <section className="ub-card rounded-2xl p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="ub-label-caps text-primary">School Notices</p>
-                    <h3 className="mt-1 text-lg font-bold text-on-surface">Announcements</h3>
-                  </div>
-                  <Link to="/parent/announcements" className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline">
-                    View all <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                  </Link>
-                </div>
-                <div className="mt-4 flex flex-col gap-2">
-                  {announcements.slice(0, 4).map((item) => (
-                    <div key={item.id} className="rounded-xl bg-surface-container-low p-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-on-surface">{item.subject}</p>
-                        <span className="rounded-full bg-tertiary-fixed px-2.5 py-0.5 text-[11px] font-bold text-on-tertiary-fixed">
-                          {item.status}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-on-surface-variant">{item.audience} · {item.date}</p>
-                    </div>
-                  ))}
-                  {announcements.length === 0 && (
-                    <EmptyState icon="campaign" title="No announcements" description="Official school notices will appear here." />
-                  )}
-                </div>
-              </section>
+            <div className="stat-lbl amber">{belowTarget > 0 ? 'Needs Attention' : 'Lowest Term Mark'}</div>
+            <div className="stat-value" style={{ color: 'var(--amber-soft)' }}>
+              {belowTarget > 0 ? `${belowTarget} ${belowTarget === 1 ? 'subject' : 'subjects'}` : `${low.score}%`}
             </div>
+            <div className="stat-desc">{belowTarget > 0 ? `${low.subject} · ${low.score}%` : low.subject}</div>
+          </div>
+          <div className="stat-sub amber"><i className="ti ti-info-circle" /><span>{belowTarget > 0 ? 'Teacher notified' : 'All subjects above 70%'}</span></div>
+        </div>
 
-            <section>
-              <p className="ub-label-caps text-outline">Quick Access</p>
-              <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                {QUICK_LINKS.map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    className="ub-card group flex items-center gap-4 rounded-2xl p-4 transition-colors hover:border-primary"
-                  >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                      <span className="material-symbols-outlined text-[24px]">{link.icon}</span>
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-bold text-on-surface">{link.label}</p>
-                      <p className="text-xs text-on-surface-variant">{link.detail}</p>
-                    </div>
-                    <span className="material-symbols-outlined ml-auto text-[18px] text-outline transition-transform group-hover:translate-x-1 group-hover:text-primary">
-                      arrow_forward
-                    </span>
-                  </Link>
-                ))}
+        <div className="stat-card" onClick={() => navigate('/parent/messages')}>
+          <div>
+            <div className="stat-card-top">
+              <div className="stat-icon-wrap teal"><i className="ti ti-message" /></div>
+              <span className="mini-badge">{unreadMessagesCount ? `${unreadMessagesCount} New` : 'All Read'}</span>
+            </div>
+            <div className="stat-lbl">Messages</div>
+            <div className="stat-value">{unreadMessagesCount}</div>
+            <div className="stat-desc">From class teachers</div>
+          </div>
+          <div className="stat-sub blue"><i className="ti ti-clock" /><span>Latest yesterday</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div className="section-head">
+          <div>
+            <div className="section-title">Subject Performance</div>
+            <div className="section-subtitle">{currentChild.name} · Grade {currentChild.stream} · Term 4</div>
+          </div>
+          <button type="button" className="btn-outline" style={{ padding: '7px 14px', fontSize: 12 }} onClick={() => navigate('/parent/marks')}>View All Marks →</button>
+        </div>
+        <div className="overview-card">
+          <div className="card-head">
+            <span className="card-head-title"><i className="ti ti-chart-bar" /> Average by Subject</span>
+            <span className="card-badge">{currentChild.subjects} subjects</span>
+          </div>
+          <div className="grade-bars">
+            {uniqueSubjects.map((m) => (
+              <div className="subject-bar" key={m.subject}>
+                <span className="grade-row-label">{m.subject}</span>
+                <div className="grade-track">
+                  <div className={`grade-fill${m.score < 70 ? ' alt' : ''}`} style={{ width: `${Math.min(100, Math.round(m.score))}%` }} />
+                </div>
+                <span className="grade-value">{m.score}%</span>
               </div>
-            </section>
-          </>
-        )}
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="bottom-grid">
+        <div>
+          <div className="section-head" style={{ marginBottom: 12 }}>
+            <div>
+              <span className="section-title">Recent Results &amp; Notices</span>
+              <div className="section-subtitle">Latest academic and school updates</div>
+            </div>
+            <button type="button" className="btn-outline" style={{ padding: '6px 12px', fontSize: 11.5 }} onClick={() => navigate('/parent/announcements')}>All Notices →</button>
+          </div>
+          <div className="activity-list">
+            {feed.map((f) => (
+              <div className="activity-item" key={f.title} onClick={() => navigate(f.to)}>
+                <div className={`activity-icon ${f.color}`}><i className={`ti ${f.icon}`} /></div>
+                <div className="activity-body">
+                  <div className="activity-row"><span className="activity-title">{f.title}</span><span className="activity-time">{f.time}</span></div>
+                  <div className="activity-desc">{f.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="overview-card" style={{ padding: 18 }}>
+            <div className="section-title" style={{ fontSize: 15, marginBottom: 12 }}>Quick Access</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <button type="button" className="btn-outline" style={{ justifyContent: 'flex-start', padding: '11px 14px', borderRadius: 'var(--r-md)' }} onClick={() => navigate('/parent/marks')}><i className="ti ti-star" style={{ color: 'var(--primary)' }} /> View Term Marks</button>
+              <button type="button" className="btn-outline" style={{ justifyContent: 'flex-start', padding: '11px 14px', borderRadius: 'var(--r-md)' }} onClick={() => navigate('/parent/attendance')}><i className="ti ti-calendar-check" style={{ color: 'var(--green)' }} /> Check Attendance</button>
+              <button type="button" className="btn-outline" style={{ justifyContent: 'flex-start', padding: '11px 14px', borderRadius: 'var(--r-md)' }} onClick={() => navigate('/parent/calendar')}><i className="ti ti-calendar-event" style={{ color: 'var(--purple)' }} /> School Calendar</button>
+              <button type="button" className="btn-outline" style={{ justifyContent: 'flex-start', padding: '11px 14px', borderRadius: 'var(--r-md)' }} onClick={() => openMessageModal()}><i className="ti ti-message" style={{ color: 'var(--amber)' }} /> Contact a Teacher</button>
+            </div>
+          </div>
+
+          <div
+            className="session-card"
+            style={{
+              background: 'linear-gradient(135deg,var(--surface-lowest) 0%,var(--surface-mid) 100%)',
+              border: '1px solid var(--border)',
+              borderRadius: 'var(--r-lg)',
+              padding: 20,
+              color: 'var(--text)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 10,
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <strong style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, color: 'var(--primary)' }}>
+                <i className="ti ti-calendar-event" /> Upcoming Event
+              </strong>
+              <span style={{ fontSize: 10.5, fontWeight: 700, padding: '3px 9px', background: 'var(--amber)', color: 'var(--on-amber)', borderRadius: 'var(--r-full)' }}>21 Nov</span>
+            </div>
+            <div style={{ fontSize: 16, fontWeight: 700 }}>Parent–Teacher Conference</div>
+            <div style={{ fontSize: 12, color: 'var(--muted)' }}>Friday, 21 November · 14:00 – 17:00 · School Hall</div>
+            <button
+              type="button"
+              style={{
+                alignSelf: 'flex-start',
+                marginTop: 4,
+                padding: '9px 16px',
+                border: 'none',
+                borderRadius: 'var(--r-full)',
+                background: 'var(--amber)',
+                color: 'var(--on-amber)',
+                fontSize: 12,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+              onClick={() => showToast('Conference slot request sent. We will confirm shortly.', 'var(--green-bg)')}
+            >
+              Book a Slot →
+            </button>
+          </div>
+        </div>
       </div>
     </ParentLayout>
   )

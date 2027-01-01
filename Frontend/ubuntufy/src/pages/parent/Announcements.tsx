@@ -1,95 +1,101 @@
 import { useEffect, useState } from 'react'
-import { clsx } from 'clsx'
-import EmptyState from '../../components/common/EmptyState'
-import Loader from '../../components/common/Loader'
-import PageHeader from '../../components/common/PageHeader'
-import { notificationApi } from '../../api/notificationApi'
+import { Link } from 'react-router-dom'
 import ParentLayout from '../../layouts/ParentLayout'
-import type { Announcement } from '../../types/api.types'
-
-function StatusPill({ status }: { status: Announcement['status'] }) {
-  const tone = status === 'Delivered'
-    ? 'bg-tertiary-fixed text-on-tertiary-fixed'
-    : status === 'Scheduled'
-      ? 'bg-secondary-container text-on-secondary'
-      : 'bg-surface-container text-on-surface-variant'
-  return <span className={clsx('rounded-full px-3 py-1 text-xs font-bold', tone)}>{status}</span>
-}
+import type { ParentNoticeRecord } from './parentPortalData'
+import { useParentPortal } from './parentPortalContext'
 
 export default function Announcements() {
-  const [announcements, setAnnouncements] = useState<Announcement[]>([])
-  const [loading, setLoading] = useState(true)
+  const { notices, unreadNoticesCount, markNoticeRead, markAllRead, globalQuery } = useParentPortal()
+  const [filter, setFilter] = useState<'all' | 'unread' | 'School' | 'Teacher'>('all')
+  const [selected, setSelected] = useState<ParentNoticeRecord | null>(null)
 
   useEffect(() => {
-    let active = true
-    void notificationApi.listAnnouncements().then((items) => {
-      if (!active) return
-      setAnnouncements(items)
-      setLoading(false)
-    })
-    return () => {
-      active = false
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null)
     }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  const q = globalQuery.toLowerCase().trim()
+  const list = notices.filter((n) => {
+    const matchFilter = filter === 'all' || (filter === 'unread' ? n.unread : n.category === filter)
+    const matchQ = !q || `${n.title} ${n.body} ${n.category}`.toLowerCase().includes(q)
+    return matchFilter && matchQ
+  })
+
+  function openNotice(n: ParentNoticeRecord) {
+    setSelected(n)
+    markNoticeRead(n.id)
+  }
 
   return (
     <ParentLayout>
-      <div className="flex flex-col gap-6 sm:gap-8">
-        <PageHeader
-          eyebrow="School notices"
-          title="Announcements"
-          subtitle="Official notices from the school and your children's teachers."
-        />
-
-        <section className="ub-card rounded-2xl p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="ub-label-caps text-primary">All Notices</p>
-              <h3 className="mt-1 text-lg font-bold text-on-surface">{announcements.length} announcement{announcements.length === 1 ? '' : 's'}</h3>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-3 py-1.5 text-xs font-bold text-primary">
-              <span className="material-symbols-outlined text-[16px]">campaign</span>
-              Read-only
-            </span>
+      <div className="page-header">
+        <div>
+          <div className="breadcrumb">
+            <Link to="/parent">Dashboard</Link>
+            <i className="ti ti-chevron-right" />
+            <span>Announcements</span>
           </div>
+          <div className="page-title">School Announcements</div>
+          <div className="page-subtitle">Official notices from the school and your children&apos;s teachers.</div>
+        </div>
+        <button type="button" className="btn-outline" onClick={markAllRead}>
+          <i className="ti ti-check" /> Mark All Read
+        </button>
+      </div>
 
-          {loading ? (
-            <Loader label="Loading announcements…" />
-          ) : announcements.length === 0 ? (
-            <div className="mt-4">
-              <EmptyState icon="campaign" title="No announcements" description="Official school notices will appear here." />
+      <div className="filter-pills">
+        <button type="button" className={`pill${filter === 'all' ? ' active' : ''}`} onClick={() => setFilter('all')}>All Notices <span className="count">{notices.length}</span></button>
+        <button type="button" className={`pill${filter === 'unread' ? ' active' : ''}`} onClick={() => setFilter('unread')}>Unread <span className="count">{unreadNoticesCount}</span></button>
+        <button type="button" className={`pill${filter === 'School' ? ' active' : ''}`} onClick={() => setFilter('School')}>School</button>
+        <button type="button" className={`pill${filter === 'Teacher' ? ' active' : ''}`} onClick={() => setFilter('Teacher')}>Teacher</button>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {list.length === 0 ? (
+          <div className="overview-card" style={{ textAlign: 'center', padding: 40, color: 'var(--faint)' }}>
+            No notices match your filter.
+          </div>
+        ) : (
+          list.map((n) => (
+            <div key={n.id} className={`parent-notice${n.unread ? ' unread' : ''}`} onClick={() => openNotice(n)}>
+              <div className="notice-icon"><i className={`ti ${n.category === 'Teacher' ? 'ti-message' : 'ti-speakerphone'}`} /></div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="activity-row">
+                  <strong style={{ fontSize: 13.5, color: 'var(--text)' }}>{n.title}</strong>
+                  <span className="activity-time">{n.date}</span>
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--faint)', marginTop: 5 }}>
+                  {n.category} · {n.unread ? 'Unread' : 'Read'}
+                </div>
+              </div>
+              {n.unread && <span className="notice-badge">NEW</span>}
             </div>
-          ) : (
-            <div className="mt-5 flex flex-col gap-3">
-              {announcements.map((item) => (
-                <article key={item.id} className="rounded-xl border border-outline-variant bg-surface-container-low p-5">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-                        <span className="material-symbols-outlined text-[20px]">campaign</span>
-                      </span>
-                      <div>
-                        <h4 className="text-base font-bold text-on-surface">{item.subject}</h4>
-                        {item.body && <p className="mt-1 text-sm text-on-surface-variant">{item.body}</p>}
-                      </div>
-                    </div>
-                    <StatusPill status={item.status} />
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-outline-variant pt-3 text-xs text-outline">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[16px]">groups</span>
-                      {item.audience} · {item.recipients} recipients
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[16px]">calendar_today</span>
-                      {item.date}
-                    </span>
-                  </div>
-                </article>
-              ))}
+          ))
+        )}
+      </div>
+
+      <div className={`overlay${selected ? ' open' : ''}`} onClick={(e) => { if (e.target === e.currentTarget) setSelected(null) }}>
+        {selected && (
+          <div className="sheet">
+            <div className="sheet-hd">
+              <span className="sheet-title">{selected.title}</span>
+              <button type="button" className="sheet-close" onClick={() => setSelected(null)}><i className="ti ti-x" /></button>
             </div>
-          )}
-        </section>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
+              <span className="mini-badge">{selected.category}</span>
+              <span style={{ fontSize: 11.5, color: 'var(--faint)' }}>{selected.date}</span>
+            </div>
+            <div style={{ fontSize: 13.5, lineHeight: 1.7, color: 'var(--muted)' }}>{selected.body}</div>
+            <div className="sheet-actions">
+              <button type="button" className="btn-navy" style={{ flex: 1 }} onClick={() => setSelected(null)}>
+                <i className="ti ti-check" /> Got It
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </ParentLayout>
   )

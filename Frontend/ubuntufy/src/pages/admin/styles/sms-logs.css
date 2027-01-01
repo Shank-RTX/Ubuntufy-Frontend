@@ -1,0 +1,508 @@
+/* Auto-extracted 1:1 styles from redesigned/sms-logs.html, scoped to .adm-sms-logs */
+@keyframes adm_sms_logs_sheetIn {from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.adm-sms-logs button, .adm-sms-logs input, .adm-sms-logs select, .adm-sms-logs textarea {font-family:inherit}
+.adm-sms-logs a {color:inherit}
+.adm-sms-logs .sidebar-brand {
+  padding:0 16px;height:64px;
+  border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.adm-sms-logs .sidebar-nav {
+  flex:1;padding:12px 10px;
+  display:flex;flex-direction:column;gap:3px;
+  overflow-y:auto;overflow-x:hidden;
+}
+.adm-sms-logs .sidebar-nav::-webkit-scrollbar {width:4px}
+.adm-sms-logs .sidebar-nav::-webkit-scrollbar-thumb {background:var(--surface-high);border-radius:10px}
+.adm-sms-logs .sidebar-bottom {
+  padding:12px 12px 14px;border-top:1px solid var(--surface-high);
+  flex-shrink:0;background:var(--surface-lowest);
+  display:flex;flex-direction:column;gap:8px;
+}
+.adm-sms-logs .sidebar-toggle {
+  position:fixed;top:18px;left:calc(var(--sidebar-w) - 14px);z-index:60;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:left var(--tr);color:var(--muted);font-size:16px;
+  box-shadow:var(--shadow-sm);
+}
+.adm-sms-logs .sidebar-toggle:hover {background:var(--surface-mid);color:var(--text)}
+.adm-sms-logs .sidebar-toggle.collapsed {left:calc(var(--sidebar-collapsed) - 14px)}
+.adm-sms-logs .topbar-left {display:flex;align-items:center;gap:12px}
+.adm-sms-logs .topbar-title-wrap {display:flex;flex-direction:column}
+.adm-sms-logs .topbar-title {font-size:16px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.adm-sms-logs .topbar-sub {font-size:11.5px;color:var(--faint)}
+.adm-sms-logs .topbar-right {display:flex;align-items:center;gap:12px;margin-left:auto}
+.adm-sms-logs .date-chip {
+  display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:var(--muted);background:var(--surface-low);
+  border:1px solid var(--surface-high);
+  padding:7px 12px;border-radius:var(--r-pill);white-space:nowrap;
+}
+.adm-sms-logs .date-chip i {font-size:15px;color:var(--amber)}
+.adm-sms-logs .topbar-icon {
+  position:relative;width:36px;height:36px;border-radius:50%;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.adm-sms-logs .topbar-icon:hover {background:var(--surface-mid);color:var(--text)}
+.adm-sms-logs .notif-dropdown-title {
+  font-size:12px;font-weight:700;color:var(--text);
+  padding:2px 4px 10px;border-bottom:1px solid var(--surface-high);margin-bottom:6px;
+}
+.adm-sms-logs .notif-dropdown-item {
+  padding:9px 10px;border-radius:var(--r);cursor:pointer;
+  display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.45;
+}
+.adm-sms-logs .notif-dropdown-item:hover {background:var(--surface-mid)}
+.adm-sms-logs .notif-dropdown-item i {font-size:16px;color:var(--amber);flex-shrink:0;margin-top:2px}
+.adm-sms-logs .notif-dropdown-item strong {display:block;color:var(--text);font-size:12px;margin-bottom:2px}
+.adm-sms-logs .topbar-user {
+  display:flex;align-items:center;gap:10px;padding-left:12px;
+  border-left:1px solid var(--surface-high);cursor:pointer;position:relative;
+}
+.adm-sms-logs .page-header {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.adm-sms-logs .breadcrumb {display:flex;align-items:center;gap:6px;font-size:12px;color:var(--faint);margin-bottom:8px}
+.adm-sms-logs .breadcrumb a {color:var(--primary);text-decoration:none;font-weight:600}
+.adm-sms-logs .breadcrumb a:hover {text-decoration:underline}
+.adm-sms-logs .breadcrumb i {font-size:13px}
+.adm-sms-logs .page-title {font-size:28px;font-weight:700;color:var(--text);line-height:1.18;letter-spacing:-.02em}
+.adm-sms-logs .page-subtitle {font-size:13.5px;color:var(--muted);margin-top:6px}
+.adm-sms-logs .header-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-sms-logs .count-chip {
+  display:flex;align-items:center;gap:8px;padding:9px 16px;
+  border:1px solid var(--surface-high);border-radius:var(--r-pill);
+  font-size:12.5px;font-weight:600;color:var(--muted);
+  background:var(--surface-low);box-shadow:var(--shadow-sm);
+}
+.adm-sms-logs .count-chip i {font-size:16px;color:var(--amber)}
+.adm-sms-logs .count-chip strong {color:var(--text);font-size:14px}
+.adm-sms-logs .export-wrap {position:relative}
+.adm-sms-logs .export-menu {
+  display:none;position:absolute;top:46px;right:0;width:236px;
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:8px;z-index:110;
+}
+.adm-sms-logs .export-menu.open {display:block}
+.adm-sms-logs .export-menu-title {
+  font-size:10.5px;font-weight:700;color:var(--faint);
+  text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;
+}
+.adm-sms-logs .export-menu button {
+  display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;
+  border:none;background:transparent;border-radius:var(--r);
+  font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;text-align:left;
+}
+.adm-sms-logs .export-menu button:hover {background:var(--surface-mid);color:var(--text)}
+.adm-sms-logs .export-menu button i {color:var(--primary);font-size:16px}
+.adm-sms-logs .btn-navy, .adm-sms-logs .btn-outline, .adm-sms-logs .btn-danger, .adm-sms-logs .btn-amber, .adm-sms-logs .btn-clear {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 18px;border-radius:var(--r-pill);
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;
+}
+.adm-sms-logs .btn-navy, .adm-sms-logs .btn-amber {background:var(--amber);color:var(--on-amber);border:none;box-shadow:var(--shadow-sm)}
+.adm-sms-logs .btn-navy:hover, .adm-sms-logs .btn-amber:hover {background:var(--amber-soft);transform:translateY(-1px)}
+.adm-sms-logs .btn-outline {background:var(--surface-mid);color:var(--text);border:1px solid var(--surface-high)}
+.adm-sms-logs .btn-outline:hover {background:var(--surface-high);border-color:var(--primary)}
+.adm-sms-logs .btn-danger {background:var(--red-bg);color:var(--red);border:1px solid rgba(255,218,214,0.28)}
+.adm-sms-logs .btn-danger:hover {background:#b00010}
+.adm-sms-logs .btn-clear {padding:8px 14px;background:var(--surface-mid);color:var(--muted);border:1px solid var(--surface-high);font-size:12px}
+.adm-sms-logs .btn-clear:hover {background:var(--surface-high);color:var(--text)}
+.adm-sms-logs .btn-navy i, .adm-sms-logs .btn-outline i, .adm-sms-logs .btn-danger i, .adm-sms-logs .btn-amber i, .adm-sms-logs .mini-btn i {font-size:15px}
+.adm-sms-logs .tabs {
+  display:flex;gap:5px;padding:5px;
+  background:var(--surface-lowest);border:1px solid var(--surface-high);
+  border-radius:var(--r-pill);width:max-content;max-width:100%;
+  box-sizing:border-box;min-height:46px;align-items:center;flex-shrink:0;
+  overflow-x:auto;overflow-y:hidden;box-shadow:var(--shadow-sm);
+}
+.adm-sms-logs .tab-btn {
+  padding:8px 16px;border:none;background:transparent;
+  border-radius:var(--r-pill);font-size:12.5px;font-weight:700;
+  color:var(--muted);cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;flex-shrink:0;transition:all .14s;
+}
+.adm-sms-logs .tab-btn i {font-size:16px}
+.adm-sms-logs .tab-btn:hover {background:var(--surface-mid);color:var(--text)}
+.adm-sms-logs .tab-btn.active {background:var(--amber);color:var(--on-amber)}
+.adm-sms-logs .tab-count {
+  font-size:10.5px;font-weight:700;padding:2px 7px;
+  border-radius:var(--r-pill);background:var(--surface-mid);color:var(--text);
+}
+.adm-sms-logs .tab-btn.active .tab-count {background:rgba(42,23,0,0.2);color:var(--on-amber)}
+.adm-sms-logs .view-panel {display:none;flex-direction:column;gap:22px}
+.adm-sms-logs .view-panel.active {display:flex}
+.adm-sms-logs .stat-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.adm-sms-logs .stat-card {
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);padding:16px 14px;
+  transition:all .15s;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;justify-content:space-between;min-width:0;
+}
+.adm-sms-logs .stat-card:hover {border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.adm-sms-logs .stat-card.priority {
+  border:1px solid var(--amber);
+  background:linear-gradient(135deg,rgba(254,166,25,0.12),var(--surface-low));
+}
+.adm-sms-logs .stat-card-top {display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:6px}
+.adm-sms-logs .stat-icon-wrap {
+  width:38px;height:38px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.adm-sms-logs .stat-icon-wrap.blue {background:rgba(173,200,245,0.15);color:var(--primary)}
+.adm-sms-logs .stat-icon-wrap.green {background:var(--green-bg);color:var(--green)}
+.adm-sms-logs .stat-icon-wrap.purple {background:var(--purple-bg);color:var(--purple)}
+.adm-sms-logs .stat-icon-wrap.teal {background:var(--teal-bg);color:var(--teal)}
+.adm-sms-logs .stat-icon-wrap.amber {background:var(--amber-bg);color:var(--amber)}
+.adm-sms-logs .stat-icon-wrap.red {background:var(--red-bg);color:var(--red)}
+.adm-sms-logs .mini-badge {
+  font-size:10px;font-weight:700;padding:3px 9px;
+  border-radius:var(--r-pill);background:var(--surface-mid);
+  color:var(--muted);border:1px solid var(--surface-high);white-space:nowrap;
+}
+.adm-sms-logs .mini-badge.amber {background:var(--amber-bg);color:var(--amber);border-color:rgba(254,166,25,0.35)}
+.adm-sms-logs .mini-badge.green {background:var(--green-bg);color:var(--green);border-color:rgba(127,252,151,0.3)}
+.adm-sms-logs .mini-badge.red {background:var(--red-bg);color:var(--red);border-color:rgba(255,218,214,0.3)}
+.adm-sms-logs .stat-lbl {font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.adm-sms-logs .stat-lbl.amber {color:var(--amber)}
+.adm-sms-logs .stat-value {font-size:26px;font-weight:700;color:var(--text);line-height:1.1;letter-spacing:-.02em}
+.adm-sms-logs .stat-desc {font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+.adm-sms-logs .stat-sub {
+  font-size:11px;margin-top:10px;padding-top:8px;
+  border-top:1px solid var(--surface-high);
+  display:flex;align-items:center;gap:5px;font-weight:600;color:var(--faint);
+}
+.adm-sms-logs .stat-sub i {font-size:14px}
+.adm-sms-logs .stat-sub.green {color:var(--green)}
+.adm-sms-logs .stat-sub.amber {color:var(--amber)}
+.adm-sms-logs .stat-sub.red {color:var(--red)}
+.adm-sms-logs .stat-sub.blue {color:var(--primary)}
+.adm-sms-logs .section-head {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.adm-sms-logs .section-title {font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.adm-sms-logs .section-subtitle {font-size:12.5px;color:var(--muted);margin-top:3px}
+.adm-sms-logs .quick-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.adm-sms-logs .quick-card {
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm);
+  cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:8px;min-width:0;
+}
+.adm-sms-logs .quick-card:hover {border-color:var(--amber);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.adm-sms-logs .quick-icon {
+  width:38px;height:38px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:rgba(173,200,245,0.15);color:var(--primary);
+}
+.adm-sms-logs .quick-icon.green {background:var(--green-bg);color:var(--green)}
+.adm-sms-logs .quick-icon.amber {background:var(--amber-bg);color:var(--amber)}
+.adm-sms-logs .quick-icon.blue {background:rgba(173,200,245,0.15);color:var(--primary)}
+.adm-sms-logs .quick-icon.purple {background:var(--purple-bg);color:var(--purple)}
+.adm-sms-logs .quick-icon.red {background:var(--red-bg);color:var(--red)}
+.adm-sms-logs .quick-label {font-size:12.5px;font-weight:700;color:var(--text)}
+.adm-sms-logs .quick-value {font-size:23px;font-weight:700;color:var(--text);line-height:1.1}
+.adm-sms-logs .quick-desc {font-size:11px;color:var(--faint);line-height:1.4}
+.adm-sms-logs .overview-grid {display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.adm-sms-logs .overview-card {
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);
+}
+.adm-sms-logs .overview-card-head {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--surface-high);
+  margin-bottom:14px;flex-wrap:wrap;
+}
+.adm-sms-logs .overview-card-title {font-size:15px;font-weight:700;color:var(--text)}
+.adm-sms-logs .mini-btn {
+  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;
+  border:1px solid var(--surface-high);background:var(--surface-mid);
+  color:var(--text);border-radius:var(--r-pill);
+  font-size:11px;font-weight:600;cursor:pointer;transition:all .14s;
+}
+.adm-sms-logs .mini-btn:hover {border-color:var(--primary);background:var(--surface-high)}
+.adm-sms-logs .recent-item {
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--surface-high);
+}
+.adm-sms-logs .recent-item:last-child {border-bottom:none;padding-bottom:0}
+.adm-sms-logs .recent-main {min-width:0}
+.adm-sms-logs .recent-title {font-size:13px;font-weight:700;color:var(--text);line-height:1.35}
+.adm-sms-logs .recent-meta {font-size:11.5px;color:var(--faint);margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-sms-logs .usage-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.adm-sms-logs .usage-tile {
+  padding:14px;background:var(--surface-mid);border:1px solid var(--surface-high);
+  border-radius:var(--r-md);min-width:0;
+}
+.adm-sms-logs .usage-tile .stat-lbl {margin-bottom:6px}
+.adm-sms-logs .usage-tile .stat-value {font-size:22px}
+.adm-sms-logs .breakdown-row {margin-bottom:12px}
+.adm-sms-logs .breakdown-row:last-child {margin-bottom:0}
+.adm-sms-logs .breakdown-head {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.adm-sms-logs .breakdown-head strong {color:var(--text)}
+.adm-sms-logs .breakdown-track {height:8px;border-radius:10px;background:var(--surface-lowest);overflow:hidden}
+.adm-sms-logs .breakdown-fill {height:100%;border-radius:10px;background:var(--primary)}
+.adm-sms-logs .breakdown-fill.delivered {background:var(--green)}
+.adm-sms-logs .breakdown-fill.pending {background:var(--amber)}
+.adm-sms-logs .breakdown-fill.failed {background:#f87171}
+.adm-sms-logs .breakdown-fill.rejected {background:var(--purple)}
+.adm-sms-logs .sim-note {
+  font-size:11.5px;color:var(--faint);line-height:1.5;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--surface-high);
+}
+.adm-sms-logs .pref-section-title {
+  margin-top:18px;font-size:11px;font-weight:700;color:var(--primary);
+  text-transform:uppercase;letter-spacing:.07em;
+  padding-bottom:6px;border-bottom:1px solid var(--surface-high);
+}
+.adm-sms-logs .table-card {
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.adm-sms-logs .filter-bar {
+  padding:16px 18px;border-bottom:1px solid var(--surface-high);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;background:var(--surface-low);
+}
+.adm-sms-logs .filter-controls {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.adm-sms-logs .table-input-search {position:relative}
+.adm-sms-logs .table-input-search i {position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint)}
+.adm-sms-logs .table-input-search input {
+  padding:8px 12px 8px 34px;border:1px solid var(--surface-high);
+  border-radius:var(--r-pill);font-size:12.5px;outline:none;width:230px;
+  background:var(--surface-lowest);color:var(--text);transition:all .15s;
+}
+.adm-sms-logs .table-input-search input::placeholder {color:var(--faint)}
+.adm-sms-logs .table-input-search input:focus {border-color:var(--primary);width:260px}
+.adm-sms-logs .filter-select {
+  padding:8px 12px;border:1px solid var(--surface-high);
+  border-radius:var(--r-pill);font-size:12.5px;color:var(--text);
+  background:var(--surface-lowest);outline:none;cursor:pointer;max-width:175px;
+}
+.adm-sms-logs .filter-select:focus {border-color:var(--primary)}
+.adm-sms-logs .responsive-table-wrap {overflow-x:auto;width:100%}
+.adm-sms-logs table {width:100%;border-collapse:collapse;text-align:left}
+.adm-sms-logs .data-table {min-width:1080px}
+.adm-sms-logs thead tr {background:var(--surface-mid);border-bottom:1px solid var(--surface-high)}
+.adm-sms-logs th {padding:12px 16px;font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.adm-sms-logs tbody tr {border-bottom:1px solid var(--surface-high);transition:background .12s;cursor:pointer}
+.adm-sms-logs tbody tr:last-child {border-bottom:none}
+.adm-sms-logs tbody tr:hover {background:rgba(173,200,245,0.06)}
+.adm-sms-logs td {padding:13px 16px;font-size:12.5px;color:var(--text);vertical-align:middle}
+.adm-sms-logs .id-cell {font-weight:700;color:var(--primary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.adm-sms-logs .recipient-cell {font-weight:700;color:var(--text)}
+.adm-sms-logs .recipient-sub {font-size:11px;color:var(--faint);margin-top:2px}
+.adm-sms-logs .muted-cell {font-size:12px;color:var(--muted);white-space:nowrap}
+.adm-sms-logs .preview-cell {max-width:260px;font-size:12px;color:var(--muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-sms-logs .category-pill {
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;
+  border-radius:var(--r-pill);background:rgba(173,200,245,0.14);
+  color:var(--primary);font-size:11px;font-weight:600;white-space:nowrap;
+}
+.adm-sms-logs .status-pill {
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;
+  border-radius:var(--r-pill);font-size:11px;font-weight:700;white-space:nowrap;
+}
+.adm-sms-logs .status-pill.delivered {background:var(--green-bg);color:var(--green)}
+.adm-sms-logs .status-pill.pending {background:var(--amber-bg);color:var(--amber)}
+.adm-sms-logs .status-pill.failed {background:var(--red-bg);color:var(--red)}
+.adm-sms-logs .status-pill.rejected {background:var(--purple-bg);color:var(--purple)}
+.adm-sms-logs .action-pill {
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;
+  border-radius:var(--r-pill);font-size:10.5px;font-weight:700;white-space:nowrap;
+}
+.adm-sms-logs .action-pill.eligible {background:var(--amber-bg);color:var(--amber)}
+.adm-sms-logs .action-pill.reviewed {background:var(--green-bg);color:var(--green)}
+.adm-sms-logs .action-pill.ineligible {background:var(--surface-mid);color:var(--faint)}
+.adm-sms-logs .action-btns {display:flex;align-items:center;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.adm-sms-logs .act-btn {
+  width:30px;height:30px;border-radius:50%;border:none;background:transparent;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  cursor:pointer;color:var(--muted);transition:all .14s;
+}
+.adm-sms-logs .act-btn:hover {background:var(--surface-mid);color:var(--primary)}
+.adm-sms-logs .act-btn.amber:hover {background:var(--amber-bg);color:var(--amber)}
+.adm-sms-logs .act-btn.danger:hover {background:var(--red-bg);color:var(--red)}
+.adm-sms-logs .empty-state {padding:44px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.adm-sms-logs .empty-state-icon {
+  width:56px;height:56px;border-radius:50%;
+  background:var(--surface-mid);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:4px;
+}
+.adm-sms-logs .empty-state h3 {font-size:16px;font-weight:700;color:var(--text)}
+.adm-sms-logs .empty-state p {font-size:12.5px;color:var(--muted);max-width:430px;line-height:1.5}
+.adm-sms-logs .table-footer {
+  padding:12px 18px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);display:flex;align-items:center;
+  justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;
+}
+.adm-sms-logs .page-info {color:var(--faint)}
+.adm-sms-logs .page-btns {display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.adm-sms-logs .page-btn {
+  min-width:32px;height:32px;padding:0 9px;border-radius:var(--r-pill);
+  border:1px solid var(--surface-high);background:var(--surface-low);
+  font-size:12px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);
+}
+.adm-sms-logs .page-btn:hover:not(:disabled) {background:var(--surface-mid);color:var(--text);border-color:var(--primary)}
+.adm-sms-logs .page-btn.active {background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
+.adm-sms-logs .page-btn:disabled {opacity:.4;cursor:not-allowed}
+.adm-sms-logs .page-btn i {font-size:16px}
+.adm-sms-logs .detail-layout {display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.adm-sms-logs .detail-card {
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);
+  margin-bottom:16px;
+}
+.adm-sms-logs .detail-card:last-child {margin-bottom:0}
+.adm-sms-logs .detail-info-grid {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.adm-sms-logs .info-block {display:flex;flex-direction:column}
+.adm-sms-logs .info-label {font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.adm-sms-logs .info-val {font-size:13px;font-weight:600;color:var(--text);margin-top:3px;line-height:1.4;word-break:break-word}
+.adm-sms-logs .info-block.wide {grid-column:1/-1}
+.adm-sms-logs .detail-message {
+  font-size:13.5px;line-height:1.7;color:var(--text);
+  background:var(--surface-lowest);border:1px solid var(--surface-high);
+  border-radius:var(--r-md);padding:14px;white-space:pre-wrap;word-break:break-word;
+}
+.adm-sms-logs .timeline {display:flex;flex-direction:column;gap:0}
+.adm-sms-logs .timeline-step {display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:18px}
+.adm-sms-logs .timeline-step:last-child {padding-bottom:0}
+.adm-sms-logs .timeline-step::before {content:'';position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--surface-high)}
+.adm-sms-logs .timeline-step:last-child::before {display:none}
+.adm-sms-logs .timeline-dot {
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;background:var(--surface-mid);color:var(--faint);z-index:1;
+}
+.adm-sms-logs .timeline-step.done .timeline-dot {background:var(--green-bg);color:var(--green)}
+.adm-sms-logs .timeline-step.current .timeline-dot {background:var(--amber-bg);color:var(--amber)}
+.adm-sms-logs .timeline-step.failed .timeline-dot {background:var(--red-bg);color:var(--red)}
+.adm-sms-logs .timeline-label {font-size:13px;font-weight:700;color:var(--text)}
+.adm-sms-logs .timeline-time {font-size:11px;color:var(--faint);margin-top:2px}
+.adm-sms-logs .timeline-desc {font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.adm-sms-logs .footer-left {display:flex;align-items:center;gap:18px;font-size:11.5px;color:var(--faint);flex-wrap:wrap}
+.adm-sms-logs .footer-left span {display:flex;align-items:center;gap:6px}
+.adm-sms-logs .footer-right {display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--faint)}
+.adm-sms-logs .drawer-overlay {display:none;position:fixed;inset:0;background:rgba(0,15,34,.72);z-index:300;justify-content:flex-end}
+.adm-sms-logs .drawer-overlay.open {display:flex}
+.adm-sms-logs .drawer {
+  width:560px;max-width:94vw;background:var(--surface-low);
+  border-left:1px solid var(--surface-high);height:100%;
+  display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(0,0,0,.35);
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);
+}
+.adm-sms-logs .drawer-overlay.open .drawer {transform:translateX(0)}
+.adm-sms-logs .drawer-hero {
+  background:linear-gradient(135deg,var(--surface-lowest) 0%,var(--surface-mid) 100%);
+  border-bottom:1px solid var(--surface-high);
+  padding:24px;color:var(--text);position:relative;flex-shrink:0;
+}
+.adm-sms-logs .drawer-close {
+  position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--surface-high);background:var(--surface-low);
+  color:var(--text);display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;
+}
+.adm-sms-logs .drawer-title {font-size:20px;font-weight:700;padding-right:40px;line-height:1.3}
+.adm-sms-logs .drawer-meta-row {display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--primary);flex-wrap:wrap}
+.adm-sms-logs .drawer-body {flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px}
+.adm-sms-logs .drawer-body::-webkit-scrollbar {width:5px}
+.adm-sms-logs .drawer-body::-webkit-scrollbar-thumb {background:var(--surface-high);border-radius:10px}
+.adm-sms-logs .drawer-section-title {
+  font-size:11px;font-weight:700;color:var(--primary);
+  text-transform:uppercase;letter-spacing:.07em;
+  padding-bottom:6px;border-bottom:1px solid var(--surface-high);margin-bottom:12px;
+}
+.adm-sms-logs .drawer-actions {
+  padding:15px 24px;border-top:1px solid var(--surface-high);
+  background:var(--surface-lowest);display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;
+}
+.adm-sms-logs .drawer-actions button, .adm-sms-logs .drawer-actions a {flex:1;min-width:110px;text-decoration:none}
+.adm-sms-logs .overlay {display:none;position:fixed;inset:0;background:rgba(0,15,34,.72);z-index:400;align-items:center;justify-content:center;padding:20px}
+.adm-sms-logs .overlay.open {display:flex}
+.adm-sms-logs .sheet {
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);width:620px;max-width:100%;max-height:921px;
+  overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg);
+  animation:adm_sms_logs_sheetIn .2s cubic-bezier(.4,0,.2,1);
+}
+.adm-sms-logs .sheet.narrow {width:460px}
+.adm-sms-logs .sheet-hd {
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--surface-high);gap:12px;
+}
+.adm-sms-logs .sheet-title {font-size:17px;font-weight:700;color:var(--text)}
+.adm-sms-logs .sheet-close {
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--surface-high);background:var(--surface-mid);
+  color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.adm-sms-logs .sheet-actions {
+  display:flex;gap:10px;margin-top:20px;padding-top:14px;
+  border-top:1px solid var(--surface-high);flex-wrap:wrap;
+}
+.adm-sms-logs .sheet-actions button {flex:1;min-width:130px}
+.adm-sms-logs .modal-backdrop {
+  display:none;position:fixed;inset:0;background:rgba(0,15,34,.72);
+  z-index:500;align-items:center;justify-content:center;padding:20px;
+}
+.adm-sms-logs .modal-backdrop.open {display:flex}
+.adm-sms-logs .modal-card {
+  background:var(--surface-low);border:1px solid var(--surface-high);
+  border-radius:var(--r-lg);width:420px;max-width:100%;padding:24px;
+  box-shadow:var(--shadow-lg);
+}
+.adm-sms-logs .modal-card h3 {font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px}
+.adm-sms-logs .modal-card p {font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:20px}
+.adm-sms-logs .modal-actions {display:flex;gap:10px;justify-content:flex-end}
+.adm-sms-logs .toast {
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface-lowest);color:var(--text);
+  border:1px solid var(--surface-high);
+  padding:12px 20px;border-radius:var(--r-pill);box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;
+  z-index:1000;transform:translateY(80px);opacity:0;
+  transition:all .25s cubic-bezier(.4,0,.2,1);pointer-events:none;
+  max-width:min(420px,calc(100vw - 40px));
+}
+.adm-sms-logs .toast.show {transform:translateY(0);opacity:1;pointer-events:auto}
+.adm-sms-logs .toast i {font-size:18px;flex-shrink:0;color:var(--green)}
+@media(max-width:1500px) {
+  .adm-sms-logs .stat-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .adm-sms-logs .quick-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .adm-sms-logs .usage-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1100px) {
+  .adm-sms-logs .overview-grid, .adm-sms-logs .detail-layout {grid-template-columns:1fr}
+}
+@media(max-width:960px) {
+  .adm-sms-logs .stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-sms-logs .date-chip {display:none}
+  .adm-sms-logs .usage-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:768px) {
+  .adm-sms-logs .sidebar-toggle {display:none}
+  .adm-sms-logs .topbar-right {gap:8px}
+  .adm-sms-logs .topbar-user {padding-left:8px}
+  .adm-sms-logs .page-header {flex-direction:column}
+  .adm-sms-logs .header-actions {width:100%}
+  .adm-sms-logs .header-actions button, .adm-sms-logs .header-actions .count-chip, .adm-sms-logs .header-actions .export-wrap {flex:1;min-width:130px}
+  .adm-sms-logs .stat-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .adm-sms-logs .quick-grid, .adm-sms-logs .usage-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-sms-logs .filter-bar {padding:14px}
+  .adm-sms-logs .filter-controls {width:100%}
+  .adm-sms-logs .table-input-search, .adm-sms-logs .table-input-search input, .adm-sms-logs .table-input-search input:focus {width:100%;flex:1}
+  .adm-sms-logs .filter-select {flex:1;min-width:120px;max-width:none}
+  .adm-sms-logs .detail-info-grid {grid-template-columns:1fr}
+  .adm-sms-logs .sheet {padding:18px;max-height:962px}
+  .adm-sms-logs .drawer {width:100%;max-width:100vw}
+  .adm-sms-logs .drawer-actions button, .adm-sms-logs .drawer-actions a {min-width:100%}
+  .adm-sms-logs .footer-left {gap:10px;flex-wrap:wrap}
+}
+@media(max-width:480px) {
+  .adm-sms-logs .stat-grid, .adm-sms-logs .quick-grid, .adm-sms-logs .usage-grid {grid-template-columns:1fr}
+  .adm-sms-logs .page-title {font-size:23px}
+  .adm-sms-logs .sheet-actions button {min-width:100%}
+}

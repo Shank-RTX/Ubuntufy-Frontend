@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Illustration of a classroom with real-time attendance arrival alerts">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00152d"/>
+      <stop offset="1" stop-color="#1e3a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#cbg)"/>
+  <circle cx="548" cy="86" r="96" fill="#adc8f5" opacity="0.08"/>
+  <rect x="44" y="44" width="168" height="112" rx="16" fill="#022448" stroke="#2d486d" stroke-width="3"/>
+  <path d="M64 128 96 96l28 24 36-40 28 48" fill="none" stroke="#adc8f5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="76" r="10" fill="#fea619"/>
+
+  <!-- Arrival alert card -->
+  <g transform="translate(404 48)">
+    <rect width="192" height="88" rx="18" fill="#004319" stroke="#7ffc97" stroke-width="2"/>
+    <circle cx="38" cy="44" r="20" fill="#7ffc97"/>
+    <path d="m29 44 7 7 13-14" fill="none" stroke="#002109" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="39" fill="#7ffc97" font-family="sans-serif" font-size="13" font-weight="700">ARRIVED</text>
+    <text x="70" y="61" fill="#f1f0f4" font-family="sans-serif" font-size="15" font-weight="600">08:02 · SMS sent</text>
+  </g>
+
+  <!-- Floor -->
+  <path d="M0 336L640 336V420H0Z" fill="#022448"/>
+  <path d="M0 336h640" stroke="#2d486d" stroke-width="3"/>
+
+  <!-- Desks and students -->
+  <g>
+    <rect x="64" y="278" width="184" height="18" rx="6" fill="#fea619"/>
+    <rect x="82" y="296" width="12" height="40" rx="4" fill="#2d486d"/>
+    <rect x="218" y="296" width="12" height="40" rx="4" fill="#2d486d"/>
+    <rect x="104" y="236" width="104" height="44" rx="8" fill="#adc8f5"/>
+    <circle cx="156" cy="214" r="24" fill="#5c3317"/>
+    <path d="M132 212c0-16 10-26 24-26s24 10 24 26c-8-8-16-12-24-12s-16 4-24 12Z" fill="#1a1008"/>
+    <circle cx="148" cy="216" r="2.5" fill="#1a1008"/>
+    <circle cx="164" cy="216" r="2.5" fill="#1a1008"/>
+    <path d="M148 226q8 7 16 0" fill="none" stroke="#1a1008" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="140" y="252" width="32" height="24" rx="4" fill="#f1f0f4"/>
+  </g>
+  <g>
+    <rect x="304" y="278" width="184" height="18" rx="6" fill="#ffb95f"/>
+    <rect x="322" y="296" width="12" height="40" rx="4" fill="#2d486d"/>
+    <rect x="458" y="296" width="12" height="40" rx="4" fill="#2d486d"/>
+    <rect x="344" y="236" width="104" height="44" rx="8" fill="#7ffc97"/>
+    <circle cx="396" cy="214" r="24" fill="#a6633c"/>
+    <path d="M372 210c2-16 12-26 24-26s24 10 24 26c-8-8-16-12-24-12s-16 4-24 12Z" fill="#2b190e"/>
+    <circle cx="388" cy="216" r="2.5" fill="#2b190e"/>
+    <circle cx="404" cy="216" r="2.5" fill="#2b190e"/>
+    <path d="M388 226q8 7 16 0" fill="none" stroke="#2b190e" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="380" y="252" width="32" height="24" rx="4" fill="#f1f0f4"/>
+  </g>
+
+  <!-- Teacher board -->
+  <g transform="translate(500 194)">
+    <rect width="104" height="142" rx="14" fill="#1e3a5f" stroke="#adc8f5" stroke-width="2"/>
+    <circle cx="52" cy="46" r="20" fill="#8d5524"/>
+    <path d="M28 88c0-18 10-28 24-28s24 10 24 28v26H28Z" fill="#f1f0f4"/>
+    <rect x="42" y="114" width="20" height="28" rx="6" fill="#8d5524"/>
+  </g>
+</svg>

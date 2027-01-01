@@ -1,5 +1,6 @@
 export const SCHOOL_NAME = 'Westridge High School'
 export const SCHOOL_CIRCUIT = 'Circuit 04'
+export const SCHOOL_EMIS = '700231904'
 export const APP_VERSION = 'V2.8.2'
 export const DEMO_OTP = '123456'
 export const ROLE_HOME: Record<'parent' | 'teacher' | 'admin', string> = {

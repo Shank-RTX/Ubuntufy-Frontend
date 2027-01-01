@@ -255,7 +255,7 @@ export default function TeacherDashboard() {
             <div className="flex items-center gap-5">
               <div
                 className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
-                style={{ background: `conic-gradient(#7ffc97 0 ${presentRate}%, #fea619 ${presentRate}% ${percent(present + late, entries.length)}%, #ffdad6 ${percent(present + late, entries.length)}% 100%)` }}
+                style={{ background: `conic-gradient(#7ffc97 0 ${presentRate}%, #fea619 ${presentRate}% ${percent(present + late, entries.length)}%, #f2cac5 ${percent(present + late, entries.length)}% 100%)` }}
               >
                 <div className="flex h-20 w-20 flex-col items-center justify-center rounded-full bg-surface-dim">
                   <span className="text-lg font-bold text-tertiary-fixed">{presentRate}%</span>

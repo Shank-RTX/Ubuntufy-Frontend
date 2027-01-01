@@ -1,130 +1,146 @@
-import { useState } from 'react'
-import { clsx } from 'clsx'
-import EmptyState from '../../components/common/EmptyState'
-import Loader from '../../components/common/Loader'
-import PageHeader from '../../components/common/PageHeader'
-import { useAuth } from '../../hooks/useAuth'
-import { useMarks } from '../../hooks/useMarks'
-import { useStudents } from '../../hooks/useStudents'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import ParentLayout from '../../layouts/ParentLayout'
-import { gradeLabel } from '../../utils/formatDate'
-
-function GradePill({ score }: { score: number }) {
-  const tone = score >= 80
-    ? 'bg-tertiary-fixed text-on-tertiary-fixed'
-    : score >= 50
-      ? 'bg-primary/20 text-primary'
-      : 'bg-error-container text-error'
-  return <span className={clsx('rounded-full px-3 py-1 text-xs font-bold', tone)}>{gradeLabel(score)}</span>
-}
+import { CHILDREN, perfClass } from './parentPortalData'
+import { useParentPortal } from './parentPortalContext'
 
 export default function Marks() {
-  const { user } = useAuth()
-  const childId = user?.childIds?.[0] ?? 'STU-88291'
-  const { students } = useStudents()
-  const { marks, loading } = useMarks()
-  const [subject, setSubject] = useState('All')
+  const { currentChild, selectedChildId, selectChild, openExportModal, globalQuery } = useParentPortal()
+  const [filter, setFilter] = useState<'all' | 'excellent' | 'good' | 'needs-work'>('all')
+  const [search, setSearch] = useState('')
+  const [term, setTerm] = useState('all')
 
-  const child = students.find((student) => student.id === childId) ?? students[0]
-  const childMarks = marks.filter((mark) => mark.studentId === childId)
-  const subjects = ['All', ...Array.from(new Set(childMarks.map((mark) => mark.subject)))]
-  const visibleMarks = subject === 'All' ? childMarks : childMarks.filter((mark) => mark.subject === subject)
-  const average = childMarks.length
-    ? Math.round(childMarks.reduce((sum, mark) => sum + mark.score, 0) / childMarks.length)
-    : 0
-  const highest = childMarks.length ? Math.max(...childMarks.map((mark) => mark.score)) : 0
-  const lowest = childMarks.length ? Math.min(...childMarks.map((mark) => mark.score)) : 0
+  useEffect(() => {
+    setSearch(globalQuery)
+  }, [globalQuery])
+
+  const term4 = currentChild.marks.filter((m) => m.term === 'Term 4')
+  const top = [...term4].sort((a, b) => b.score - a.score)[0]
+  const low = [...term4].sort((a, b) => a.score - b.score)[0]
+
+  const excCount = currentChild.marks.filter((m) => perfClass(m.score) === 'excellent').length
+  const goodCount = currentChild.marks.filter((m) => perfClass(m.score) === 'good').length
+  const needCount = currentChild.marks.filter((m) => {
+    const p = perfClass(m.score)
+    return p === 'average' || p === 'risk'
+  }).length
+
+  const q = search.toLowerCase().trim()
+  const filtered = currentChild.marks.filter((m) => {
+    const matchTerm = term === 'all' || m.term === term
+    const matchQ = !q || m.subject.toLowerCase().includes(q) || m.assessment.toLowerCase().includes(q) || m.teacher.toLowerCase().includes(q)
+    const p = perfClass(m.score)
+    const matchFilter = filter === 'all'
+      || (filter === 'excellent' ? p === 'excellent' : filter === 'good' ? p === 'good' : (p === 'average' || p === 'risk'))
+    return matchTerm && matchQ && matchFilter
+  })
 
   return (
     <ParentLayout>
-      <div className="flex flex-col gap-6 sm:gap-8">
-        <PageHeader
-          eyebrow="Read-only results"
-          title="Academic Marks"
-          subtitle={child ? `Term 4 assessment results for ${child.name} · ${child.className}.` : 'Assessment results shared by teachers.'}
-        />
+      <div className="page-header">
+        <div>
+          <div className="breadcrumb">
+            <Link to="/parent">Dashboard</Link>
+            <i className="ti ti-chevron-right" />
+            <span>Marks</span>
+          </div>
+          <div className="page-title">Academic Results</div>
+          <div className="page-subtitle">Term 4 assessment results shared by your children&apos;s teachers.</div>
+        </div>
+        <div className="header-actions">
+          <div className="child-switch">
+            {CHILDREN.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className={`child-chip${selectedChildId === c.id ? ' active' : ''}`}
+                onClick={() => selectChild(c.id)}
+              >
+                {c.name.split(' ')[0]} · {c.stream}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="btn-outline" onClick={openExportModal}>
+            <i className="ti ti-download" /> Export Results
+          </button>
+        </div>
+      </div>
 
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="ub-card p-5">
-            <p className="ub-label-caps text-outline">Average Score</p>
-            <p className="mt-2 text-3xl font-black text-primary">{average}%</p>
-            <p className="mt-1 text-xs text-on-surface-variant">Across {childMarks.length} assessment{childMarks.length === 1 ? '' : 's'}</p>
-          </div>
-          <div className="ub-card p-5">
-            <p className="ub-label-caps text-outline">Highest Score</p>
-            <p className="mt-2 text-3xl font-black text-tertiary-fixed">{highest}%</p>
-            <p className="mt-1 text-xs text-on-surface-variant">Top result this term</p>
-          </div>
-          <div className="ub-card p-5">
-            <p className="ub-label-caps text-outline">Lowest Score</p>
-            <p className="mt-2 text-3xl font-black text-secondary">{lowest}%</p>
-            <p className="mt-1 text-xs text-on-surface-variant">Area to keep practising</p>
-          </div>
-        </section>
+      <div className="stat-grid-5">
+        <div className="stat-card"><div><div className="stat-card-top"><div className="stat-icon-wrap blue"><i className="ti ti-star" /></div><span className="mini-badge">Term 4</span></div><div className="stat-lbl">Average</div><div className="stat-value">{currentChild.average}%</div><div className="stat-desc">Across all subjects</div></div></div>
+        <div className="stat-card"><div><div className="stat-card-top"><div className="stat-icon-wrap green"><i className="ti ti-trophy" /></div><span className="mini-badge">Highest</span></div><div className="stat-lbl">Top Score</div><div className="stat-value">{top.score}%</div><div className="stat-desc">{top.subject}</div></div></div>
+        <div className="stat-card"><div><div className="stat-card-top"><div className="stat-icon-wrap amber"><i className="ti ti-alert-triangle" /></div><span className="mini-badge">Lowest</span></div><div className="stat-lbl">Needs Support</div><div className="stat-value">{low.score}%</div><div className="stat-desc">{low.subject}</div></div></div>
+        <div className="stat-card"><div><div className="stat-card-top"><div className="stat-icon-wrap purple"><i className="ti ti-list-check" /></div><span className="mini-badge">Captured</span></div><div className="stat-lbl">Assessments</div><div className="stat-value">{currentChild.marks.length}</div><div className="stat-desc">This term so far</div></div></div>
+        <div className="stat-card"><div><div className="stat-card-top"><div className="stat-icon-wrap teal"><i className="ti ti-trending-up" /></div><span className="mini-badge">Progress</span></div><div className="stat-lbl">Vs Last Term</div><div className="stat-value">+2.1%</div><div className="stat-desc">Overall improvement</div></div></div>
+      </div>
 
-        <section className="ub-card rounded-2xl p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="ub-label-caps text-primary">Term 4</p>
-              <h3 className="mt-1 text-lg font-bold text-on-surface">Assessment Record</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {subjects.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => setSubject(item)}
-                  className={clsx(
-                    'rounded-full px-4 py-2 text-xs font-bold transition-colors',
-                    subject === item
-                      ? 'ub-pill-gold'
-                      : 'ub-pill-outline',
-                  )}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+      <div className="table-card">
+        <div className="table-filter-bar">
+          <div className="filter-pills">
+            <button type="button" className={`pill${filter === 'all' ? ' active' : ''}`} onClick={() => setFilter('all')}>All Subjects <span className="count">{currentChild.marks.length}</span></button>
+            <button type="button" className={`pill${filter === 'excellent' ? ' active' : ''}`} onClick={() => setFilter('excellent')}>Excellent <span className="count">{excCount}</span></button>
+            <button type="button" className={`pill${filter === 'good' ? ' active' : ''}`} onClick={() => setFilter('good')}>Good <span className="count">{goodCount}</span></button>
+            <button type="button" className={`pill${filter === 'needs-work' ? ' active' : ''}`} onClick={() => setFilter('needs-work')}>Needs Work <span className="count">{needCount}</span></button>
           </div>
-
-          {loading ? (
-            <Loader label="Loading marks…" />
-          ) : visibleMarks.length === 0 ? (
-            <div className="mt-4">
-              <EmptyState icon="star" title="No marks found" description="Results captured by teachers will appear here as soon as they are shared." />
+          <div className="table-controls">
+            <div className="table-search">
+              <i className="ti ti-search" />
+              <input type="text" placeholder="Search subject..." value={search} onChange={(e) => setSearch(e.target.value)} />
             </div>
-          ) : (
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full min-w-[620px] text-left text-sm">
-                <thead>
-                  <tr className="border-b border-outline-variant text-xs uppercase tracking-wide text-outline">
-                    <th className="pb-3 pr-4 font-bold">Subject</th>
-                    <th className="pb-3 pr-4 font-bold">Assessment</th>
-                    <th className="pb-3 pr-4 font-bold">Term</th>
-                    <th className="pb-3 pr-4 font-bold">Date Shared</th>
-                    <th className="pb-3 pr-4 font-bold">Score</th>
-                    <th className="pb-3 font-bold">Grade</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-outline-variant">
-                  {visibleMarks.map((mark) => (
-                    <tr key={mark.id}>
-                      <td className="py-4 pr-4 font-semibold text-on-surface">{mark.subject}</td>
-                      <td className="py-4 pr-4 text-on-surface-variant">{mark.type}</td>
-                      <td className="py-4 pr-4 text-on-surface-variant">{mark.term}</td>
-                      <td className="py-4 pr-4 text-on-surface-variant">{mark.date}</td>
-                      <td className="py-4 pr-4 font-black text-primary">{mark.score}%</td>
-                      <td className="py-4"><GradePill score={mark.score} /></td>
+            <select className="select-sm" value={term} onChange={(e) => setTerm(e.target.value)}>
+              <option value="all">All Terms</option>
+              <option value="Term 4">Term 4</option>
+              <option value="Term 3">Term 3</option>
+            </select>
+          </div>
+        </div>
+        <div className="responsive-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Assessment</th>
+                <th>Term</th>
+                <th>Date Shared</th>
+                <th>Teacher</th>
+                <th>Performance</th>
+                <th style={{ textAlign: 'right' }}>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.length === 0 ? (
+                <tr><td colSpan={7} style={{ textAlign: 'center', padding: 28, color: 'var(--faint)' }}>No results match your filters.</td></tr>
+              ) : (
+                filtered.map((m) => {
+                  const p = perfClass(m.score)
+                  return (
+                    <tr key={`${m.subject}-${m.assessment}-${m.term}`}>
+                      <td>
+                        <div className="student-cell">
+                          <div className="stu-avatar"><i className="ti ti-book" /></div>
+                          <div>
+                            <div className="stu-name">{m.subject}</div>
+                            <div className="stu-id">{currentChild.name}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>{m.assessment}</td>
+                      <td><span className="grade-badge">{m.term}</span></td>
+                      <td>{m.date}</td>
+                      <td>{m.teacher}</td>
+                      <td><span className={`mini-badge perf-${p}`}>{p.toUpperCase()}</span></td>
+                      <td style={{ textAlign: 'right' }}><span className={`mini-badge perf-${p} mark-chip`}>{m.score}%</span></td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          <p className="mt-5 text-xs text-outline">
-            Records are supplied by subject teachers. Please contact your child's teacher to request a review.
-          </p>
-        </section>
+                  )
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="table-footer">
+          <span className="page-info">Showing {filtered.length} of {currentChild.marks.length} results for {currentChild.name}</span>
+          <div className="page-btns"><button type="button" className="page-btn active">1</button></div>
+        </div>
       </div>
     </ParentLayout>
   )
